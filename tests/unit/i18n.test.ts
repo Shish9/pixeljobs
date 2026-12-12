@@ -56,6 +56,12 @@ describe("dictionaries", () => {
         expect(value, `${name}: ${key} is empty`).toBeTruthy();
       }
     });
+
+    it(`${name} uses the same {placeholders} as English in every string it translates`, () => {
+      for (const [key, value] of Object.entries(leaves(dict))) {
+        expect(placeholders(value), `${name}: ${key}`).toEqual(placeholders(base[key] ?? ""));
+      }
+    });
   }
 
   it("translates dotted keys and interpolates", () => {

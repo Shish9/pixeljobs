@@ -36,3 +36,10 @@ select id, 'admin' from auth.users where email = 'owner@example.com';
 | Suspend/reinstate users | no | no | members only (not staff) | members and moderators; never self or admins |
 
 All moderation goes through `public.moderate()` (security definer, staff-only, logs every call). Hidden message text is kept in `private.hidden_message_bodies`, unreachable by API roles, so a decision can be reversed.
+
+## Jobs (#19)
+
+- **Employer** (profile mode `is_employer`) can post Jobs. Posting needs a confirmed email, accepting the job posting rules, and stays under 5 new Jobs a day.
+- A Member whose Employer mode is switched **off** cannot post new Jobs (the insert policy checks the mode), but can still edit, close, reopen and renew Jobs they already posted. Edits go back to staff review.
+- Staff (moderators and admins) approve or reject Jobs from `/admin/jobs` through `public.moderate('job', ref, 'approve' | 'reject' | 'suspend' | 'restore', note)`. Rejecting needs a written reason, which the Employer sees. Every decision is written to the moderation log.
+- An Employer can only choose the status `archived` (close). Everything else (`pending_review`, `published`, `rejected`, `suspended`) is set by the database lifecycle trigger or by staff.

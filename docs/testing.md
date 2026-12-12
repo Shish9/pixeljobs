@@ -17,3 +17,9 @@ Sandboxes without Playwright's pinned browser: `PW_CHROMIUM_PATH=/path/to/chrome
 
 The signed-in suite needs a **confirmed, not-yet-onboarded** account. Create one in a dev/staging project (Auth →
 Users → Add user, "Auto confirm"), run the suite, then delete the user. Do not keep test accounts in production.
+
+## Jobs journey (`tests/e2e/jobs.spec.ts`)
+
+Needs two confirmed, onboarded accounts: `E2E_EMPLOYER_EMAIL` (Employer mode on) and `E2E_MODERATOR_EMAIL` (holds the `moderator` role), both with `E2E_PASSWORD`. Each run posts one Job as the Employer, so a run is limited by the 5 Jobs a day rule: delete the test Employer's Jobs (and their `moderation_actions` rows) before the sixth run of a day. The "Earlier rejected or hidden jobs" count comes from the moderation log, so the test reads its own baseline instead of assuming 0.
+
+The i18n unit tests also check that every translated string uses the same `{placeholders}` as the English one.

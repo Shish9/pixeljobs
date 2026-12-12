@@ -12,6 +12,7 @@ export function AdminShell({ locale, dict, current, children }: { locale: Locale
   const tabs = [
     { href: "", label: tr.tabOverview },
     { href: "/reports", label: tr.tabQueue },
+    { href: "/jobs", label: dict.jobs.adminTab },
     { href: "/users", label: tr.tabUsers },
     { href: "/log", label: tr.tabLog },
   ];

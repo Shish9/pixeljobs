@@ -3,7 +3,6 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { isLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
-import en from "@/i18n/dictionaries/en";
 import { getFormatters } from "@/i18n/format-server";
 import { interpolate } from "@/i18n/translate";
 import { listJobs } from "@/lib/jobs";
@@ -39,10 +38,9 @@ export default async function SearchPage({ params, searchParams }: PageProps<"/[
   const m = dict.market;
 
   const needle = q.toLocaleLowerCase();
-  const cityName = cityFilter ? en.cities[cityFilter as keyof typeof en.cities].toLowerCase() : null;
   const jobMatches = jobs.filter((j) => {
-    const haystack = `${j.job_title} ${j.company_name} ${j.role_category} ${j.job_description}`.toLocaleLowerCase();
-    return (!needle || haystack.includes(needle)) && (!cityName || (j.location ?? "").toLowerCase().includes(cityName));
+    const haystack = `${j.job_title} ${j.company_name} ${j.category ?? ""} ${j.job_description}`.toLocaleLowerCase();
+    return (!needle || haystack.includes(needle)) && (!cityFilter || j.city === cityFilter);
   });
 
   const cityLabel = city === ANYWHERE ? s.anywhere : dict.cities[city as keyof typeof dict.cities];
@@ -94,7 +92,7 @@ export default async function SearchPage({ params, searchParams }: PageProps<"/[
                 <Link href={`/${lang}/jobs/${job.slug}`} className="group grid gap-1 py-4 sm:grid-cols-[1fr_auto] sm:items-baseline sm:gap-6" dir="auto">
                   <span>
                     <span className="block text-lg font-semibold group-hover:text-brand-600">{job.job_title}</span>
-                    <span className="text-ink-subtle">{job.company_name}{job.location ? ` · ${job.location}` : ""}</span>
+                    <span className="text-ink-subtle">{job.company_name}{job.city ? ` · ${dict.cities[job.city as keyof typeof dict.cities] ?? ""}` : ""}</span>
                   </span>
                   <span className="text-sm text-ink-subtle">{interpolate(dict.jobs.posted, { date: fmt.date(job.published_date) })}</span>
                 </Link>

@@ -154,8 +154,17 @@ type ProposalRow = {
 type JobRow = {
   apply_url: string; company_name: string; company_website: string | null; created_at: string; expires_at: string | null;
   featured: boolean; id: number; job_description: string; job_title: string; job_type: string; listing_type: string;
-  location: string | null; published_date: string; remote_policy: string; role_category: string; salary_range: string | null;
+  location: string | null; published_date: string; remote_policy: string; role_category: string | null; salary_range: string | null;
   slug: string; source: string; status: string; updated_at: string;
+  // Member-posted Jobs (20261212190000). Legacy imported rows have review_status null and are never shown.
+  ref: string; owner_id: string | null; review_status: ContentStatus | null; city: string | null; category: string | null;
+  salary_min_iqd: number | null; salary_max_iqd: number | null; contact_phone: string | null; rejection_reason: string | null;
+  approved_at: string | null; rules_accepted_at: string | null; source_name: string | null; source_url: string | null;
+};
+type JobWrite = {
+  job_title?: string; company_name?: string; company_website?: string | null; job_type?: string; remote_policy?: string;
+  city?: string | null; category?: string | null; job_description?: string; salary_min_iqd?: number | null;
+  salary_max_iqd?: number | null; apply_url?: string; contact_phone?: string | null; review_status?: ContentStatus;
 };
 
 export type Database = {
@@ -168,7 +177,7 @@ export type Database = {
         { digit_style?: string; marketing_emails?: boolean }
       >;
       currencies: Table<{ code: string; created_at: string; is_active: boolean; is_default: boolean; minor_units: number }>;
-      jobs: Table<JobRow>;
+      jobs: Table<JobRow, JobWrite & { job_title: string; job_description: string; rules_accepted_at: string }, JobWrite>;
       profiles: Table<ProfileRow, Record<string, never>, ProfileUpdate>;
       profile_entries: Table<EntryRow, EntryWrite & { kind: string; title: string }, EntryWrite>;
       portfolio_items: Table<PortfolioRow, PortfolioWrite & { title: string }, PortfolioWrite>;
@@ -207,6 +216,7 @@ export type Database = {
     Functions: {
       mark_conversation_read: { Args: { p_conversation: string }; Returns: undefined };
       unread_conversation_count: { Args: Record<string, never>; Returns: number };
+      renew_job: { Args: { p_job_id: number }; Returns: undefined };
       moderate: {
         Args: { p_target_type: string; p_target_id: string; p_action: string; p_note?: string | null; p_report_id?: string | null };
         Returns: undefined;

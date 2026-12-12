@@ -2,40 +2,128 @@ import "server-only";
 import type { Tables } from "@/lib/database.types";
 import { createClient } from "@/lib/supabase/server";
 
+/**
+ * Jobs posted by Employers. Legacy imported rows have review_status NULL and are hidden by RLS and by every
+ * query here. Public visibility = published AND not expired; the database policy enforces the same rule.
+ */
 export type Job = Tables<"jobs">;
 
-const JOB_COLUMNS =
-  "id, slug, job_title, company_name, company_website, role_category, job_type, remote_policy, location, salary_range, job_description, apply_url, featured, published_date, expires_at, status, source, listing_type, created_at, updated_at";
+const PUBLIC_COLUMNS =
+  "id, ref, slug, job_title, company_name, company_website, job_type, remote_policy, city, category, job_description, " +
+  "salary_min_iqd, salary_max_iqd, apply_url, contact_phone, published_date, expires_at, approved_at, owner_id, review_status";
 
-/** Active, unexpired legacy jobs. RLS already limits anon to status = 'active'. */
-export async function listJobs(): Promise<Job[]> {
+export type PublicJob = Pick<
+  Job,
+  | "id" | "ref" | "slug" | "job_title" | "company_name" | "company_website" | "job_type" | "remote_policy" | "city" | "category"
+  | "job_description" | "salary_min_iqd" | "salary_max_iqd" | "apply_url" | "contact_phone" | "published_date" | "expires_at"
+  | "approved_at" | "owner_id" | "review_status"
+>;
+
+const live = () => new Date().toISOString();
+
+export async function listJobs(): Promise<PublicJob[]> {
   const supabase = await createClient();
   if (!supabase) return [];
   const { data, error } = await supabase
     .from("jobs")
-    .select(JOB_COLUMNS)
-    .eq("status", "active")
-    .or(`expires_at.is.null,expires_at.gt.${new Date().toISOString()}`)
-    .order("featured", { ascending: false })
-    .order("published_date", { ascending: false })
+    .select(PUBLIC_COLUMNS)
+    .eq("review_status", "published")
+    .gt("expires_at", live())
+    .order("approved_at", { ascending: false })
     .limit(200);
   if (error) {
     console.error("[jobs] list failed", error.message);
     return [];
   }
-  return data;
+  return data as unknown as PublicJob[];
 }
 
-export async function getJob(slug: string): Promise<Job | null> {
+export async function getJob(slug: string): Promise<PublicJob | null> {
   if (!/^[a-z0-9-]{1,200}$/.test(slug)) return null;
   const supabase = await createClient();
   if (!supabase) return null;
   const { data } = await supabase
     .from("jobs")
-    .select(JOB_COLUMNS)
+    .select(PUBLIC_COLUMNS)
     .eq("slug", slug)
-    .eq("status", "active")
-    .or(`expires_at.is.null,expires_at.gt.${new Date().toISOString()}`)
+    .eq("review_status", "published")
+    .gt("expires_at", live())
     .maybeSingle();
-  return data;
+  return (data as unknown as PublicJob | null) ?? null;
+}
+
+const OWN_COLUMNS = `${PUBLIC_COLUMNS}, rejection_reason, created_at, updated_at`;
+export type OwnJob = PublicJob & Pick<Job, "rejection_reason" | "created_at" | "updated_at">;
+
+/** The signed-in Employer's own Jobs (RLS limits the rows; the filter keeps staff from seeing everyone's here). */
+export async function myJobs(userId: string): Promise<OwnJob[]> {
+  const supabase = await createClient();
+  if (!supabase) return [];
+  const { data } = await supabase
+    .from("jobs")
+    .select(OWN_COLUMNS)
+    .eq("owner_id", userId)
+    .not("review_status", "is", null)
+    .order("created_at", { ascending: false })
+    .limit(100);
+  return (data ?? []) as unknown as OwnJob[];
+}
+
+export async function myJob(userId: string, id: number): Promise<OwnJob | null> {
+  const supabase = await createClient();
+  if (!supabase) return null;
+  const { data } = await supabase.from("jobs").select(OWN_COLUMNS).eq("id", id).eq("owner_id", userId).maybeSingle();
+  return (data as unknown as OwnJob | null) ?? null;
+}
+
+export type QueuedJob = PublicJob & { ownerName: string; earlierBad: number };
+
+/**
+ * Jobs waiting for review, oldest first, each with how many of the same Employer's OTHER Jobs staff earlier
+ * rejected or hid (read from the moderation log, never from the Job itself, so a re-submitted Job is not counted
+ * against itself). Staff only: RLS lets staff read every Job and the log.
+ */
+export async function reviewQueue(): Promise<QueuedJob[]> {
+  const supabase = await createClient();
+  if (!supabase) return [];
+  const { data } = await supabase
+    .from("jobs")
+    .select(PUBLIC_COLUMNS)
+    .eq("review_status", "pending_review")
+    .order("updated_at", { ascending: true })
+    .limit(100);
+  const jobs = (data ?? []) as unknown as PublicJob[];
+  if (jobs.length === 0) return [];
+
+  const owners = [...new Set(jobs.map((j) => j.owner_id).filter((x): x is string => Boolean(x)))];
+  const [{ data: people }, { data: theirs }] = await Promise.all([
+    supabase.from("profiles").select("id, display_name").in("id", owners),
+    supabase.from("jobs").select("ref, owner_id").in("owner_id", owners).not("review_status", "is", null),
+  ]);
+  const refs = (theirs ?? []).map((j) => j.ref);
+  const { data: actions } = refs.length
+    ? await supabase.from("moderation_actions").select("target_id, action").eq("target_type", "job").in("action", ["reject", "suspend"]).in("target_id", refs)
+    : { data: [] as { target_id: string; action: string }[] };
+
+  const ownerOf = new Map((theirs ?? []).map((j) => [j.ref, j.owner_id]));
+  const bad = new Map<string, Set<string>>();   // owner -> distinct Job refs that were rejected or hidden
+  for (const a of actions ?? []) {
+    const owner = ownerOf.get(a.target_id);
+    if (owner) bad.set(owner, (bad.get(owner) ?? new Set()).add(a.target_id));
+  }
+  const names = new Map((people ?? []).map((p) => [p.id, p.display_name]));
+  return jobs.map((j) => ({
+    ...j,
+    ownerName: (j.owner_id && names.get(j.owner_id)) || "",
+    earlierBad: [...(bad.get(j.owner_id ?? "") ?? [])].filter((ref) => ref !== j.ref).length,
+  }));
+}
+
+/** Whether the dashboard menu shows "My jobs": Employer mode is on, or the Member still has Jobs they posted. */
+export async function showsJobsNav(userId: string, isEmployer: boolean): Promise<boolean> {
+  if (isEmployer) return true;
+  const supabase = await createClient();
+  if (!supabase) return false;
+  const { count } = await supabase.from("jobs").select("id", { count: "exact", head: true }).eq("owner_id", userId).not("review_status", "is", null);
+  return (count ?? 0) > 0;
 }

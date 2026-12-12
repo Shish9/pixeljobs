@@ -22,3 +22,197 @@ onboarding.roleEmployerBody | kmr | هەلێن کاری بەلاڤ بکە. تی�
 onboarding.roleJobSeeker | kmr | ل دووڤ کاری دگەڕیم
 onboarding.roleJobSeekerBody | kmr | هەلێن کاری ببینە و ئەوێن تە حەز ژێ دکەن هەلبگرە.
 onboarding.rolesHint (changed) | kmr | ئێک یان پتر هەلبژێرە.
+
+## #19: Employers post Jobs
+
+Key | Language | Text
+--- | --- | ---
+jobs.subtitle | ar | وظائف ينشرها أصحاب العمل في العراق وكردستان. يراجع فريقنا كل وظيفة قبل عرضها، لكن لا يمكننا ضمان موثوقية أي صاحب عمل.
+jobs.subtitle | ckb | ئەو هەلی کارانەی خاوەنکارەکان لە عێراق و کوردستان بڵاویان دەکەنەوە. ستاف هەموو هەلێک دەبینێت پێش ئەوەی پیشان بدرێت، بەڵام ناتوانین بەڵێن بدەین کە هیچ خاوەنکارێک متمانەپێکراوە.
+jobs.subtitle | kmr | هەلێن کاری یێن خودانکار ل عیراقێ و کوردستانێ بەلاڤ دکەن. ستاف هەر هەلەکێ دبینیت بەری هێتە نیشاندان، بەلێ ئەم نەشێین پشتڕاستیێ بدەین کو چ خودانکار جهێ باوەرییە.
+jobs.apply | ar | قدّم
+jobs.apply | ckb | پێشکەش بکە
+jobs.apply | kmr | پێشکێش بکە
+jobs.applyNote | ar | يتم التقديم خارج PixelJobs، مباشرةً مع صاحب العمل.
+jobs.applyNote | ckb | پێشکەشکردن لە دەرەوەی PixelJobs و راستەوخۆ لەگەڵ خاوەنکار دەکرێت.
+jobs.applyNote | kmr | پێشکێشکرن ل دەرڤەی PixelJobs و راستەوخۆ دگەل خودانکاری دهێتە کرن.
+jobs.contactTitle | ar | تواصل مع صاحب العمل
+jobs.contactTitle | ckb | پەیوەندی بە خاوەنکارەوە بکە
+jobs.contactTitle | kmr | پەیوەندیێ ب خودانکاری ڤە بکە
+jobs.endsOn | ar | تنتهي {date}
+jobs.endsOn | ckb | دادەخرێت {date}
+jobs.endsOn | kmr | دهێتە گرتن {date}
+jobs.salaryRange | ar | {min} – {max} دينار
+jobs.salaryRange | ckb | {min} – {max} دینار
+jobs.salaryRange | kmr | {min} – {max} دینار
+jobs.safetyTitle | ar | ابقَ آمنًا
+jobs.safetyTitle | ckb | ئاگادار بە
+jobs.safetyTitle | kmr | ئاگەهدار بە
+jobs.safety1 | ar | لا تدفع أبدًا مقابل التقديم على وظيفة أو مقابل تدريب أو معدات أو تأمين.
+jobs.safety1 | ckb | هەرگیز پارە مەدە بۆ پێشکەشکردن بۆ کار، یان بۆ ڕاهێنان و پیداویستی و بارمتە.
+jobs.safety1 | kmr | چ جاران پارە نەدە بۆ پێشکێشکرنا کاری یان بۆ راهێنان و پێدڤی و بارمتە.
+jobs.safety2 | ar | قبل مشاركة وثائقك الشخصية، تحدّث عبر مكالمة فيديو أو قابل صاحب العمل في مكان عام.
+jobs.safety2 | ckb | پێش ئەوەی بەڵگەنامەی کەسیت بدەیت، بە ڤیدیۆکۆڵ قسە بکە یان لە شوێنێکی گشتی کۆببەوە.
+jobs.safety2 | kmr | بەری تو بەلگەنامەیێن خۆ یێن کەسی بدەی، ب ڤیدیۆ ئاخڤتنێ بکە یان ل جهەکێ گشتی ببینە.
+jobs.safety3 | ar | لا تتحقق PixelJobs من هوية أصحاب العمل. كن حذرًا مع العروض التي تبدو جيدة أكثر من اللازم.
+jobs.safety3 | ckb | PixelJobs ناسنامەی خاوەنکارەکان پشکنین ناکات. لەگەڵ ئەو پێشنیارانەی زیاتر لە پێویست باش دەردەکەون وریا بە.
+jobs.safety3 | kmr | PixelJobs ناسنامەیا خودانکاران ناپشکنیت. ل گەل ئەوان پێشنیارێن زێدە باش دیار دبن ئاگەهدار بە.
+jobs.type_Full_time | ar | دوام كامل
+jobs.type_Full_time | ckb | کاتی تەواو
+jobs.type_Full_time | kmr | دەمێ تەمام
+jobs.type_Part_time | ar | دوام جزئي
+jobs.type_Part_time | ckb | کاتی بەشی
+jobs.type_Part_time | kmr | دەمێ بەش
+jobs.type_Contract | ar | عقد
+jobs.type_Contract | ckb | گرێبەست
+jobs.type_Contract | kmr | گرێبەست
+jobs.type_Freelance | ar | عمل حر
+jobs.type_Freelance | ckb | فریلانس
+jobs.type_Freelance | kmr | فریلانس
+jobs.navJobs | ar | وظائفي
+jobs.navJobs | ckb | هەلەکانی کارم
+jobs.navJobs | kmr | هەلێن من یێن کاری
+jobs.newJob | ar | انشر وظيفة
+jobs.newJob | ckb | هەلی کار بڵاوبکەرەوە
+jobs.newJob | kmr | هەلەکا کاری بەلاڤ بکە
+jobs.editJob | ar | تعديل الوظيفة
+jobs.editJob | ckb | دەستکاریکردنی هەلی کار
+jobs.editJob | kmr | هەلا کاری دەستکاری بکە
+jobs.dashIntro | ar | الوظائف التي نشرتها. يراجع فريقنا كل وظيفة قبل ظهورها في لوحة الوظائف.
+jobs.dashIntro | ckb | ئەو هەلانەی تۆ بڵاوت کردوونەتەوە. ستاف هەریەکێک دەبینێت پێش ئەوەی لە تەختەی هەلی کار دەربکەوێت.
+jobs.dashIntro | kmr | ئەو هەلێن تە بەلاڤکرین. ستاف هەر یەکێ دبینیت بەری ل تەختێ هەلێن کاری دیار بیت.
+jobs.dashEmpty | ar | لم تنشر أي وظيفة بعد.
+jobs.dashEmpty | ckb | هێشتا هیچ هەلێکی کارت بڵاو نەکردووەتەوە.
+jobs.dashEmpty | kmr | تە هێشتا چ هەلێن کاری بەلاڤ نەکرینە.
+jobs.employerOnly | ar | فعّل خيار التوظيف من الإعدادات لتتمكن من نشر وظائف.
+jobs.employerOnly | ckb | لە ڕێکخستنەکان «دامەزراندن» بکەرەوە بۆ ئەوەی بتوانیت هەلی کار بڵاوبکەیتەوە.
+jobs.employerOnly | kmr | ل رێکخستنان «دامەزراندن» ڤەکە دا بشێی هەلێن کاری بەلاڤ بکەی.
+jobs.fTitle | ar | المسمى الوظيفي
+jobs.fTitle | ckb | ناونیشانی کار
+jobs.fTitle | kmr | ناڤێ کاری
+jobs.fCompany | ar | الشركة أو الجهة
+jobs.fCompany | ckb | کۆمپانیا یان دامەزراوە
+jobs.fCompany | kmr | کۆمپانیا یان دامەزراوە
+jobs.fCompanyHint | ar | اتركه فارغًا لاستخدام اسم ملفك الشخصي.
+jobs.fCompanyHint | ckb | بەتاڵی بهێڵەرەوە بۆ بەکارهێنانی ناوی پرۆفایلت.
+jobs.fCompanyHint | kmr | ڤالا بهێلە دا ناڤێ پرۆفایلا تە بهێتە بکارئینان.
+jobs.fCity | ar | المدينة
+jobs.fCity | ckb | شار
+jobs.fCity | kmr | باژێر
+jobs.fCategory | ar | التصنيف
+jobs.fCategory | ckb | بەش
+jobs.fCategory | kmr | پشک
+jobs.fType | ar | نوع التوظيف
+jobs.fType | ckb | جۆری کار
+jobs.fType | kmr | جۆرێ کاری
+jobs.fDescription | ar | الوصف
+jobs.fDescription | ckb | وەسف
+jobs.fDescription | kmr | ڤەگوتن
+jobs.fDescriptionHint | ar | طبيعة العمل ومن تبحث عنه وكيفية التقديم. 50 حرفًا على الأقل.
+jobs.fDescriptionHint | ckb | کارەکە چییە، بەدوای کێدا دەگەڕێیت و چۆن پێشکەش بکرێت. بەلایەنی کەمەوە 50 پیت.
+jobs.fDescriptionHint | kmr | کار چیە، تو دێ ل کێ گەریی و چاوا پێشکێش بکەن. نەلایەنێ کێم 50 پیت.
+jobs.fApplyUrl | ar | رابط التقديم
+jobs.fApplyUrl | ckb | بەستەری پێشکەشکردن
+jobs.fApplyUrl | kmr | بەستەرا پێشکێشکرنێ
+jobs.fPhone | ar | رقم الهاتف أو واتساب
+jobs.fPhone | ckb | ژمارەی تەلەفۆن یان واتسئاپ
+jobs.fPhone | kmr | ژمارا تەلەفۆنێ یان واتسئاپ
+jobs.fContactHint | ar | أضف رابط تقديم أو رقم هاتف أو واتساب، أو كليهما.
+jobs.fContactHint | ckb | بەستەری پێشکەشکردن، یان ژمارەی تەلەفۆن/واتسئاپ، یان هەردووکیان زیاد بکە.
+jobs.fContactHint | kmr | بەستەرا پێشکێشکرنێ، یان ژمارا تەلەفۆن/واتسئاپ، یان هەردووکان زێدە بکە.
+jobs.fSalaryMin | ar | الراتب من (دينار)
+jobs.fSalaryMin | ckb | مووچە لە (دینار)
+jobs.fSalaryMin | kmr | مووچە ژ (دینار)
+jobs.fSalaryMax | ar | الراتب إلى (دينار)
+jobs.fSalaryMax | ckb | مووچە تا (دینار)
+jobs.fSalaryMax | kmr | مووچە تا (دینار)
+jobs.acceptRules | ar | أوافق على قواعد نشر الوظائف: لن أطلب من المتقدمين أي مبلغ مالي، وكل ما في هذه الوظيفة صحيح.
+jobs.acceptRules | ckb | ڕازیم بە ڕێساکانی بڵاوکردنەوەی هەلی کار: داوای پارە لە پێشکەشکارەکان ناکەم و هەموو وردەکارییەکانی ئەم هەلە ڕاستن.
+jobs.acceptRules | kmr | ئەز رازیمە ب یاساێن بەلاڤکرنا هەلێن کاری: ئەز داخوازا پارەی ژ پێشکێشکاران ناکەم و هەمی وردەکاری د ڤێ هەلێ دا ڕاستن.
+jobs.submit | ar | أرسل للمراجعة
+jobs.submit | ckb | بنێرە بۆ پێداچوونەوە
+jobs.submit | kmr | بۆ پێداچوونێ بنێرە
+jobs.reviewNote | ar | يراجع فريقنا كل وظيفة قبل نشرها. تعديل وظيفة منشورة يعيدها إلى المراجعة.
+jobs.reviewNote | ckb | ستاف هەر هەلێک دەبینێت پێش بڵاوبوونەوەی. گۆڕینی هەلێکی بڵاوکراوە دەیگەڕێنێتەوە بۆ پێداچوونەوە.
+jobs.reviewNote | kmr | ستاف هەر هەلەکێ دبینیت بەری بهێتە بەلاڤکرن. گوهارتنا هەلەکا بەلاڤکری دزڤرینیتە پێداچوونێ.
+jobs.st_pending_review | ar | بانتظار المراجعة
+jobs.st_pending_review | ckb | چاوەڕێی پێداچوونەوەیە
+jobs.st_pending_review | kmr | چاڤەرێی پێداچوونێیە
+jobs.st_published | ar | منشورة
+jobs.st_published | ckb | بڵاوکراوەتەوە
+jobs.st_published | kmr | هاتیە بەلاڤکرن
+jobs.st_rejected | ar | مرفوضة
+jobs.st_rejected | ckb | ڕەتکراوەتەوە
+jobs.st_rejected | kmr | هاتیە رەتکرن
+jobs.st_suspended | ar | مخفية من الفريق
+jobs.st_suspended | ckb | لەلایەن ستافەوە شاردراوەتەوە
+jobs.st_suspended | kmr | ژ لایێ ستافی ڤە هاتیە ڤەشارتن
+jobs.st_archived | ar | مغلقة
+jobs.st_archived | ckb | داخراوە
+jobs.st_archived | kmr | هاتیە گرتن
+jobs.st_expired | ar | منتهية
+jobs.st_expired | ckb | بەسەرچووە
+jobs.st_expired | kmr | بسەرچوویە
+jobs.rejectedReason | ar | سبب الرفض من الفريق: {reason}
+jobs.rejectedReason | ckb | هۆکاری ستاف: {reason}
+jobs.rejectedReason | kmr | ئەگەرێ ستافی: {reason}
+jobs.edit | ar | تعديل
+jobs.edit | ckb | دەستکاری
+jobs.edit | kmr | دەستکاری
+jobs.close | ar | إغلاق الوظيفة
+jobs.close | ckb | داخستنی هەلی کار
+jobs.close | kmr | هەلێ بگرە
+jobs.reopen | ar | إعادة فتح
+jobs.reopen | ckb | کردنەوەی دووبارە
+jobs.reopen | kmr | دووبارە ڤەکە
+jobs.renew | ar | تجديد لمدة 30 يومًا
+jobs.renew | ckb | نوێکردنەوە بۆ 30 ڕۆژ
+jobs.renew | kmr | بۆ 30 رۆژان نوی بکە
+jobs.renewTooEarly | ar | ما زالت هذه الوظيفة أمامها أكثر من 7 أيام. يمكنك تجديدها قرب نهايتها.
+jobs.renewTooEarly | ckb | ئەم هەلە هێشتا زیاتر لە 7 ڕۆژی ماوە. دەتوانیت نزیک کۆتایی نوێی بکەیتەوە.
+jobs.renewTooEarly | kmr | ئەڤ هەلە هێشتا زێدەتر ژ 7 رۆژان ماوە. تو دشێی نێزیکی دووماهیکێ نوی بکەی.
+jobs.view | ar | عرض
+jobs.view | ckb | بینین
+jobs.view | kmr | ببینە
+jobs.adminTab | ar | الوظائف
+jobs.adminTab | ckb | هەلی کار
+jobs.adminTab | kmr | هەلێن کاری
+jobs.queueTitle | ar | وظائف بانتظار المراجعة
+jobs.queueTitle | ckb | هەلی کارە چاوەڕێکراوەکان
+jobs.queueTitle | kmr | هەلێن چاڤەرێی پێداچوونێ
+jobs.queueEmpty | ar | لا توجد وظائف بانتظار المراجعة.
+jobs.queueEmpty | ckb | هیچ هەلێک چاوەڕێی پێداچوونەوە نییە.
+jobs.queueEmpty | kmr | چ هەل چاڤەرێی پێداچوونێ نینن.
+jobs.queueIntro | ar | الموافقة تنشر الوظيفة لمدة 30 يومًا. الرفض يحتاج إلى سبب يستطيع صاحب العمل العمل به.
+jobs.queueIntro | ckb | پەسەندکردن بۆ 30 ڕۆژ بڵاوی دەکاتەوە. ڕەتکردنەوە پێویستی بە هۆکارێک هەیە کە خاوەنکار بتوانێت کاری پێ بکات.
+jobs.queueIntro | kmr | پەسەندکرن بۆ 30 رۆژان بەلاڤ دکەت. رەتکرن پێدڤی ب ئەگەرەکێ هەیە یێ خودانکار پێ بکەت.
+jobs.approve | ar | موافقة
+jobs.approve | ckb | پەسەند بکە
+jobs.approve | kmr | پەسەند بکە
+jobs.reject | ar | رفض
+jobs.reject | ckb | ڕەت بکەرەوە
+jobs.reject | kmr | رەت بکە
+jobs.reasonField | ar | السبب
+jobs.reasonField | ckb | هۆکار
+jobs.reasonField | kmr | ئەگەر
+jobs.reasonRequired | ar | اكتب سببًا ليتمكن صاحب العمل من تصحيح الوظيفة.
+jobs.reasonRequired | ckb | هۆکارێک بنووسە بۆ ئەوەی خاوەنکار بتوانێت هەلەکە ڕاست بکاتەوە.
+jobs.reasonRequired | kmr | ئەگەرەکێ بنڤێسە دا خودانکار بشێت هەلێ راست بکەت.
+jobs.postedBy | ar | نشرها {name}
+jobs.postedBy | ckb | بڵاوکەرەوە: {name}
+jobs.postedBy | kmr | بەلاڤکەر: {name}
+jobs.earlier | ar | وظائف سابقة مرفوضة أو مخفية: {count}
+jobs.earlier | ckb | هەلە ڕەتکراو یان شاراوەکانی پێشوو: {count}
+jobs.earlier | kmr | هەلێن بەری نوکە یێن رەتکری یان ڤەشارتی: {count}
+validation.contactRequired | ar | أضف رابط تقديم أو رقم هاتف أو واتساب.
+validation.contactRequired | ckb | بەستەری پێشکەشکردن یان ژمارەی تەلەفۆن/واتسئاپ زیاد بکە.
+validation.contactRequired | kmr | بەستەرا پێشکێشکرنێ یان ژمارا تەلەفۆن/واتسئاپ زێدە بکە.
+validation.rulesRequired | ar | وافق على القواعد لنشر وظيفة.
+validation.rulesRequired | ckb | ڕێساکان پەسەند بکە بۆ بڵاوکردنەوەی هەلی کار.
+validation.rulesRequired | kmr | یاسایان پەسەند بکە دا هەلەکا کاری بەلاڤ بکەی.
+validation.salaryBoth | ar | املأ طرفي الراتب أو اتركهما فارغين.
+validation.salaryBoth | ckb | هەردوو لایەنی مووچە پڕ بکەرەوە، یان هەردووکی بەتاڵ بهێڵەرەوە.
+validation.salaryBoth | kmr | هەردوو لایێن مووچێ ڤەگرە، یان هەردوویان ڤالا بهێلە.
+validation.phone | ar | أدخل رقم هاتف أو واتساب صحيحًا، مثل 0750 123 4567.
+validation.phone | ckb | ژمارەیەکی دروستی تەلەفۆن یان واتسئاپ بنووسە، وەک 0750 123 4567.
+validation.phone | kmr | ژمارەکا دروست یا تەلەفۆنێ یان واتسئاپ بنڤێسە، وەک 0750 123 4567.

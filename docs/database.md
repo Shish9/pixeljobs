@@ -52,3 +52,14 @@ npx supabase gen types typescript --project-id qguhqutloktoxbkgjhty > src/lib/da
 ## Phase 7 tables (migrations `20261107215949_trust_and_safety`, `20261107220207_trust_and_safety_clock`)
 
 `conversations` (one per request or proposal, created by triggers), `messages` (insert `conversation_id, body` only), `conversation_reads`, `reviews` (+ views `review_stats`, `service_review_stats`), `reports` (with snapshot), `moderation_actions`, `private.hidden_message_bodies`. RPCs: `mark_conversation_read`, `unread_conversation_count`, `moderate`. Undo script: `supabase/rollbacks/20261107215949_trust_and_safety.down.sql` (destructive; backup first). Tests: `supabase/tests/rls_trust.sql`.
+
+## Jobs by Employers (migration `20261212190000_jobs_employer_lifecycle`)
+
+`public.jobs` now holds member-posted Jobs next to the 16 legacy imported rows.
+
+- Legacy rows have `review_status IS NULL`. The old public policy is gone, so legacy rows are hidden from everyone but staff and are read-only. (Before this migration all 16 expired imports were readable through the API.)
+- New columns: `ref` (uuid, used by the moderation log because `jobs.id` is a bigint), `owner_id`, `review_status` (the `content_status` enum), `city`, `category`, `salary_min_iqd`, `salary_max_iqd`, `contact_phone`, `rejection_reason`, `approved_at`, `rules_accepted_at`, `source_name`, `source_url`.
+- Lifecycle: insert -> `pending_review`; staff approve -> `published` for 30 days; reject -> `rejected` with a reason; an Employer edit of a published, rejected or closed Job -> `pending_review`; Employer close -> `archived`; `renew_job(id)` reopens or renews approved content (only when 7 days or fewer are left, or closed/expired).
+- Public visibility is `review_status = 'published' AND expires_at > now()`, enforced by the select policy, not only by the app queries.
+- Column grants: Employers can write only the content columns (title, company, type, city, category, description, salary, apply link, phone) and `review_status` (the trigger allows only `archived`). `ref`, `owner_id`, `slug`, `approved_at`, `expires_at`, `rejection_reason` and `featured` are never writable by members.
+- Tests: `supabase/tests/rls_jobs.sql` (62 checks). Rollback: `supabase/rollbacks/20261212190000_jobs_employer_lifecycle.down.sql` (destructive, needs a backup).
