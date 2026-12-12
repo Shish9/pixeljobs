@@ -53,7 +53,7 @@ test("post, review, approve, edit, close and reopen a Job", async ({ browser }) 
   await employer.getByLabel("Salary to (IQD)").fill("900000");
   await employer.getByLabel(/I agree to the job posting rules/).check();
   await employer.getByRole("button", { name: "Submit for review" }).click();
-  await expect(employer).toHaveURL(/\/en\/dashboard\/jobs/);
+  await expect(employer).toHaveURL(/\/en\/dashboard\/jobs$/, { timeout: 15_000 });   // not /jobs/new: wait for the redirect
   const mine = employer.locator("li").filter({ hasText: TITLE });
   await expect(mine.getByText("Waiting for review")).toBeVisible();
   await employer.goto("/en/jobs");
@@ -64,7 +64,10 @@ test("post, review, approve, edit, close and reopen a Job", async ({ browser }) 
   await staff.goto("/en/admin/jobs");
   const queued = staff.locator("li").filter({ hasText: TITLE });
   await expect(queued).toBeVisible();
-  await expect(queued.getByText(/Earlier rejected or hidden jobs: 0/)).toBeVisible();
+  // The count comes from the moderation log, so it depends on the account's history: read it, don't assume 0.
+  const countText = queued.getByText(/Earlier rejected or hidden jobs: \d+/);
+  await expect(countText).toBeVisible();
+  const baseline = (await countText.innerText()).match(/\d+/)![0];
   await queued.getByRole("button", { name: "Reject" }).click();
   await expect(staff.getByText("Write a reason so the employer can fix the job.")).toBeVisible();
   await queued.getByLabel("Reason").fill("Please add the company name.");
@@ -82,7 +85,7 @@ test("post, review, approve, edit, close and reopen a Job", async ({ browser }) 
   // Staff approve: it appears on the public list and has its own page with safety tips and the apply link.
   await staff.goto("/en/admin/jobs");
   const again = staff.locator("li").filter({ hasText: TITLE });
-  await expect(again.getByText(/Earlier rejected or hidden jobs: 0/)).toBeVisible();   // the same job is not counted against itself
+  await expect(again.getByText(`Earlier rejected or hidden jobs: ${baseline}`)).toBeVisible();   // the same job is not counted against itself
   await again.getByRole("button", { name: "Approve" }).click();
   await expect(staff.locator("li").filter({ hasText: TITLE })).toHaveCount(0);
 
@@ -90,8 +93,9 @@ test("post, review, approve, edit, close and reopen a Job", async ({ browser }) 
   await visitor.goto("/en/jobs");
   await expect(visitor.getByRole("link", { name: new RegExp(TITLE) })).toBeVisible();
   await visitor.getByRole("link", { name: new RegExp(TITLE) }).click();
+  await expect(visitor).toHaveURL(/\/en\/jobs\/job-/);   // wait for the Job's own page; the list also has this heading
   await expect(visitor.getByRole("heading", { name: TITLE })).toBeVisible();
-  await expect(visitor.getByText("Studio Hewler")).toBeVisible();
+  await expect(visitor.getByText("Studio Hewler", { exact: true })).toBeVisible();
   await expect(visitor.getByRole("link", { name: "Apply" })).toHaveAttribute("href", "https://example.com/apply");
   await expect(visitor.getByText(/Never pay to apply/)).toBeVisible();
   const url = visitor.url();

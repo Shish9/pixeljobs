@@ -1,7 +1,6 @@
 "use client";
 
 import { useActionState } from "react";
-import type { Dictionary } from "@/i18n/dictionaries/en";
 import { translate } from "@/i18n/translate";
 import { idleState, type ActionState } from "@/lib/action-state";
 import { reviewJobAction, saveJobAction } from "@/lib/actions/jobs";
@@ -11,7 +10,7 @@ import { Alert } from "@/components/ui/Alert";
 import { Field, Input, Select, Textarea } from "@/components/ui/Field";
 import { SubmitButton } from "@/components/ui/SubmitButton";
 
-export type JobMessages = Pick<Dictionary, "jobs" | "errors" | "validation" | "common" | "categories" | "cities">;
+import type { JobMessages } from "./messages";
 
 const t = (m: JobMessages, key?: string, vars?: Record<string, string | number>) => (key ? translate(m, key, { min: 5, max: 5000, ...vars }) : undefined);
 const Hidden = ({ name, value }: { name: string; value: string }) => <input type="hidden" name={name} value={value} />;
@@ -128,8 +127,4 @@ export function JobReviewForm({ locale, jobRef, m }: { locale: string; jobRef: s
       </div>
     </form>
   );
-}
-
-export function pickJobMessages(d: Dictionary): JobMessages {
-  return { jobs: d.jobs, errors: d.errors, validation: d.validation, common: d.common, categories: d.categories, cities: d.cities };
 }

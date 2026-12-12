@@ -36,3 +36,10 @@
 - **No automated spam/abuse detection** beyond daily rate limits (300 messages, 20 reports per user per day).
 - Staff roles are granted in the database (`user_roles`); there is no UI for that yet.
 - Deleting an account with open requests/reviews is still blocked by existing foreign keys; test cleanup deletes them first.
+
+## Jobs (#19)
+
+- Staff review is manual. There is no automatic scam detection; the job posting rules and safety tips are warnings, not a guarantee. PixelJobs does not check who an Employer is.
+- Applications happen outside PixelJobs (apply link, phone or WhatsApp). There is no in-app application yet.
+- Job text is plain text (no formatting). Salary is optional and in IQD only.
+- The 16 legacy imported Jobs are hidden. They are kept in the database but never shown.

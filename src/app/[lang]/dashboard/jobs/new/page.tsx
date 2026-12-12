@@ -5,7 +5,8 @@ import { getDictionary } from "@/i18n/dictionaries";
 import { requireOnboardedViewer } from "@/lib/auth";
 import { Alert } from "@/components/ui/Alert";
 import { DashShell } from "@/components/market/DashShell";
-import { JobForm, pickJobMessages } from "@/components/jobs/JobForms";
+import { JobForm } from "@/components/jobs/JobForms";
+import { pickJobMessages } from "@/components/jobs/messages";
 
 export const metadata: Metadata = { robots: { index: false } };
 

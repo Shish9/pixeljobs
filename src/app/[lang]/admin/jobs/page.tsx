@@ -8,7 +8,8 @@ import { requireStaff } from "@/lib/auth";
 import { reviewQueue } from "@/lib/jobs";
 import { AdminShell } from "@/components/admin/AdminShell";
 import { EmptyState } from "@/components/ui/Card";
-import { JobReviewForm, pickJobMessages } from "@/components/jobs/JobForms";
+import { JobReviewForm } from "@/components/jobs/JobForms";
+import { pickJobMessages } from "@/components/jobs/messages";
 import { cityLabel, salaryLabel, typeLabel } from "@/components/jobs/JobParts";
 
 export const metadata: Metadata = { robots: { index: false } };
