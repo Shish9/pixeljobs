@@ -3,6 +3,7 @@ import {
   fieldErrors,
   onboardingSchema,
   passwordSchema,
+  preferencesSchema,
   profileSchema,
   resetPasswordSchema,
   safeRedirectPath,
@@ -58,6 +59,22 @@ describe("usernames and onboarding", () => {
     expect(ok.success && ok.data).toMatchObject({ isClient: true, isFreelancer: false, city: "erbil" });
     expect(onboardingSchema.safeParse({ isFreelancer: "on", city: "" }).success).toBe(true);
     expect(onboardingSchema.safeParse({ isFreelancer: "on", city: "atlantis" }).success).toBe(false);
+  });
+
+  it("counts Employer and Job seeker as modes, in any combination", () => {
+    const employer = onboardingSchema.safeParse({ isEmployer: "on", city: "" });
+    expect(employer.success && employer.data).toMatchObject({ isEmployer: true, isJobSeeker: false, isClient: false, isFreelancer: false });
+    const seeker = onboardingSchema.safeParse({ isJobSeeker: "on", city: "" });
+    expect(seeker.success && seeker.data).toMatchObject({ isJobSeeker: true, isEmployer: false });
+    const all = onboardingSchema.safeParse({ isClient: "on", isFreelancer: "on", isEmployer: "on", isJobSeeker: "on", city: "" });
+    expect(all.success && all.data).toMatchObject({ isClient: true, isFreelancer: true, isEmployer: true, isJobSeeker: true });
+    expect(onboardingSchema.safeParse({ isEmployer: null, isJobSeeker: null, isClient: null, isFreelancer: null, city: "" }).success).toBe(false);
+  });
+
+  it("accepts the new modes in settings preferences", () => {
+    const base = { preferredLocale: "en", preferredCurrency: "IQD", digitStyle: "native" };
+    const ok = preferencesSchema.safeParse({ ...base, isEmployer: "on", isJobSeeker: "on" });
+    expect(ok.success && ok.data).toMatchObject({ isEmployer: true, isJobSeeker: true, isClient: false, isFreelancer: false });
   });
 
   it("treats the settings username as optional but validated", () => {
