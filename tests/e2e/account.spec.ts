@@ -44,7 +44,7 @@ test("sign in → onboarding → dashboard → settings → sign out", async ({ 
   await expect(page.getByText("Choose a username")).toBeVisible();
   await page.getByRole("link", { name: "Client" }).click();
   await expect(page).toHaveURL(/mode=client/);
-  await expect(page.getByText(/Posting projects and requesting services/)).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Hiring" })).toBeVisible();
 
   // Settings: the two new modes can be switched on and off.
   await page.goto("/en/settings");
