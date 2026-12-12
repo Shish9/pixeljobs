@@ -57,9 +57,11 @@ export const onboardingSchema = z
   .object({
     isClient: checkbox,
     isFreelancer: checkbox,
+    isEmployer: checkbox,
+    isJobSeeker: checkbox,
     city: z.enum([...CITY_KEYS, "other"]).optional().or(z.literal("").transform(() => undefined)),
   })
-  .refine((v) => v.isClient || v.isFreelancer, { ...msg("validation.pickRole"), path: ["roles"] });
+  .refine((v) => v.isClient || v.isFreelancer || v.isEmployer || v.isJobSeeker, { ...msg("validation.pickRole"), path: ["roles"] });
 
 export const profileSchema = z.object({
   displayName: trimmed.min(2, msg("validation.tooShort")).max(80, msg("validation.tooLong")),
@@ -75,6 +77,8 @@ export const preferencesSchema = z.object({
   digitStyle: z.enum(["native", "latin"]),
   isClient: checkbox,
   isFreelancer: checkbox,
+  isEmployer: checkbox,
+  isJobSeeker: checkbox,
 });
 
 export const privacySchema = z.object({
