@@ -216,3 +216,47 @@ validation.salaryBoth | kmr | هەردوو لایێن مووچێ ڤەگرە، ی
 validation.phone | ar | أدخل رقم هاتف أو واتساب صحيحًا، مثل 0750 123 4567.
 validation.phone | ckb | ژمارەیەکی دروستی تەلەفۆن یان واتسئاپ بنووسە، وەک 0750 123 4567.
 validation.phone | kmr | ژمارەکا دروست یا تەلەفۆنێ یان واتسئاپ بنڤێسە، وەک 0750 123 4567.
+
+## #20: Staff post sourced Jobs
+
+Key | Language | Text
+--- | --- | ---
+jobs.sourcedBy | ar | نشرتها PixelJobs، المصدر: {source}
+jobs.sourcedBy | ckb | بڵاوکراوەتەوە لەلایەن PixelJobs، سەرچاوە: {source}
+jobs.sourcedBy | kmr | هاتیە بەلاڤکرن ژ لایێ PixelJobs، ژێدەر: {source}
+jobs.sourcedTitle | ar | انشر وظيفة وُجدت في مكان آخر
+jobs.sourcedTitle | ckb | هەلی کارێک بڵاوبکەرەوە کە لە شوێنێکی تر دۆزراوەتەوە
+jobs.sourcedTitle | kmr | هەلەکا کاری بەلاڤ بکە یا ل جهەکێ دی هاتیە دیتن
+jobs.sourcedIntro | ar | للوظائف التي وجدتها PixelJobs في موقع أو مجموعة أخرى. تُنشر فورًا وتُظهر دائمًا مصدرها.
+jobs.sourcedIntro | ckb | بۆ ئەو هەلانەی PixelJobs لە ماڵپەڕ یان گرووپێکی تر دۆزیویەتەوە. یەکسەر بڵاو دەبێتەوە و هەمیشە سەرچاوەکەی پیشان دەدات.
+jobs.sourcedIntro | kmr | بۆ وان هەلێن PixelJobs ل ماڵپەڕ یان گرووپەکا دی دیتین. یەکسەر دهێتە بەلاڤکرن و هەردەم ژێدەرێ خۆ نیشان ددەت.
+jobs.fSourceName | ar | اسم المصدر
+jobs.fSourceName | ckb | ناوی سەرچاوە
+jobs.fSourceName | kmr | ناڤێ ژێدەری
+jobs.fSourceUrl | ar | رابط المصدر
+jobs.fSourceUrl | ckb | بەستەری سەرچاوە
+jobs.fSourceUrl | kmr | بەستەرا ژێدەری
+jobs.fSourceHint | ar | أين نُشرت الوظيفة، مثل صفحة شركة أو مجموعة وظائف.
+jobs.fSourceHint | ckb | هەلەکە لە کوێ بڵاوکرابووەوە، بۆ نموونە پەڕەی کۆمپانیایەک یان گرووپێکی کار.
+jobs.fSourceHint | kmr | هەل ل کیرێ هاتبوو بەلاڤکرن، بۆ نموونە پەرێ کۆمپانیایەکێ یان گرووپەکا کاری.
+jobs.postSourced | ar | انشر الوظيفة
+jobs.postSourced | ckb | بڵاوی بکەرەوە
+jobs.postSourced | kmr | بەلاڤ بکە
+jobs.sourcedPosted | ar | الوظيفة منشورة الآن.
+jobs.sourcedPosted | ckb | هەلەکە ئێستا بڵاوکراوەتەوە.
+jobs.sourcedPosted | kmr | هەل نوکە هاتیە بەلاڤکرن.
+jobs.sourcedList | ar | وظائف من مصادر أخرى
+jobs.sourcedList | ckb | هەلەکانی سەرچاوەکانی تر
+jobs.sourcedList | kmr | هەلێن ژ ژێدەرێن دی
+jobs.sourcedEmpty | ar | لم تُنشر بعد أي وظيفة من مصادر أخرى.
+jobs.sourcedEmpty | ckb | هێشتا هیچ هەلێک لە سەرچاوەکانی ترەوە بڵاو نەکراوەتەوە.
+jobs.sourcedEmpty | kmr | هێشتا چ هەل ژ ژێدەرێن دی نەهاتینە بەلاڤکرن.
+jobs.hide | ar | إخفاء
+jobs.hide | ckb | شاردنەوە
+jobs.hide | kmr | ڤەشێرە
+jobs.restore | ar | استعادة
+jobs.restore | ckb | گەڕاندنەوە
+jobs.restore | kmr | ڤەگەڕینە
+validation.sourceName | ar | أضف اسم المصدر.
+validation.sourceName | ckb | ناوی سەرچاوەکە زیاد بکە.
+validation.sourceName | kmr | ناڤێ ژێدەری زێدە بکە.

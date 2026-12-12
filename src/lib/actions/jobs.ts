@@ -7,7 +7,7 @@ import type { ActionState } from "@/lib/action-state";
 import { getViewer } from "@/lib/auth";
 import { dbErrorKey } from "@/lib/db-errors";
 import { createClient } from "@/lib/supabase/server";
-import { fieldErrors, jobSchema } from "@/lib/validation";
+import { fieldErrors, jobSchema, sourcedJobSchema } from "@/lib/validation";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -126,4 +126,46 @@ export async function reviewJobAction(_prev: ActionState, fd: FormData): Promise
   if (error) return { status: "error", message: dbErrorKey(error), values: { note } };
   revalidatePath(`/${localeFrom(fd)}`, "layout");
   return { status: "success" };
+}
+
+/** Staff post a Job found elsewhere. It is live at once and labelled with its source (database function, staff only). */
+export async function postSourcedJobAction(_prev: ActionState, fd: FormData): Promise<ActionState> {
+  const c = await ctx();
+  if (!c || !c.viewer.isStaff) return forbidden;
+  const values = echo(fd);
+  const parsed = sourcedJobSchema.safeParse({
+    title: str(fd, "title"),
+    company: str(fd, "company"),
+    description: str(fd, "description"),
+    city: str(fd, "city"),
+    category: str(fd, "category"),
+    jobType: str(fd, "jobType"),
+    salaryMin: str(fd, "salaryMin"),
+    salaryMax: str(fd, "salaryMax"),
+    applyUrl: str(fd, "applyUrl"),
+    phone: str(fd, "phone"),
+    sourceName: str(fd, "sourceName") ?? "",
+    sourceUrl: str(fd, "sourceUrl") ?? "",
+  });
+  if (!parsed.success) return { status: "error", fieldErrors: fieldErrors(parsed.error), values };
+  const d = parsed.data;
+  const { error } = await c.supabase.rpc("post_sourced_job", {
+    p_title: d.title, p_company: d.company, p_city: d.city, p_category: d.category, p_job_type: d.jobType,
+    p_description: d.description, p_apply_url: d.applyUrl, p_phone: d.phone, p_salary_min: d.salaryMin,
+    p_salary_max: d.salaryMax, p_source_name: d.sourceName, p_source_url: d.sourceUrl,
+  });
+  if (error) return { status: "error", message: dbErrorKey(error), values };
+  revalidatePath(`/${localeFrom(fd)}`, "layout");
+  return { status: "success", message: "jobs.sourcedPosted" };
+}
+
+/** Admin hides or restores a Job found elsewhere (any sourced Job, including another admin's). */
+export async function moderateSourcedJobAction(fd: FormData): Promise<void> {
+  const c = await ctx();
+  if (!c || !c.viewer.isStaff) return;
+  const ref = str(fd, "ref") ?? "";
+  const action = str(fd, "action");
+  if (!UUID.test(ref) || (action !== "suspend" && action !== "restore")) return;
+  await c.supabase.rpc("moderate", { p_target_type: "job", p_target_id: ref, p_action: action, p_note: null, p_report_id: null });
+  revalidatePath(`/${localeFrom(fd)}`, "layout");
 }

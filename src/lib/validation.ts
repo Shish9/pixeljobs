@@ -346,3 +346,28 @@ export const jobSchema = z
       ctx.addIssue({ code: "custom", path: ["contact"], message: "validation.contactRequired" });
     }
   });
+
+/** Staff post a Job found elsewhere (#20): same fields and rules, plus a required source; no scam-rules checkbox. */
+export const sourcedJobSchema = z
+  .object({
+    title: trimmed.min(5, msg("validation.tooShort")).max(120, msg("validation.tooLong")),
+    company: trimmed.min(1, msg("validation.required")).max(120, msg("validation.tooLong")),
+    description: trimmed.min(50, msg("validation.tooShort")).max(5000, msg("validation.tooLong")),
+    city: z.enum(CITY_KEYS, msg("validation.required")),
+    category: z.enum(CATEGORY_KEYS, msg("validation.required")),
+    jobType: z.enum(JOB_TYPES, msg("validation.required")),
+    salaryMin: optionalIqd,
+    salaryMax: optionalIqd,
+    applyUrl: optionalApplyUrl,
+    phone: optionalPhone,
+    sourceName: trimmed.min(2, msg("validation.sourceName")).max(120, msg("validation.tooLong")),
+    sourceUrl: trimmed.max(500, msg("validation.tooLong")).refine((v) => /^https?:\/\/\S+$/.test(v), msg("validation.url")),
+  })
+  .superRefine((v, ctx) => {
+    if ((v.salaryMin === null) !== (v.salaryMax === null)) {
+      ctx.addIssue({ code: "custom", path: ["salaryMax"], message: "validation.salaryBoth" });
+    } else if (v.salaryMin !== null && v.salaryMax !== null && (v.salaryMin <= 0 || v.salaryMax < v.salaryMin)) {
+      ctx.addIssue({ code: "custom", path: ["salaryMax"], message: v.salaryMin <= 0 ? "validation.amount" : "validation.budgetRange" });
+    }
+    if (v.applyUrl === "" && v.phone === null) ctx.addIssue({ code: "custom", path: ["contact"], message: "validation.contactRequired" });
+  });

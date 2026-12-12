@@ -217,6 +217,14 @@ export type Database = {
       mark_conversation_read: { Args: { p_conversation: string }; Returns: undefined };
       unread_conversation_count: { Args: Record<string, never>; Returns: number };
       renew_job: { Args: { p_job_id: number }; Returns: undefined };
+      post_sourced_job: {
+        Args: {
+          p_title: string; p_company: string; p_city: string; p_category: string; p_job_type: string; p_description: string;
+          p_apply_url: string; p_phone: string | null; p_salary_min: number | null; p_salary_max: number | null;
+          p_source_name: string; p_source_url: string;
+        };
+        Returns: number;
+      };
       moderate: {
         Args: { p_target_type: string; p_target_id: string; p_action: string; p_note?: string | null; p_report_id?: string | null };
         Returns: undefined;

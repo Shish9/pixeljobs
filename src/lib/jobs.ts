@@ -10,13 +10,14 @@ export type Job = Tables<"jobs">;
 
 const PUBLIC_COLUMNS =
   "id, ref, slug, job_title, company_name, company_website, job_type, remote_policy, city, category, job_description, " +
-  "salary_min_iqd, salary_max_iqd, apply_url, contact_phone, published_date, expires_at, approved_at, owner_id, review_status";
+  "salary_min_iqd, salary_max_iqd, apply_url, contact_phone, published_date, expires_at, approved_at, owner_id, review_status, " +
+  "source_name, source_url";
 
 export type PublicJob = Pick<
   Job,
   | "id" | "ref" | "slug" | "job_title" | "company_name" | "company_website" | "job_type" | "remote_policy" | "city" | "category"
   | "job_description" | "salary_min_iqd" | "salary_max_iqd" | "apply_url" | "contact_phone" | "published_date" | "expires_at"
-  | "approved_at" | "owner_id" | "review_status"
+  | "approved_at" | "owner_id" | "review_status" | "source_name" | "source_url"
 >;
 
 const live = () => new Date().toISOString();
@@ -126,4 +127,17 @@ export async function showsJobsNav(userId: string, isEmployer: boolean): Promise
   if (!supabase) return false;
   const { count } = await supabase.from("jobs").select("id", { count: "exact", head: true }).eq("owner_id", userId).not("review_status", "is", null);
   return (count ?? 0) > 0;
+}
+
+/** Staff view of Jobs found elsewhere (#20), newest first. Only staff reach the page that calls this. */
+export async function sourcedJobs(): Promise<PublicJob[]> {
+  const supabase = await createClient();
+  if (!supabase) return [];
+  const { data } = await supabase
+    .from("jobs")
+    .select(PUBLIC_COLUMNS)
+    .not("source_name", "is", null)
+    .order("approved_at", { ascending: false })
+    .limit(50);
+  return (data ?? []) as unknown as PublicJob[];
 }

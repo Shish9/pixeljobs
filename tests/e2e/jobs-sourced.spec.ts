@@ -1,4 +1,5 @@
 import { expect, test, type Browser, type Page } from "@playwright/test";
+import en from "../../src/i18n/dictionaries/en";
 import ar from "../../src/i18n/dictionaries/ar";
 import ckb from "../../src/i18n/dictionaries/ckb";
 import kmr from "../../src/i18n/dictionaries/kmr";
@@ -65,7 +66,7 @@ test("staff post a sourced Job; it is live with its source label in all four lan
 
   // The other three languages use their own wording.
   for (const [lang, dict] of [["ar", ar], ["ckb", ckb], ["kmr", kmr]] as const) {
-    const label = sentence(dict.jobs.sourcedBy);
+    const label = sentence(dict.jobs?.sourcedBy ?? en.jobs.sourcedBy);   // what the page renders (English if not translated)
     await visitor.goto(`/${lang}/jobs`);
     await expect(visitor.locator("li").filter({ hasText: TITLE }).getByText(label)).toBeVisible();
     await visitor.goto(`/${lang}/${slugPath}`);

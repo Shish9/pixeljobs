@@ -201,7 +201,7 @@ describe("sourced job schema (staff post a Job found elsewhere)", () => {
     expect(sourcedJobSchema.safeParse(ok).success).toBe(true);
     const noName = sourcedJobSchema.safeParse({ ...ok, sourceName: "" });
     expect(noName.success).toBe(false);
-    if (!noName.success) expect(fieldErrors(noName.error)).toEqual({ sourceName: "validation.required" });
+    if (!noName.success) expect(fieldErrors(noName.error)).toEqual({ sourceName: "validation.sourceName" });
     const bad = sourcedJobSchema.safeParse({ ...ok, sourceUrl: "javascript:alert(1)" });
     expect(bad.success).toBe(false);
     if (!bad.success) expect(fieldErrors(bad.error)).toEqual({ sourceUrl: "validation.url" });
