@@ -30,6 +30,9 @@ test("sign in → onboarding → dashboard → settings → sign out", async ({ 
   await page.getByRole("button", { name: "Finish setup" }).click();
   await expect(page.getByText("Choose at least one option.")).toBeVisible();
 
+  // All four modes are offered; Employer and Job seeker alone are enough to finish too.
+  await expect(page.getByText("I want to post jobs")).toBeVisible();
+  await expect(page.getByText("I'm looking for a job")).toBeVisible();
   await page.getByText("I want to hire").click();
   await page.getByText("I want to work").click();
   await page.getByLabel("City").selectOption("erbil");
@@ -41,7 +44,22 @@ test("sign in → onboarding → dashboard → settings → sign out", async ({ 
   await expect(page.getByText("Choose a username")).toBeVisible();
   await page.getByRole("link", { name: "Client" }).click();
   await expect(page).toHaveURL(/mode=client/);
-  await expect(page.getByText(/Posting projects and requesting services/)).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Hiring" })).toBeVisible();
+
+  // Settings: the two new modes can be switched on and off.
+  await page.goto("/en/settings");
+  const prefs = page.locator("section[aria-labelledby=preferences]");
+  await prefs.getByText("I want to post jobs").click();
+  await prefs.getByText("I'm looking for a job").click();
+  await prefs.getByRole("button", { name: "Save changes" }).click();
+  await expect(prefs.getByRole("status")).toContainText("Saved");
+  await page.reload();
+  await expect(prefs.getByLabel("I want to post jobs")).toBeChecked();
+  await expect(prefs.getByLabel("I'm looking for a job")).toBeChecked();
+  await prefs.getByText("I want to post jobs").click();
+  await prefs.getByText("I'm looking for a job").click();
+  await prefs.getByRole("button", { name: "Save changes" }).click();
+  await expect(prefs.getByRole("status")).toContainText("Saved");
 
   // Settings: profile text + avatar + privacy.
   await page.goto("/en/settings");

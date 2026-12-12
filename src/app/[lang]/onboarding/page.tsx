@@ -31,6 +31,8 @@ export default async function OnboardingPage({ params }: PageProps<"/[lang]/onbo
             city: viewer.profile.city,
             isClient: viewer.profile.is_client,
             isFreelancer: viewer.profile.is_freelancer,
+            isEmployer: viewer.profile.is_employer,
+            isJobSeeker: viewer.profile.is_job_seeker,
           }}
         />
       </div>

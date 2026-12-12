@@ -2,7 +2,7 @@ import type { Tables } from "@/lib/database.types";
 
 type ProfileLike = Pick<
   Tables<"profiles">,
-  "display_name" | "username" | "headline" | "bio" | "avatar_path" | "city" | "is_freelancer" | "is_client"
+  "display_name" | "username" | "headline" | "bio" | "avatar_path" | "city" | "is_freelancer" | "is_client" | "is_employer" | "is_job_seeker"
 >;
 
 /** Weighted profile completion. Freelancer-specific items (skills, portfolio, services) join in Phase 6. */
@@ -10,7 +10,7 @@ export function profileCompletion(p: ProfileLike): { percent: number; missing: s
   const items: [string, boolean, number][] = [
     ["displayName", p.display_name.trim().length >= 2, 15],
     ["username", Boolean(p.username), 15],
-    ["mode", p.is_freelancer || p.is_client, 10],
+    ["mode", p.is_freelancer || p.is_client || p.is_employer || p.is_job_seeker, 10],
     ["avatar", Boolean(p.avatar_path), 20],
     ["headline", Boolean(p.headline?.trim()), 15],
     ["bio", (p.bio?.trim().length ?? 0) >= 40, 15],

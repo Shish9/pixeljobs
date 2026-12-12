@@ -18,7 +18,7 @@ with explicit approval.
 ## Model (Phase 5)
 
 - `profiles` — 1:1 with `auth.users`, created by the `on_auth_user_created` trigger. Public fields only; email stays in
-  `auth.users`. `is_freelancer` / `is_client` are marketplace *modes* (a user can have both). `onboarded_at` is set by
+  `auth.users`. `is_freelancer` / `is_client` / `is_employer` / `is_job_seeker` are *modes* (a Member can hold any combination). `onboarded_at` is set by
   trigger as soon as a mode is chosen; `username` is optional until the user sets it in Settings. `account_status` (active/suspended/deactivated) is staff-controlled.
 - `account_settings` — private per-user preferences (`marketing_emails`, `digit_style`).
 - `user_roles` — staff roles only (`admin`, `moderator`).

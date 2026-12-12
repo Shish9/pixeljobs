@@ -38,7 +38,13 @@ export async function completeOnboardingAction(_prev: ActionState, formData: For
   if (!ctx) return { status: "error", message: "errors.forbidden" };
 
   const locale = localeFrom(formData);
-  const raw = { isClient: formData.get("isClient"), isFreelancer: formData.get("isFreelancer"), city: formData.get("city") ?? "" };
+  const raw = {
+    isClient: formData.get("isClient"),
+    isFreelancer: formData.get("isFreelancer"),
+    isEmployer: formData.get("isEmployer"),
+    isJobSeeker: formData.get("isJobSeeker"),
+    city: formData.get("city") ?? "",
+  };
   const values = { city: String(raw.city ?? "") };
   const parsed = onboardingSchema.safeParse(raw);
   if (!parsed.success) return { status: "error", fieldErrors: fieldErrors(parsed.error), values };
@@ -49,6 +55,8 @@ export async function completeOnboardingAction(_prev: ActionState, formData: For
     .update({
       is_client: parsed.data.isClient,
       is_freelancer: parsed.data.isFreelancer,
+      is_employer: parsed.data.isEmployer,
+      is_job_seeker: parsed.data.isJobSeeker,
       city: parsed.data.city ?? null,
       preferred_locale: locale,
     })
@@ -99,10 +107,12 @@ export async function updatePreferencesAction(_prev: ActionState, formData: Form
     preferredCurrency: formData.get("preferredCurrency"),
     isClient: formData.get("isClient"),
     isFreelancer: formData.get("isFreelancer"),
+    isEmployer: formData.get("isEmployer"),
+    isJobSeeker: formData.get("isJobSeeker"),
     digitStyle: formData.get("digitStyle") ?? "native",
   });
   if (!parsed.success) return { status: "error", fieldErrors: fieldErrors(parsed.error) };
-  if (!parsed.data.isClient && !parsed.data.isFreelancer) {
+  if (!parsed.data.isClient && !parsed.data.isFreelancer && !parsed.data.isEmployer && !parsed.data.isJobSeeker) {
     return { status: "error", fieldErrors: { roles: "validation.pickRole" } };
   }
 
@@ -113,6 +123,8 @@ export async function updatePreferencesAction(_prev: ActionState, formData: Form
       preferred_currency: parsed.data.preferredCurrency,
       is_client: parsed.data.isClient,
       is_freelancer: parsed.data.isFreelancer,
+      is_employer: parsed.data.isEmployer,
+      is_job_seeker: parsed.data.isJobSeeker,
     })
     .eq("id", ctx.viewer.user.id);
   if (error) return { status: "error", message: "errors.generic" };

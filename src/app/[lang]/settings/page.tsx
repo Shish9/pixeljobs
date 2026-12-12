@@ -58,7 +58,7 @@ export default async function SettingsPage({ params, searchParams }: PageProps<"
           <PreferencesForm
             locale={lang}
             m={m}
-            defaults={{ preferredLocale: p.preferred_locale, preferredCurrency: p.preferred_currency, digitStyle: settings?.digit_style ?? "native", isClient: p.is_client, isFreelancer: p.is_freelancer }}
+            defaults={{ preferredLocale: p.preferred_locale, preferredCurrency: p.preferred_currency, digitStyle: settings?.digit_style ?? "native", isClient: p.is_client, isFreelancer: p.is_freelancer, isEmployer: p.is_employer, isJobSeeker: p.is_job_seeker }}
           />
         </Section>
 

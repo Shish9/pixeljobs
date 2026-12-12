@@ -82,7 +82,9 @@ type ProfileRow = {
   headline: string | null;
   id: string;
   is_client: boolean;
+  is_employer: boolean;
   is_freelancer: boolean;
+  is_job_seeker: boolean;
   languages: string[];
   onboarded_at: string | null;
   preferred_currency: string;
@@ -99,7 +101,7 @@ type ProfileUpdate = Partial<
   Pick<
     ProfileRow,
     | "username" | "display_name" | "headline" | "bio" | "avatar_path" | "city" | "country_code" | "preferred_locale"
-    | "preferred_currency" | "is_freelancer" | "is_client" | "visibility" | "skills" | "languages" | "availability"
+    | "preferred_currency" | "is_freelancer" | "is_client" | "is_employer" | "is_job_seeker" | "visibility" | "skills" | "languages" | "availability"
     | "rate_minor" | "rate_currency" | "website_url"
   >
 >;
