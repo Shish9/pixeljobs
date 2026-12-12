@@ -130,6 +130,20 @@ export async function showsJobsNav(userId: string, isEmployer: boolean): Promise
 }
 
 /** Staff view of Jobs found elsewhere (#20), newest first. Only staff reach the page that calls this. */
+/** Jobs that are not found elsewhere and that staff (or 3 different reporters) hid; staff restore them here. */
+export async function hiddenJobs(): Promise<PublicJob[]> {
+  const supabase = await createClient();
+  if (!supabase) return [];
+  const { data } = await supabase
+    .from("jobs")
+    .select(PUBLIC_COLUMNS)
+    .eq("review_status", "suspended")
+    .is("source_name", null)
+    .order("updated_at", { ascending: false })
+    .limit(50);
+  return (data ?? []) as unknown as PublicJob[];
+}
+
 export async function sourcedJobs(): Promise<PublicJob[]> {
   const supabase = await createClient();
   if (!supabase) return [];

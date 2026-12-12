@@ -260,3 +260,34 @@ jobs.restore | kmr | ڤەگەڕینە
 validation.sourceName | ar | أضف اسم المصدر.
 validation.sourceName | ckb | ناوی سەرچاوەکە زیاد بکە.
 validation.sourceName | kmr | ناڤێ ژێدەری زێدە بکە.
+
+trust.target_job | ar | وظيفة
+trust.target_job | ckb | هەلی کار
+trust.target_job | kmr | هەلا کاری
+trust.act_approve | ar | موافقة
+trust.act_approve | ckb | پەسەندکردن
+trust.act_approve | kmr | پەسەندکرن
+trust.act_reject | ar | رفض
+trust.act_reject | ckb | ڕەتکردنەوە
+trust.act_reject | kmr | ڕەتکرن
+trust.act_post_sourced | ar | نشر وظيفة من مصدر آخر
+trust.act_post_sourced | ckb | هەلێکی سەرچاوەیەکی تری بڵاوکردەوە
+trust.act_post_sourced | kmr | هەلەکا ژ ژێدەرەکێ دی بەلاڤکر
+trust.act_auto_hide | ar | إخفاء تلقائي
+trust.act_auto_hide | ckb | بە شێوەی خۆکار شاردرایەوە
+trust.act_auto_hide | kmr | ب شێوەیەکێ خۆکار هاتە ڤەشارتن
+trust.act_keep_hidden | ar | إبقاؤها مخفية
+trust.act_keep_hidden | ckb | با شاراوە بمێنێتەوە
+trust.act_keep_hidden | kmr | بلا ڤەشارتی بمینیت
+trust.system | ar | PixelJobs (تلقائي)
+trust.system | ckb | PixelJobs (خۆکار)
+trust.system | kmr | PixelJobs (خۆکار)
+jobs.hiddenTitle | ar | وظائف مخفية
+jobs.hiddenTitle | ckb | هەلە شاراوەکان
+jobs.hiddenTitle | kmr | هەلێن ڤەشارتی
+jobs.hiddenIntro | ar | وظائف أخفاها فريق الإشراف، أو أُخفيت تلقائياً بعد أن أبلغ عنها 3 أعضاء مختلفين. استعادتها تجعلها عامة مجدداً وتُسجَّل.
+jobs.hiddenIntro | ckb | ئەو هەلانەی ستاف شاردوویانەتەوە، یان دوای ئەوەی 3 ئەندامی جیاواز ڕاپۆرتیان کرد بە خۆکار شاردرانەوە. گەڕاندنەوە دیسان گشتییان دەکات و تۆمار دەکرێت.
+jobs.hiddenIntro | kmr | ئەو هەلێن ستافی ڤەشارتین، یان پشتی 3 ئەندامێن جودا ڕاپۆرت کرین ب خۆکاری هاتینە ڤەشارتن. زڤراندن دیسا وان گشتی دکەت و دهێتە تۆمارکرن.
+jobs.hiddenEmpty | ar | لا توجد وظائف مخفية.
+jobs.hiddenEmpty | ckb | هیچ هەلێکی شاراوە نییە.
+jobs.hiddenEmpty | kmr | چ هەلێن ڤەشارتی نینن.

@@ -6,11 +6,14 @@ import { isLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { getFormatters } from "@/i18n/format-server";
 import { interpolate } from "@/i18n/translate";
+import { getViewer } from "@/lib/auth";
 import { getJob } from "@/lib/jobs";
 import { safeExternalUrl } from "@/lib/text";
 import { buttonClasses } from "@/components/ui/Button";
 import { Badge, Card, Container } from "@/components/ui/Card";
 import { SourceLabel, cityLabel, salaryLabel, typeLabel } from "@/components/jobs/JobParts";
+import { ReportButton } from "@/components/trust/TrustForms";
+import { pickTrustMessages } from "@/components/trust/messages";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/jobs/[slug]">): Promise<Metadata> {
   const { lang, slug } = await params;
@@ -23,10 +26,12 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/jobs/[slug
 export default async function JobPage({ params }: PageProps<"/[lang]/jobs/[slug]">) {
   const { lang, slug } = await params;
   if (!isLocale(lang)) notFound();
-  const [dict, job, fmt] = await Promise.all([getDictionary(lang), getJob(slug), getFormatters(lang)]);
+  const [dict, job, fmt, viewer] = await Promise.all([getDictionary(lang), getJob(slug), getFormatters(lang), getViewer()]);
   if (!job) notFound();
 
   const j = dict.jobs;
+  // Signed-in Members who don't own the Job may report it (3 different reporters hide it until staff decide).
+  const tm = viewer && viewer.user.id !== job.owner_id ? pickTrustMessages(dict) : undefined;
   const applyUrl = job.apply_url ? safeExternalUrl(job.apply_url) : null;
   const city = cityLabel(dict, job.city);
   const salary = salaryLabel(dict, fmt, job);
@@ -77,6 +82,7 @@ export default async function JobPage({ params }: PageProps<"/[lang]/jobs/[slug]
               <li>{j.safety3}</li>
             </ul>
           </Card>
+          {tm && <ReportButton locale={lang} m={tm} targetType="job" targetId={job.ref} />}
         </aside>
       </div>
     </Container>

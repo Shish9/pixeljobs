@@ -48,3 +48,9 @@
 
 - Staff copy sourced Jobs by hand. PixelJobs does not check that the original post is still open or that the source allows copying; the label names the source so readers can check it.
 - A sourced Job belongs to the staff member who posted it. If that account is suspended, its sourced Jobs are hidden with it.
+
+## Reporting Jobs (#21)
+
+- Auto-hide counts open and reviewing reports from 3 different Members. Several accounts run by one person can still hide a Job until staff restore it; restoring closes those reports.
+- The owner isn't told who reported, and gets no message when a Job is hidden; they see "Hidden by staff" on their Jobs page.
+- An admin's ordinary Employer Job can't be approved by anyone (moderate() protects admins), so it never goes public and can't be reported.

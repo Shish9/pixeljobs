@@ -20,6 +20,7 @@ type Filter = (typeof FILTERS)[number];
 function targetHref(locale: Locale, r: QueueRow): string | null {
   switch (r.target_type) {
     case "service": return `/${locale}/services/${r.target_id}`;
+    case "job": return r.targetSlug ? `/${locale}/jobs/${r.targetSlug}` : null; // only while it is live
     case "project": return `/${locale}/projects/${r.target_id}`;
     case "user":
     case "portfolio":
@@ -30,9 +31,13 @@ function targetHref(locale: Locale, r: QueueRow): string | null {
 
 /** Decision buttons offered for the item's current state. */
 function decisions(r: QueueRow) {
-  const out: { action: string; tone: "danger" | "secondary" | "primary" }[] = [];
+  const out: { action: string; tone: "danger" | "secondary" | "primary"; label?: string }[] = [];
   const state = r.targetStatus ?? "ok";
-  if (r.target_type === "user") out.push(state === "suspended" ? { action: "reinstate", tone: "primary" } : { action: "suspend", tone: "danger" });
+  // A Job hidden automatically (3 different reporters) waits for a decision: keep it hidden (closes the reports) or restore it.
+  if (r.target_type === "job") out.push(...(state === "hidden"
+    ? [{ action: "suspend", tone: "danger" as const, label: "keep_hidden" }, { action: "restore", tone: "primary" as const }]
+    : [{ action: "suspend", tone: "danger" as const, label: "hide" }]));
+  else if (r.target_type === "user") out.push(state === "suspended" ? { action: "reinstate", tone: "primary" } : { action: "suspend", tone: "danger" });
   else if (r.target_type === "review" || r.target_type === "message") out.push(state === "hidden" ? { action: "restore", tone: "primary" } : { action: "hide", tone: "danger" });
   else out.push(state === "suspended" ? { action: "restore", tone: "primary" } : { action: "suspend", tone: "danger" });
   if (r.status === "open") out.push({ action: "reviewing", tone: "secondary" });
