@@ -225,6 +225,7 @@ export function DashboardNav({
   current,
   isFreelancer,
   isClient,
+  isEmployer = false,
   unread = 0,
 }: {
   locale: Locale;
@@ -232,6 +233,7 @@ export function DashboardNav({
   current: string;
   isFreelancer: boolean;
   isClient: boolean;
+  isEmployer?: boolean;
   unread?: number;
 }) {
   const m = dict.market;
@@ -244,6 +246,7 @@ export function DashboardNav({
     { href: "/portfolio", label: m.navPortfolio, show: isFreelancer },
     { href: "/profile", label: m.navProfile, show: isFreelancer },
     { href: "/projects", label: m.navProjects, show: isClient },
+    { href: "/jobs", label: dict.jobs.navJobs, show: isEmployer },
     { href: "/saved", label: m.navSaved, show: true },
   ].filter((l) => l.show);
   return (
