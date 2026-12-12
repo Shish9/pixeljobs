@@ -1,6 +1,7 @@
 import type { Dictionary } from "./en";
+import type { DeepPartial } from "../merge";
 
-const ar: Dictionary = {
+const ar: DeepPartial<Dictionary> = {
   meta: {
     siteName: "PixelJobs",
     title: "PixelJobs — مستقلون محترفون في كردستان والعراق",

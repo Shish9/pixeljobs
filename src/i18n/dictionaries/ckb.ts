@@ -1,7 +1,8 @@
 import type { Dictionary } from "./en";
+import type { DeepPartial } from "../merge";
 
 /** Central Kurdish (Sorani). Needs native-speaker review before launch — see docs/localization.md. */
-const ckb: Dictionary = {
+const ckb: DeepPartial<Dictionary> = {
   meta: {
     siteName: "PixelJobs",
     title: "PixelJobs — فریلانسەری شارەزا لە کوردستان و عێراق",
