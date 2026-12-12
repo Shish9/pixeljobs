@@ -43,3 +43,8 @@ All moderation goes through `public.moderate()` (security definer, staff-only, l
 - A Member whose Employer mode is switched **off** cannot post new Jobs (the insert policy checks the mode), but can still edit, close, reopen and renew Jobs they already posted. Edits go back to staff review.
 - Staff (moderators and admins) approve or reject Jobs from `/admin/jobs` through `public.moderate('job', ref, 'approve' | 'reject' | 'suspend' | 'restore', note)`. Rejecting needs a written reason, which the Employer sees. Every decision is written to the moderation log.
 - An Employer can only choose the status `archived` (close). Everything else (`pending_review`, `published`, `rejected`, `suspended`) is set by the database lifecycle trigger or by staff.
+
+## Sourced Jobs (#20)
+
+- Staff (moderators and admins) can post a Job found elsewhere from `/admin/jobs` ("Post a job found elsewhere"). It goes live at once, shows "Posted by PixelJobs, source: X" with a link to the source, and is limited to 50 a day per staff member.
+- The poster can close and reopen their own sourced Job. Admins can hide (suspend) and restore any sourced Job, including their own and other admins'. Moderators cannot act on an admin's Jobs.

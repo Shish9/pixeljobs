@@ -23,3 +23,7 @@ Users → Add user, "Auto confirm"), run the suite, then delete the user. Do not
 Needs two confirmed, onboarded accounts: `E2E_EMPLOYER_EMAIL` (Employer mode on) and `E2E_MODERATOR_EMAIL` (holds the `moderator` role), both with `E2E_PASSWORD`. Each run posts one Job as the Employer, so a run is limited by the 5 Jobs a day rule: delete the test Employer's Jobs (and their `moderation_actions` rows) before the sixth run of a day. The "Earlier rejected or hidden jobs" count comes from the moderation log, so the test reads its own baseline instead of assuming 0.
 
 The i18n unit tests also check that every translated string uses the same `{placeholders}` as the English one.
+
+## Sourced Jobs journey (`tests/e2e/jobs-sourced.spec.ts`)
+
+Needs `E2E_MODERATOR_EMAIL` and `E2E_PASSWORD`. The moderator posts a Job found elsewhere from `/admin/jobs` (a missing source name is refused), it is Live at once, the public list and Job page show "Posted by PixelJobs, source: X" with the source link, the label renders in Arabic, Sorani and Badini, and closing it makes the Job page 404. RLS: `supabase/tests/rls_jobs_sourced.sql` (25 checks).

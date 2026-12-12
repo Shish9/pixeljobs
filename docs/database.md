@@ -63,3 +63,10 @@ npx supabase gen types typescript --project-id qguhqutloktoxbkgjhty > src/lib/da
 - Public visibility is `review_status = 'published' AND expires_at > now()`, enforced by the select policy, not only by the app queries.
 - Column grants: Employers can write only the content columns (title, company, type, city, category, description, salary, apply link, phone) and `review_status` (the trigger allows only `archived`). `ref`, `owner_id`, `slug`, `approved_at`, `expires_at`, `rejection_reason` and `featured` are never writable by members.
 - Tests: `supabase/tests/rls_jobs.sql` (62 checks). Rollback: `supabase/rollbacks/20261212190000_jobs_employer_lifecycle.down.sql` (destructive, needs a backup).
+
+## Sourced Jobs (migrations `20261212200000_jobs_sourced`, `20261212201000_sourced_jobs_hideable`)
+
+- `public.post_sourced_job(...)` (security definer) lets staff post a Job found elsewhere. It needs staff, an active account and a confirmed email; requires `source_name` (2+ characters) and an http(s) `source_url`; caps each staff member at 50 a day; publishes at once for 30 days with the poster as `owner_id`; logs `post_sourced` in `moderation_actions`.
+- Members still cannot write `source_name` or `source_url` (no column grant). The public reads them to show "Posted by PixelJobs, source: X".
+- `moderate()`: for a Job with `source_name` set, an admin skips the `own_content` and `target_protected` checks, so any admin can suspend or restore any sourced Job. Moderators keep every limit; all other targets are unchanged.
+- Tests: `supabase/tests/rls_jobs_sourced.sql` (25 checks). Rollbacks: `supabase/rollbacks/20261212200000_jobs_sourced.down.sql`, `supabase/rollbacks/20261212201000_sourced_jobs_hideable.down.sql`.

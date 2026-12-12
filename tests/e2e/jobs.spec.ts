@@ -116,6 +116,7 @@ test("post, review, approve, edit, close and reopen a Job", async ({ browser }) 
   // Approve again, then close and reopen it.
   await staff.goto("/en/admin/jobs");
   await staff.locator("li").filter({ hasText: TITLE }).getByRole("button", { name: "Approve" }).click();
+  await expect(staff.locator("li").filter({ hasText: TITLE })).toHaveCount(0);   // wait for the approval to land
   await employer.goto("/en/dashboard/jobs");
   const row = employer.locator("li").filter({ hasText: TITLE });
   await expect(row.getByText("Live")).toBeVisible();

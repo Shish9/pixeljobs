@@ -43,3 +43,8 @@
 - Applications happen outside PixelJobs (apply link, phone or WhatsApp). There is no in-app application yet.
 - Job text is plain text (no formatting). Salary is optional and in IQD only.
 - The 16 legacy imported Jobs are hidden. They are kept in the database but never shown.
+
+## Sourced Jobs (#20)
+
+- Staff copy sourced Jobs by hand. PixelJobs does not check that the original post is still open or that the source allows copying; the label names the source so readers can check it.
+- A sourced Job belongs to the staff member who posted it. If that account is suspended, its sourced Jobs are hidden with it.
