@@ -8,7 +8,7 @@ import { getFormatters } from "@/i18n/format-server";
 import { interpolate } from "@/i18n/translate";
 import { listJobs } from "@/lib/jobs";
 import { Badge, Card, Container, EmptyState } from "@/components/ui/Card";
-import { cityLabel, salaryLabel, typeLabel } from "@/components/jobs/JobParts";
+import { SourceLabel, cityLabel, salaryLabel, typeLabel } from "@/components/jobs/JobParts";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/jobs">): Promise<Metadata> {
   const { lang } = await params;
@@ -43,6 +43,7 @@ export default async function JobsPage({ params }: PageProps<"/[lang]/jobs">) {
                   <Link href={`/${lang}/jobs/${job.slug}`} className="block p-5" dir="auto">
                     <p className="text-sm text-ink-subtle">{job.company_name}</p>
                     <h2 className="mt-0.5 font-semibold">{job.job_title}</h2>
+                    {job.source_name && <div className="mt-1"><SourceLabel dict={dict} job={job} /></div>}
                     <div className="mt-3 flex flex-wrap items-center gap-2 text-xs">
                       {job.category && <Badge>{dict.categories[job.category as keyof typeof dict.categories]}</Badge>}
                       <Badge>{typeLabel(dict, job.job_type)}</Badge>

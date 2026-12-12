@@ -3,7 +3,7 @@
 import { useActionState } from "react";
 import { translate } from "@/i18n/translate";
 import { idleState, type ActionState } from "@/lib/action-state";
-import { reviewJobAction, saveJobAction } from "@/lib/actions/jobs";
+import { postSourcedJobAction, reviewJobAction, saveJobAction } from "@/lib/actions/jobs";
 import { CATEGORY_KEYS } from "@/lib/taxonomy";
 import { CITY_KEYS, JOB_TYPES } from "@/lib/validation";
 import { Alert } from "@/components/ui/Alert";
@@ -26,8 +26,15 @@ export type EditableJob = {
   job_description: string; apply_url: string; contact_phone: string | null; salary_min_iqd: number | null; salary_max_iqd: number | null;
 };
 
-export function JobForm({ locale, m, job, companyDefault }: { locale: string; m: JobMessages; job?: EditableJob; companyDefault?: string }) {
-  const [state, action] = useActionState(saveJobAction, idleState);
+/**
+ * The Job form. "employer": an Employer posts or edits their own Job (goes to review, needs the scam rules).
+ * "sourced": staff post a Job found elsewhere (live at once, needs a source name and link, company required).
+ */
+export function JobForm({ locale, m, job, companyDefault, variant = "employer" }: {
+  locale: string; m: JobMessages; job?: EditableJob; companyDefault?: string; variant?: "employer" | "sourced";
+}) {
+  const sourced = variant === "sourced";
+  const [state, action] = useActionState(sourced ? postSourcedJobAction : saveJobAction, idleState);
   const fe = state.fieldErrors ?? {};
   const j = m.jobs;
   const v = (key: string, saved?: string | number | null) => pick(state, key, saved);
@@ -38,10 +45,11 @@ export function JobForm({ locale, m, job, companyDefault }: { locale: string; m:
       {job && <Hidden name="id" value={String(job.id)} />}
       {failed && state.message && <Alert tone="danger">{t(m, state.message)}</Alert>}
       {failed && !state.message && Object.keys(fe).length > 0 && <Alert tone="danger">{m.errors.checkFields}</Alert>}
+      {state.status === "success" && state.message && <Alert tone="success">{t(m, state.message)}</Alert>}
       <Field id="title" label={j.fTitle} error={t(m, fe.title, { min: 5, max: 120 })}>
         {(d, invalid) => <Input id="title" name="title" required minLength={5} maxLength={120} defaultValue={v("title", job?.job_title)} aria-describedby={d} aria-invalid={invalid} />}
       </Field>
-      <Field id="company" label={j.fCompany} hint={j.fCompanyHint} optionalLabel={m.common.optional} error={t(m, fe.company, { max: 120 })}>
+      <Field id="company" label={j.fCompany} hint={sourced ? undefined : j.fCompanyHint} optionalLabel={sourced ? undefined : m.common.optional} error={t(m, fe.company, { max: 120 })}>
         {(d, invalid) => <Input id="company" name="company" maxLength={120} defaultValue={v("company", job?.company_name)} placeholder={companyDefault} aria-describedby={d} aria-invalid={invalid} />}
       </Field>
       <div className="grid gap-5 sm:grid-cols-3">
@@ -92,6 +100,16 @@ export function JobForm({ locale, m, job, companyDefault }: { locale: string; m:
           {(d, invalid) => <Input id="salaryMax" name="salaryMax" inputMode="numeric" dir="ltr" defaultValue={v("salaryMax", job?.salary_max_iqd)} aria-describedby={d} aria-invalid={invalid} />}
         </Field>
       </div>
+      {sourced ? (
+        <div className="grid gap-5 sm:grid-cols-2">
+          <Field id="sourceName" label={j.fSourceName} hint={j.fSourceHint} error={t(m, fe.sourceName, { max: 120 })}>
+            {(d, invalid) => <Input id="sourceName" name="sourceName" required minLength={2} maxLength={120} defaultValue={v("sourceName")} aria-describedby={d} aria-invalid={invalid} />}
+          </Field>
+          <Field id="sourceUrl" label={j.fSourceUrl} error={t(m, fe.sourceUrl)}>
+            {(d, invalid) => <Input id="sourceUrl" name="sourceUrl" type="url" inputMode="url" dir="ltr" required maxLength={500} placeholder="https://" defaultValue={v("sourceUrl")} aria-describedby={d} aria-invalid={invalid} />}
+          </Field>
+        </div>
+      ) : (
       <div>
         <label className="flex items-start gap-3 text-sm">
           <input type="checkbox" name="acceptRules" defaultChecked={Boolean(job) || state.values?.acceptRules === "on"} aria-invalid={Boolean(fe.acceptRules)}
@@ -100,8 +118,9 @@ export function JobForm({ locale, m, job, companyDefault }: { locale: string; m:
         </label>
         {fe.acceptRules && <p id="acceptRules-error" className="mt-1.5 text-sm font-medium text-danger-700">{t(m, fe.acceptRules)}</p>}
       </div>
-      <p className="text-sm text-ink-subtle">{j.reviewNote}</p>
-      <div className="border-t border-ink pt-6"><SubmitButton pendingLabel={m.common.saving}>{j.submit}</SubmitButton></div>
+      )}
+      {!sourced && <p className="text-sm text-ink-subtle">{j.reviewNote}</p>}
+      <div className="border-t border-ink pt-6"><SubmitButton pendingLabel={m.common.saving}>{sourced ? j.postSourced : j.submit}</SubmitButton></div>
     </form>
   );
 }

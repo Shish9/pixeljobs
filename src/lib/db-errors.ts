@@ -31,6 +31,7 @@ const CODES: Record<string, string> = {
   renew_too_early: "jobs.renewTooEarly",
   renew_not_allowed: "errors.transitionNotAllowed",
   note_required: "jobs.reasonRequired",
+  source_required: "validation.sourceName",
 };
 
 export function dbErrorKey(error: PostgrestError | null | undefined): string {

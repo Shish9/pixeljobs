@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   fieldErrors,
   jobSchema,
+  sourcedJobSchema,
   onboardingSchema,
   passwordSchema,
   preferencesSchema,
@@ -177,5 +178,46 @@ describe("job schema (Employer posts a Job)", () => {
   it("treats the company name as optional (the poster's display name is used)", () => {
     const r = jobSchema.safeParse({ ...ok, company: "" });
     expect(r.success && r.data.company).toBe("");
+  });
+});
+
+describe("sourced job schema (staff post a Job found elsewhere)", () => {
+  const ok = {
+    title: "Accountant wanted",
+    company: "Rojava Trading",
+    description: "Keep the books and prepare monthly reports for the owner of a trading company in Duhok.",
+    city: "duhok",
+    category: "business",
+    jobType: "Full-time",
+    salaryMin: "",
+    salaryMax: "",
+    applyUrl: "https://example.com/apply",
+    phone: "",
+    sourceName: "Duhok jobs group",
+    sourceUrl: "https://example.com/group/post/1",
+  };
+
+  it("needs a source name and a real source link, and says which field", () => {
+    expect(sourcedJobSchema.safeParse(ok).success).toBe(true);
+    const noName = sourcedJobSchema.safeParse({ ...ok, sourceName: "" });
+    expect(noName.success).toBe(false);
+    if (!noName.success) expect(fieldErrors(noName.error)).toEqual({ sourceName: "validation.sourceName" });
+    const bad = sourcedJobSchema.safeParse({ ...ok, sourceUrl: "javascript:alert(1)" });
+    expect(bad.success).toBe(false);
+    if (!bad.success) expect(fieldErrors(bad.error)).toEqual({ sourceUrl: "validation.url" });
+    expect(sourcedJobSchema.safeParse({ ...ok, sourceUrl: "" }).success).toBe(false);
+  });
+
+  it("needs the company name (no profile name to fall back on) but not the scam-rules checkbox", () => {
+    const r = sourcedJobSchema.safeParse({ ...ok, company: "" });
+    expect(r.success).toBe(false);
+    if (!r.success) expect(fieldErrors(r.error)).toEqual({ company: "validation.required" });
+  });
+
+  it("keeps the same contact and salary rules as an Employer's Job", () => {
+    const none = sourcedJobSchema.safeParse({ ...ok, applyUrl: "", phone: "" });
+    expect(none.success).toBe(false);
+    if (!none.success) expect(fieldErrors(none.error)).toEqual({ contact: "validation.contactRequired" });
+    expect(sourcedJobSchema.safeParse({ ...ok, salaryMin: "500000", salaryMax: "" }).success).toBe(false);
   });
 });
