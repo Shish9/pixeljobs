@@ -159,8 +159,8 @@ export async function postSourcedJobAction(_prev: ActionState, fd: FormData): Pr
   return { status: "success", message: "jobs.sourcedPosted" };
 }
 
-/** Admin hides or restores a Job found elsewhere (any sourced Job, including another admin's). */
-export async function moderateSourcedJobAction(fd: FormData): Promise<void> {
+/** Staff hide or restore a Job outside the reports queue. moderate() decides who may: admins for any sourced Job, and the usual own/protected rules otherwise. */
+export async function moderateJobAction(fd: FormData): Promise<void> {
   const c = await ctx();
   if (!c || !c.viewer.isStaff) return;
   const ref = str(fd, "ref") ?? "";

@@ -267,7 +267,7 @@ export const MEDIA_MAX_BYTES = 5 * 1024 * 1024;
 // ---------------------------------------------------------------------------------------------------------------
 // Trust & safety (Phase 7)
 // ---------------------------------------------------------------------------------------------------------------
-export const REPORT_TARGETS = ["user", "service", "project", "portfolio", "message", "review"] as const;
+export const REPORT_TARGETS = ["user", "service", "project", "portfolio", "message", "review", "job"] as const;
 export const REPORT_REASONS = ["spam", "scam", "offensive", "inappropriate", "fake", "other"] as const;
 /** Moderation actions per target type; mirrors the CASE in public.moderate(). */
 export const MODERATION_ACTIONS = {

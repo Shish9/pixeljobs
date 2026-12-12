@@ -7,6 +7,7 @@ import {
   passwordSchema,
   preferencesSchema,
   profileSchema,
+  reportSchema,
   resetPasswordSchema,
   safeRedirectPath,
   signUpSchema,
@@ -219,5 +220,23 @@ describe("sourced job schema (staff post a Job found elsewhere)", () => {
     expect(none.success).toBe(false);
     if (!none.success) expect(fieldErrors(none.error)).toEqual({ contact: "validation.contactRequired" });
     expect(sourcedJobSchema.safeParse({ ...ok, salaryMin: "500000", salaryMax: "" }).success).toBe(false);
+  });
+});
+
+describe("report schema", () => {
+  const ok = { targetId: "4f1c2b8e-3d5a-4c6b-9e7f-0a1b2c3d4e5f", reason: "scam", details: "" };
+
+  it("accepts a Job as a report target (#21), alongside the existing ones", () => {
+    for (const targetType of ["user", "service", "project", "portfolio", "message", "review", "job"]) {
+      expect(reportSchema.safeParse({ ...ok, targetType }).success).toBe(true);
+    }
+  });
+
+  it("refuses unknown targets, non-uuid ids and a missing reason", () => {
+    expect(reportSchema.safeParse({ ...ok, targetType: "vacancy" }).success).toBe(false);
+    expect(reportSchema.safeParse({ ...ok, targetType: "job", targetId: "12" }).success).toBe(false);
+    const noReason = reportSchema.safeParse({ ...ok, targetType: "job", reason: "" });
+    expect(noReason.success).toBe(false);
+    if (!noReason.success) expect(fieldErrors(noReason.error)).toEqual({ reason: "validation.pickReason" });
   });
 });

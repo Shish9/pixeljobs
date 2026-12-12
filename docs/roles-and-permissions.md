@@ -48,3 +48,8 @@ All moderation goes through `public.moderate()` (security definer, staff-only, l
 
 - Staff (moderators and admins) can post a Job found elsewhere from `/admin/jobs` ("Post a job found elsewhere"). It goes live at once, shows "Posted by PixelJobs, source: X" with a link to the source, and is limited to 50 a day per staff member.
 - The poster can close and reopen their own sourced Job. Admins can hide (suspend) and restore any sourced Job, including their own and other admins'. Moderators cannot act on an admin's Jobs.
+
+## Reporting Jobs (#21)
+
+- Any signed-in Member except the owner can report a live Job (Report button on the Job page). 3 different reporters hide it automatically; the log shows this as "PixelJobs (automatic)".
+- Staff decide in the reports queue: Hide / Keep hidden, or Restore, or Dismiss. Hidden Jobs that aren't sourced are also listed under "Hidden jobs" on `/admin/jobs`, where staff can restore them. The usual `moderate()` rules apply: nobody acts on their own Job, moderators can't act on another staff member's Job, and admins can act on any sourced Job.

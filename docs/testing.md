@@ -27,3 +27,7 @@ The i18n unit tests also check that every translated string uses the same `{plac
 ## Sourced Jobs journey (`tests/e2e/jobs-sourced.spec.ts`)
 
 Needs `E2E_MODERATOR_EMAIL` and `E2E_PASSWORD`. The moderator posts a Job found elsewhere from `/admin/jobs` (a missing source name is refused), it is Live at once, the public list and Job page show "Posted by PixelJobs, source: X" with the source link, the label renders in Arabic, Sorani and Badini, and closing it makes the Job page 404. RLS: `supabase/tests/rls_jobs_sourced.sql` (25 checks).
+
+## Reporting a Job (`tests/e2e/jobs-report.spec.ts`)
+
+Needs `E2E_EMPLOYER_EMAIL`, `E2E_MODERATOR_EMAIL` and `E2E_PASSWORD`. The employer posts a Job and staff approve it; visitors and the owner see no Report button; the moderator reports it; the queue shows it as a "Job" with its copy and a link; staff hide it (the page 404s, the employer sees "Hidden by staff"); staff restore it from "Hidden jobs" on `/admin/jobs`; the log shows no raw dictionary keys. The auto-hide at 3 different reporters is covered by `supabase/tests/rls_reports_jobs.sql` (35 checks).

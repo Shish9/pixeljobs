@@ -70,3 +70,10 @@ npx supabase gen types typescript --project-id qguhqutloktoxbkgjhty > src/lib/da
 - Members still cannot write `source_name` or `source_url` (no column grant). The public reads them to show "Posted by PixelJobs, source: X".
 - `moderate()`: for a Job with `source_name` set, an admin skips the `own_content` and `target_protected` checks, so any admin can suspend or restore any sourced Job. Moderators keep every limit; all other targets are unchanged.
 - Tests: `supabase/tests/rls_jobs_sourced.sql` (25 checks). Rollbacks: `supabase/rollbacks/20261212200000_jobs_sourced.down.sql`, `supabase/rollbacks/20261212201000_sourced_jobs_hideable.down.sql`.
+
+## Reporting Jobs (migration `20261212210000_report_jobs`)
+
+- `reports.target_type` now allows `job`; `target_id` is the Job's `ref`. A Member can report only a live Job (published, not expired, owner active) that isn't theirs; the report stores a snapshot (title, company, first 1,500 characters of the description).
+- `private.reports_auto_hide_job()` runs after each Job report. When 3 **different** Members have open or reviewing reports on a published Job, it sets `review_status = 'suspended'` and writes a system row to `moderation_actions` (`actor_id` null, `action = 'auto_hide'`, `report_id` = the third report). One Member can report a Job only once (unique key), so 3 reports from one Member can't hide it.
+- `moderate('job', ref, 'suspend', …)` also works on an already-suspended Job ("Keep hidden" in the queue) and closes its reports. `moderate('job', ref, 'restore', …)` closes the Job's open and reviewing reports too (status `actioned`), so a restored Job needs 3 new reporters to be hidden again. Both are logged.
+- Rollback: `supabase/rollbacks/20261212210000_report_jobs.down.sql` (deletes Job reports).

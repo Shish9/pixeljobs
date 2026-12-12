@@ -13,7 +13,7 @@ export type Tier = "basic" | "standard" | "premium";
 export type ProjectStatus = "draft" | "open" | "in_review" | "assigned" | "in_progress" | "completed" | "cancelled" | "closed";
 export type ProposalStatus = "submitted" | "shortlisted" | "accepted" | "rejected" | "withdrawn" | "archived";
 export type RequestStatus = "pending" | "accepted" | "declined" | "cancelled" | "completed";
-export type ReportTarget = "user" | "service" | "project" | "portfolio" | "message" | "review";
+export type ReportTarget = "user" | "service" | "project" | "portfolio" | "message" | "review" | "job";
 export type ReportReason = "spam" | "scam" | "offensive" | "inappropriate" | "fake" | "other";
 export type ReportStatus = "open" | "reviewing" | "actioned" | "dismissed";
 
