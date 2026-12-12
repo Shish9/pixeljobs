@@ -5,7 +5,8 @@
 --    system entry to the moderation log (actor_id null, action 'auto_hide').
 --    One Member can file only one report per Job (existing unique constraint). Dismissed or actioned reports do not count.
 -- 3. moderate() 'job:suspend' also accepts a Job that is already suspended, so staff can "remove" an auto-hidden Job
---    (keep it hidden, close its reports, log the decision). Everything else in moderate() is unchanged.
+--    (keep it hidden, close its reports, log the decision). 'job:restore' also closes the Job's open and reviewing
+--    reports (status 'actioned'), from any screen. Everything else in moderate() is unchanged.
 
 alter table public.reports drop constraint reports_target_type_check;
 alter table public.reports add constraint reports_target_type_check
@@ -92,7 +93,8 @@ revoke all on function private.reports_auto_hide_job() from public, anon, authen
 create trigger reports_auto_hide_job after insert on public.reports
   for each row when (new.target_type = 'job') execute function private.reports_auto_hide_job();
 
--- Full replacement of public.moderate(); the only difference from 20261212201000 is the 'job:suspend' status list.
+-- Full replacement of public.moderate(); the only differences from 20261212201000 are the 'job:suspend' status list
+-- and closing the Job's reports in 'job:restore'.
 create or replace function public.moderate(
   p_target_type text, p_target_id uuid, p_action text, p_note text default null, p_report_id uuid default null
 )
@@ -184,6 +186,10 @@ begin
       get diagnostics n = row_count;
       perform set_config('pixeljobs.system_update', 'off', true);
       if n = 0 then raise exception 'transition_not_allowed' using errcode = 'P0001'; end if;
+      -- a restored Job starts clean: its unresolved reports are closed, so one new report cannot re-hide it
+      update public.reports set status = 'actioned', resolution_note = coalesce(p_note, resolution_note),
+             handled_by = me, handled_at = now()
+       where target_type = 'job' and target_id = p_target_id and status in ('open', 'reviewing');
     when 'message:hide' then
       select body into hidden_body from public.messages where id = p_target_id and hidden_at is null;
       if hidden_body is not null then

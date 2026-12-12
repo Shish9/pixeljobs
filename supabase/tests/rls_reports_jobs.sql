@@ -275,6 +275,23 @@ begin
   if n <> 3 then raise exception 'RLS_TEST_FAILED: admin restored only % of 3 staff-owned Jobs', n; end if;
   checks := checks + 1;
 
+  -------------------------------------------------------------------- restore straight from moderate() (not the queue) closes the reports
+  -- je2 was auto-hidden with 3 open reports (r2, r3, r4); restore it with no report id
+  set local role authenticated;
+  perform set_config('request.jwt.claims', json_build_object('sub', m, 'role', 'authenticated')::text, true);
+  perform public.moderate('job', rje2, 'restore', 'Checked from the Jobs page');
+  reset role;
+  if (select review_status from public.jobs where id = je2) <> 'published' then raise exception 'RLS_TEST_FAILED: direct restore did not publish the Job'; end if;
+  select count(*) into n from public.reports where target_type = 'job' and target_id = rje2 and status in ('open', 'reviewing');
+  if n <> 0 then raise exception 'RLS_TEST_FAILED: direct restore left % open reports', n; end if;
+  checks := checks + 1;
+  set local role authenticated;
+  perform set_config('request.jwt.claims', json_build_object('sub', r5, 'role', 'authenticated')::text, true);
+  insert into public.reports (target_type, target_id, reason) values ('job', rje2, 'scam');
+  reset role;
+  if (select review_status from public.jobs where id = je2) <> 'published' then raise exception 'RLS_TEST_FAILED: one new report re-hid a Job restored directly'; end if;
+  checks := checks + 1;
+
   raise exception 'RLS_TESTS_PASSED (% checks)', checks;
 end
 $tests$;
