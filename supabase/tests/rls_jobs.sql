@@ -8,7 +8,7 @@ declare
   u uuid := gen_random_uuid();   -- Employer with an UNCONFIRMED email
   s uuid := gen_random_uuid();   -- Job seeker only (not an Employer)
   m uuid := gen_random_uuid();   -- moderator
-  j1 bigint; r1 uuid;
+  j1 bigint; r1 uuid; e3 uuid := gen_random_uuid();
   n int; checks int := 0; v text; ts timestamptz; rsn text; slug1 text; owner1 uuid; cname text;
 begin
   insert into auth.users (id, email, aud, role, email_confirmed_at) values
@@ -17,7 +17,7 @@ begin
     (u,  u  || '@test.local', 'authenticated', 'authenticated', null),
     (s,  s  || '@test.local', 'authenticated', 'authenticated', now()),
     (m,  m  || '@test.local', 'authenticated', 'authenticated', now());
-  update public.profiles set is_employer = true where id in (e, e2, u);
+  update public.profiles set is_employer = true, display_name = 'Test Employer' where id in (e, e2, u);   -- real sign-ups always have a name
   update public.profiles set is_job_seeker = true where id = s;
   update public.profiles set is_client = true where id = m;
   insert into public.user_roles (user_id, role) values (m, 'moderator');
@@ -335,6 +335,41 @@ begin
     raise exception 'RLS_TEST_FAILED: non-staff moderated a job';
   exception when insufficient_privilege then null; end;
   checks := checks + 2;
+  reset role;
+
+  -------------------------------------------------------------------- an Employer whose mode is switched off (added with #19 decision 1)
+  -- Rule: no NEW jobs, but they can still close, reopen/renew and edit (re-reviewed) the jobs they already have.
+  update public.profiles set is_employer = false where id = e;
+  set local role authenticated;
+  perform set_config('request.jwt.claims', json_build_object('sub', e, 'role', 'authenticated')::text, true);
+  begin
+    insert into public.jobs (job_title, company_name, job_type, city, category, job_description, apply_url, rules_accepted_at)
+      values ('Another designer wanted', 'Acme', 'Full-time', 'erbil', 'design', repeat('We need another graphic designer. ', 3), 'https://example.com/apply', now());
+    raise exception 'RLS_TEST_FAILED: employer with the mode off posted a new job';
+  exception when insufficient_privilege then null; end;
+  update public.jobs set review_status = 'archived' where id = j1;
+  select review_status::text into v from public.jobs where id = j1;
+  if v <> 'archived' then raise exception 'RLS_TEST_FAILED: mode-off employer cannot close their job'; end if;
+  perform public.renew_job(j1);
+  select review_status::text into v from public.jobs where id = j1;
+  if v <> 'published' then raise exception 'RLS_TEST_FAILED: mode-off employer cannot reopen their job'; end if;
+  update public.jobs set job_title = 'Edited while the mode is off' where id = j1;
+  select review_status::text into v from public.jobs where id = j1;
+  if v <> 'pending_review' then raise exception 'RLS_TEST_FAILED: mode-off employer edit was not re-reviewed (%)', v; end if;
+  checks := checks + 4;
+  reset role;
+
+  -------------------------------------------------------------------- no usable name: the database refuses an empty company name
+  insert into auth.users (id, email, aud, role, email_confirmed_at) values (e3, e3 || '@test.local', 'authenticated', 'authenticated', now());
+  update public.profiles set is_employer = true where id = e3;      -- display_name stays empty
+  set local role authenticated;
+  perform set_config('request.jwt.claims', json_build_object('sub', e3, 'role', 'authenticated')::text, true);
+  begin
+    insert into public.jobs (job_title, company_name, job_type, city, category, job_description, apply_url, rules_accepted_at)
+      values ('Graphic designer needed', '', 'Full-time', 'erbil', 'design', repeat('We need a graphic designer. ', 3), 'https://example.com/apply', now());
+    raise exception 'RLS_TEST_FAILED: a job with no company name and no display name was accepted';
+  exception when check_violation then null; end;
+  checks := checks + 1;
   reset role;
 
   raise exception 'RLS_TESTS_PASSED (% checks)', checks;
