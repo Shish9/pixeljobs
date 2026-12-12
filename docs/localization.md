@@ -8,8 +8,12 @@
 | `kmr` | Kurdish — Badini (Kurmanji, Duhok) | Arabic / RTL | `ckb-IQ` (fallback) | ICU has no Arabic-script Kurmanji; numbers/dates use Sorani data |
 
 - URLs are prefixed (`/ckb/settings`). The proxy picks a locale from the `pj_locale` cookie, then `Accept-Language`.
-- Dictionaries: `src/i18n/dictionaries/*.ts`. `en.ts` defines the `Dictionary` type, so a missing key in another
-  language is a **type error**; a unit test also checks keys and `{placeholder}` parity.
+- Dictionaries: `src/i18n/dictionaries/*.ts`. `en.ts` is the source and defines the `Dictionary` type. Arabic, Sorani
+  and Badini are `DeepPartial<Dictionary>`: they may omit a key (or leave it empty) and `getDictionary()` merges them over
+  English (`src/i18n/merge.ts`), so a missing key **renders the English string**. A key that English lacks is a type
+  error and a failing test, and `{placeholder}`s must match. Add new strings in English first, then list any drafted
+  translations in `docs/needs-owner-review.md`.
+- `npx vitest run tests/unit/i18n-fallback.test.ts` prints, per language, the keys still awaiting translation.
 - Server Components load dictionaries with `getDictionary(locale)`; client forms receive only the sections they need.
 - Formatting: server components use `getFormatters(locale)` (`src/i18n/format-server.ts`) → `fmt.number`, `fmt.date`,
   `fmt.money`, which respect the visitor's **digit style**: Arabic-Indic (١٢٣, default for ar/ckb/kmr) or Western (123).

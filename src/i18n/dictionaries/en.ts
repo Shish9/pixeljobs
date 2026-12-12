@@ -1,5 +1,5 @@
 /**
- * English source dictionary. All other locales must provide every key (enforced by the `Dictionary` type).
+ * English source dictionary. Other locales may omit keys; a missing key renders this English text (see ../merge.ts).
  * Placeholders use `{name}` and are filled with `interpolate()` from `@/i18n/interpolate`.
  */
 const en = {

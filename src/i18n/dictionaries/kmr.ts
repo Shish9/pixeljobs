@@ -1,10 +1,11 @@
 import type { Dictionary } from "./en";
+import type { DeepPartial } from "../merge";
 
 /**
  * Northern Kurdish — Badini (Duhok) dialect in Arabic script.
  * Draft translation: MUST be reviewed by a native Badini speaker before launch — see docs/localization.md.
  */
-const kmr: Dictionary = {
+const kmr: DeepPartial<Dictionary> = {
   meta: {
     siteName: "PixelJobs",
     title: "PixelJobs — فریلانسەرێن شارەزا ل کوردستانێ و عیراقێ",
