@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PixelJobs redesign, three directions (issue #15)</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fff;color:#161616;font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1060px;margin:0 auto;padding:40px 20px 80px}
+h1{font-size:34px;line-height:1.2;margin:0 0 8px}h2{font-size:24px;margin:0}h3{font-size:14px;text-transform:uppercase;letter-spacing:.08em;color:#5b5b5b;margin:22px 0 6px}
+p{margin:0 0 10px;max-width:72ch}code{background:#f0f0f0;padding:2px 5px}
+.dir{display:grid;grid-template-columns:200px minmax(0,1fr);gap:8px 32px;border-top:2px solid #161616;padding:26px 0 30px;margin-top:30px}
+.dir .letter{font:800 96px/1 system-ui,sans-serif}.dir .letter small{display:block;font-size:16px;font-weight:700;margin-top:6px}
+ol.idea{margin:0;padding-inline-start:20px}ol.idea li{margin-bottom:6px}
+table{border-collapse:collapse;width:100%;font-size:15px}td,th{text-align:start;padding:7px 10px 7px 0;border-bottom:1px solid #ddd;vertical-align:top}th{white-space:nowrap}
+.links a{display:inline-block;margin:0 10px 6px 0;color:#161616}
+.note{background:#f4f4f4;padding:14px 16px;margin-top:20px}
+@media (max-width:700px){.dir{grid-template-columns:1fr}.dir .letter{font-size:64px}}
+</style></head>
+<body><main>
+<h1>PixelJobs redesign: three directions</h1>
+<p>Throwaway prototype for issue #15. Plain HTML and CSS, not connected to the app or the database. Sample content only; every figure with a dashed underline is a placeholder. There are no ratings or testimonials anywhere, because the product has none yet.</p>
+<p>Each direction has four screens: Home, a Job page, a Freelancer profile and a Service page. Every screen has a language switch (English, Arabic, Sorani) and a light/dark switch in its header. The bar at the top of every screen jumps to the same screen in another direction.</p>
+<p><b>To open:</b> open this file in a browser, or serve the folder with <code>python3 -m http.server 8080 -d prototype/issue-15-v2</code> and go to <code>localhost:8080</code>. You can also add <code>?lang=ar&amp;theme=dark</code> to any screen's address.</p>
+
+<section class="dir"><div class="letter">A<small>Signboard</small></div><div>
+<ol class="idea">
+<li><b>The idea.</b> The words are the design: the reader’s language is set huge, with the other two underneath like a trilingual shop sign, and Jobs and Freelance are two equal halves of one board.</li>
+<li><b>Who it speaks to.</b> Someone on a phone who reads Sorani, Arabic or English and wants to see at a glance that the site speaks their language and has work in their city.</li>
+<li><b>What it refuses.</b> It has no hero photo and no decoration, and it uses no colour except one red that only ever means “do this”.</li></ol>
+<h3>Local choices</h3><table>
+<tr><th>Stacked three-language hero</th><td>Shop signs in Erbil and Duhok carry Kurdish, Arabic and English stacked one above the other, and the hero copies that.</td></tr>
+<tr><th>Heavy Kufi type</th><td>Noto Kufi Arabic in Black weight is close to the geometric lettering on Kurdish shop fronts and road signs.</td></tr>
+<tr><th>Pomegranate red</th><td>The colour of the Halabja pomegranate harvest. It is used on action buttons only.</td></tr>
+<tr><th>“A logo by Thursday. A cashier by Sunday.”</th><td>The working week here runs Sunday to Thursday, so the headline speaks in that week.</td></tr></table>
+<h3>Screens</h3><p class="links"><a href="a/home.html">Home</a><a href="a/job.html">Job</a><a href="a/profile.html">Freelancer profile</a><a href="a/service.html">Service</a> · <a href="a/home.html?lang=ar">Arabic</a><a href="a/home.html?lang=ckb">Sorani</a><a href="a/home.html?theme=dark">Dark</a></p>
+</div></section>
+
+<section class="dir"><div class="letter">B<small>Front page</small></div><div>
+<ol class="idea">
+<li><b>The idea.</b> Each Job and Service is treated as a story worth reading: the home page is a newspaper front page with two equal lead stories, Jobs and Freelance, set in Naskh book type.</li>
+<li><b>Who it speaks to.</b> Employers and Freelancers who decide slowly and want context first (who, where, what the day looks like), and older readers who grew up with newspapers.</li>
+<li><b>What it refuses.</b> It uses no cards, no icons standing in for pictures and no stars. Its structure comes only from rules, columns and type.</li></ol>
+<h3>Local choices</h3><table>
+<tr><th>Large Naskh type (Amiri)</th><td>This is the type of Arabic and Kurdish books and newspapers. It reads as serious and local, not as a tech product.</td></tr>
+<tr><th>Turquoise</th><td>The turquoise comes from the glazed tiles of the Choli minaret in Erbil.</td></tr>
+<tr><th>City datelines on headlines</th><td>Regional papers file stories this way, and here the city matters more than the category.</td></tr>
+<tr><th>“This week, by city” table</th><td>It works like a newspaper’s markets table. Kirkuk, Baghdad and Basra sit next to the Kurdistan cities.</td></tr></table>
+<h3>Screens</h3><p class="links"><a href="b/home.html">Home</a><a href="b/job.html">Job</a><a href="b/profile.html">Freelancer profile</a><a href="b/service.html">Service</a> · <a href="b/home.html?lang=ar">Arabic</a><a href="b/home.html?lang=ckb">Sorani</a><a href="b/home.html?theme=dark">Dark</a></p>
+</div></section>
+
+<section class="dir"><div class="letter">C<small>Board</small></div><div>
+<ol class="idea">
+<li><b>The idea.</b> This is the fastest way to scan everything: two equal dense lists, Jobs and Services, filtered by city with one tap, with prices in thousands of IQD the way people write them in job channels.</li>
+<li><b>Who it speaks to.</b> Job seekers who already scroll Telegram and Facebook job channels every day and want more listings per screen, not more design.</li>
+<li><b>What it refuses.</b> It has no hero and no marketing copy, and the home page has one image slot only. The only colour is the yellow price tag.</li></ol>
+<h3>Local choices</h3><table>
+<tr><th>Prices in thousands (“450–550”)</th><td>Salaries appear this way in local Telegram and Facebook job posts.</td></tr>
+<tr><th>Yellow price tag</th><td>It copies the yellow price stickers on bazaar shelves. Because it is the only colour, the eye finds the price first.</td></tr>
+<tr><th>City chips before anything else</th><td>People here search by city before they search by trade.</td></tr>
+<tr><th>Vazirmatn</th><td>A clear Arabic-script sans that covers every Sorani letter and stays legible at small sizes.</td></tr></table>
+<h3>Screens</h3><p class="links"><a href="c/home.html">Home</a><a href="c/job.html">Job</a><a href="c/profile.html">Freelancer profile</a><a href="c/service.html">Service</a> · <a href="c/home.html?lang=ar">Arabic</a><a href="c/home.html?lang=ckb">Sorani</a><a href="c/home.html?theme=dark">Dark</a></p>
+</div></section>
+
+<section class="dir"><div class="letter">·<small>All three</small></div><div>
+<table>
+<tr><th>Eastern Arabic digits</th><td>Arabic and Sorani screens use ٠–٩ and show IQD as د.ع, as on local receipts and price tags.</td></tr>
+<tr><th>RTL designed first</th><td>Arabic and Sorani get their own type sizes and line heights, because Arabic script needs more height. The layout is not just mirrored.</td></tr>
+<tr><th>Sorani coverage tested</th><td>Each Arabic-script font was checked for ڵ ێ ۆ ڕ ە ڤ. Markazi Text and Readex Pro failed and were not used.</td></tr>
+<tr><th>Image slots</th><td>Every image slot is a flat grey block that shows its aspect ratio and a one-line description of the photo it needs. None of the photos are invented or hotlinked.</td></tr>
+<tr><th>Trust copy</th><td>The copy follows what the product does today: staff check Jobs, three reports hide a Job, reviews appear only after a finished Engagement, and payment stays between the two people. Nothing implies escrow or guarantees.</td></tr></table>
+<p class="note">The prototype covers English, Arabic and Sorani. Badini would reuse the Sorani layout and type. Screenshots are in <a href="screenshots/">screenshots/</a>.</p>
+</div></section>
+</main></body></html>
