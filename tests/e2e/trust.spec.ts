@@ -50,6 +50,8 @@ test("message, complete, review both ways, report and moderate", async ({ browse
   const client = await signIn(browser, C!);
   await client.goto(`/en/services/${serviceId}`);
   await client.getByLabel("Message to the freelancer").fill(`We need subtitles for a 2-minute café ad (${stamp}).`);
+  await client.getByRole("button", { name: "Next" }).click(); // guided request (#23): need, deadline and budget, review
+  await client.getByRole("button", { name: "Next" }).click();
   await client.getByRole("button", { name: "Request this package" }).click();
   await expect(client.getByText("Request sent.")).toBeVisible();
 
