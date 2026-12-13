@@ -43,3 +43,7 @@ Needs `E2E_ADMIN_EMAIL`, `E2E_MODERATOR_EMAIL`, `E2E_MEMBER_EMAIL` (username `e2
 ## Backup script (`tests/unit/backup.test.ts`)
 
 Runs `scripts/backup.sh` with a stand-in `pg_dump` on `PATH` (no real database). Checks that a missing secret fails and is named without printing values; that a run leaves exactly one `.sql.gpg` file with no plaintext in it and none beside it; that only the passphrase opens it; that triggers are switched off in the restore script; and that a failed dump or a dump with no tables fails and leaves nothing behind. It does not test the dump against the real database or a restore into a project; see `docs/known-limitations.md`.
+
+## Guided Service request (#23)
+
+`tests/e2e/service-request-guided.spec.ts` needs `E2E_FREELANCER_EMAIL` (freelancer mode, has a username), `E2E_CLIENT_EMAIL` (client mode) and `E2E_PASSWORD`. It publishes one Service, checks the trust details (no numbers when there are no reviews), walks the three steps, checks that a past deadline and a junk budget are refused and nothing typed is lost, and checks the freelancer receives one normal Service request. It also runs axe and an overflow check in Arabic, Sorani and Badini. Delete the test Service and requests afterwards.

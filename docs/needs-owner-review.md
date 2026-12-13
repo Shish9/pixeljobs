@@ -357,3 +357,63 @@ trust.act_role_grant | kmr | هاتە کرن چاڤدێر
 trust.act_role_revoke | ar | أُزيلت صلاحية الإشراف
 trust.act_role_revoke | ckb | ڕۆڵی چاودێری لابرا
 trust.act_role_revoke | kmr | ڕۆلا چاڤدێریێ هاتە ڤەبرن
+market.stepOf | ar | الخطوة {n} من {total}
+market.stepNeed | ar | ما تحتاجه
+market.stepWhen | ar | الموعد والميزانية
+market.stepReview | ar | المراجعة والإرسال
+market.guidedNext | ar | التالي
+market.guidedBack | ar | رجوع
+market.fDeadline | ar | الموعد النهائي
+market.fDeadlineHint | ar | اختياري. اتركه فارغًا إن كنت مرنًا.
+market.fBudgetIqd | ar | ميزانيتك (دينار)
+market.fBudgetIqdHint | ar | اختياري. ما يمكنك إنفاقه. تتفق على السعر النهائي مع المستقل.
+market.reviewTitle | ar | راجع طلبك
+market.reviewNotGiven | ar | غير محدد
+market.briefBudget | ar | الميزانية
+market.trustTitle | ar | عن هذا المستقل
+market.trustMemberSince | ar | عضو منذ {date}
+market.trustReviewed | ar | التعاملات المكتملة التي لها تقييم: {count}
+market.trustNoReviews | ar | لا توجد تقييمات بعد.
+market.trustLanguages | ar | اللغات
+market.paymentGuaranteeNote | ar | الدفع بينك وبين المستقل. لا يضمنه PixelJobs.
+validation.deadline | ar | اختر تاريخًا من اليوم فصاعدًا.
+market.stepOf | ckb | هەنگاوی {n} لە {total}
+market.stepNeed | ckb | چیت پێویستە
+market.stepWhen | ckb | کۆتا کات و بودجە
+market.stepReview | ckb | پێداچوونەوە و ناردن
+market.guidedNext | ckb | دواتر
+market.guidedBack | ckb | گەڕانەوە
+market.fDeadline | ckb | کۆتا کات
+market.fDeadlineHint | ckb | ئارەزوومەندانە. ئەگەر نەرمیت بەتاڵی بهێڵەرەوە.
+market.fBudgetIqd | ckb | بودجەکەت (دینار)
+market.fBudgetIqdHint | ckb | ئارەزوومەندانە. ئەو بڕەی دەتوانیت خەرجی بکەیت. نرخی کۆتایی لەگەڵ فریلانسەر ڕێک دەکەویت.
+market.reviewTitle | ckb | داواکارییەکەت بپشکنە
+market.reviewNotGiven | ckb | دیاری نەکراوە
+market.briefBudget | ckb | بودجە
+market.trustTitle | ckb | دەربارەی ئەم فریلانسەرە
+market.trustMemberSince | ckb | ئەندام لە {date}ەوە
+market.trustReviewed | ckb | ئەنگەیجمێنتە تەواوبووەکان کە هەڵسەنگاندنیان هەیە: {count}
+market.trustNoReviews | ckb | هێشتا هیچ هەڵسەنگاندنێک نییە.
+market.trustLanguages | ckb | زمانەکان
+market.paymentGuaranteeNote | ckb | پارەدان لە نێوان تۆ و فریلانسەردایە. PixelJobs گەرەنتی ناکات.
+validation.deadline | ckb | ڕێکەوتێک هەڵبژێرە کە ئەمڕۆ یان دواتر بێت.
+market.stepOf | kmr | قۆناغا {n} ژ {total}
+market.stepNeed | kmr | تو چ پێدڤی
+market.stepWhen | kmr | دەمێ دوماهیێ و بودجە
+market.stepReview | kmr | پشکنین و فرێکرن
+market.guidedNext | kmr | پاشتر
+market.guidedBack | kmr | ڤەگەڕیان
+market.fDeadline | kmr | دەمێ دوماهیێ
+market.fDeadlineHint | kmr | ئارەزوومەندانە. ئەگەر تو ب ئاسانی یی، چۆل بهێلە.
+market.fBudgetIqd | kmr | بودجەیا تە (دینار)
+market.fBudgetIqdHint | kmr | ئارەزوومەندانە. ئەو بڕێ تو دشێی خەرج بکەی. بهایێ دوماهیێ دگەل فریلانسەری ڕێک دکەڤی.
+market.reviewTitle | kmr | داخوازیا خۆ ببینە
+market.reviewNotGiven | kmr | نەهاتیە دیارکرن
+market.briefBudget | kmr | بودجە
+market.trustTitle | kmr | دەربارەی ڤی فریلانسەری
+market.trustMemberSince | kmr | ئەندام ژ {date}
+market.trustReviewed | kmr | کارێن تەمامبووی یێن هەلسەنگاندنا وان هەی: {count}
+market.trustNoReviews | kmr | هێشتا چ هەلسەنگاندن نینن.
+market.trustLanguages | kmr | زمان
+market.paymentGuaranteeNote | kmr | پارەدان د ناڤبەرا تە و فریلانسەری دایە. PixelJobs گەرەنتیێ ناکەت.
+validation.deadline | kmr | ڕێکەوتەکێ هەلبژێرە یێ ئەڤرۆ یان پاشتر.

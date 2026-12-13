@@ -79,3 +79,8 @@
 - Backups are weekly, so up to a week of data can be lost. Artifacts are kept for 90 days; older ones are deleted by GitHub.
 - GitHub switches scheduled workflows off after 60 days without repository activity, like the keep-alive.
 - Anyone with the passphrase and read access to the artifact can read all data. Keep the passphrase out of the repository.
+
+## Service page trust details (#23)
+
+- "Completed Engagements with a review" counts the freelancer's published reviews. Completed Engagements nobody reviewed are not counted, because Service requests are visible only to the two people involved. A true public count would need a database change.
+- The guided request stores its deadline and budget as lines inside the one message (no new columns), so they can't be filtered or sorted.
