@@ -287,6 +287,16 @@ export async function staffUserList(query: string, limit = 50) {
   return data ?? [];
 }
 
+/** Staff roles by user id. Row level security lets only admins read other people's roles, so others get only their own. */
+export async function staffRolesFor(ids: string[]): Promise<Map<string, string[]>> {
+  const map = new Map<string, string[]>();
+  const supabase = await db();
+  if (!supabase || ids.length === 0) return map;
+  const { data } = await supabase.from("user_roles").select("user_id, role").in("user_id", ids);
+  for (const r of data ?? []) map.set(r.user_id, [...(map.get(r.user_id) ?? []), r.role]);
+  return map;
+}
+
 export async function moderationCounts() {
   const supabase = await db();
   if (!supabase) return { open: 0, reviewing: 0, suspendedUsers: 0, actions7d: 0 };

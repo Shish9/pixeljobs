@@ -5,9 +5,10 @@ import { isLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { getFormatters } from "@/i18n/format-server";
 import { requireStaff } from "@/lib/auth";
-import { staffUserList } from "@/lib/trust";
+import { staffRolesFor, staffUserList } from "@/lib/trust";
 import { Badge, EmptyState } from "@/components/ui/Card";
 import { AdminShell, ModerationForm } from "@/components/admin/AdminShell";
+import { RoleControl } from "@/components/admin/RoleControl";
 
 export const metadata: Metadata = { robots: { index: false, follow: false } };
 
@@ -18,6 +19,8 @@ export default async function AdminUsersPage({ params, searchParams }: PageProps
   const sp = await searchParams;
   const q = typeof sp.q === "string" ? sp.q.slice(0, 60) : "";
   const [dict, fmt, users] = await Promise.all([getDictionary(lang), getFormatters(lang), staffUserList(q)]);
+  // Roles are shown, and changed, by admins only.
+  const roles = viewer.isAdmin ? await staffRolesFor(users.map((u) => u.id)) : new Map<string, string[]>();
   const tr = dict.trust;
   const a = dict.admin;
   const statusLabel = { active: a.statusActive, suspended: a.statusSuspended, deactivated: a.statusDeactivated } as const;
@@ -45,6 +48,12 @@ export default async function AdminUsersPage({ params, searchParams }: PageProps
                   {" · "}{fmt.date(u.created_at)}
                 </p>
               </div>
+              {(roles.get(u.id) ?? []).includes("admin") && <Badge>{a.roleAdmin}</Badge>}
+              {(roles.get(u.id) ?? []).includes("moderator") && <Badge>{a.roleModerator}</Badge>}
+              {viewer.isAdmin && u.id !== viewer.user.id && !(roles.get(u.id) ?? []).includes("admin") && (
+                <RoleControl locale={lang} userId={u.id} isModerator={(roles.get(u.id) ?? []).includes("moderator")}
+                  m={{ admin: dict.admin, errors: dict.errors, validation: dict.validation, common: dict.common }} />
+              )}
               <Badge tone={u.account_status === "active" ? "success" : "danger"}>{statusLabel[u.account_status]}</Badge>
               {u.id !== viewer.user.id && u.account_status !== "deactivated" && (
                 <ModerationForm locale={lang} dict={dict} targetType="user" targetId={u.id} withNote={false}

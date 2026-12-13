@@ -10,7 +10,7 @@
 | Job seeker | `profiles.is_job_seeker` | A mode a Member can switch on, to find and save Jobs. Saving a Job needs it (enforced in the database); nothing else depends on it yet. |
 | Everyone signed in | — | Save services, projects and freelancers privately (and Jobs, with Job seeker mode). All four modes (Freelancer, Client, Employer, Job seeker) can be active on one account; you can never request your own service or propose on your own project. |
 | Moderator | `user_roles.role = 'moderator'` | Read all profiles (incl. private / suspended); access `/admin`. Cannot grant roles or edit users directly. |
-| Admin | `user_roles.role = 'admin'` | Moderator rights + grant/revoke roles of *other* users (cannot remove own admin role). |
+| Admin | `user_roles.role = 'admin'` | Moderator rights + grant/revoke roles of *other* users (cannot remove own admin role). The admin users screen (`/admin/users`) has "Make moderator" and "Remove moderator" for admins only; moderators don't see them, and an admin's own row and other admins have no role button. Every grant and revoke is written to the moderation log (`role_grant` / `role_revoke`) by a trigger, whoever makes it. |
 
 Enforcement layers: proxy (optimistic redirect) → server guards (`requireViewer`, `requireStaff`) → zod validation →
 **RLS policies + column-level GRANTs** (authoritative). Users cannot change `id`, `account_status`, `onboarded_at` or
