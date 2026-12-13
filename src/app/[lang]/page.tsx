@@ -46,20 +46,29 @@ export default async function HomePage({ params, searchParams }: PageProps<"/[la
         </div>
       </Container>
 
-      {/* Two ways to work */}
+      {/* Two ways to use PixelJobs: Freelance and Jobs get equal space and equal weight */}
       <Container className="mt-20">
-        <h2 className="border-b border-ink pb-3 text-h2 font-extrabold">{h.pathsTitle}</h2>
-        <div className="grid md:grid-cols-2">
-          {[
-            { title: h.servicesTitle, body: h.servicesBody },
-            { title: h.projectsTitle, body: h.projectsBody },
-          ].map((p, i) => (
-            <div key={p.title} className={`py-6 ${i === 0 ? "md:border-e md:border-line md:pe-8" : "border-t border-line md:border-t-0 md:ps-8"}`}>
-              <h3 className="text-xl font-bold">{p.title}</h3>
-              <p className="mt-2 text-lg leading-relaxed text-ink-muted">{p.body}</p>
+        <section aria-labelledby="paths">
+          <h2 id="paths" className="border-b border-ink pb-3 text-h2 font-extrabold">{h.pathsTitle}</h2>
+          <div className="grid md:grid-cols-2">
+            <div className="py-6 md:border-e md:border-line md:pe-8">
+              <h3 className="text-xl font-bold">{dict.nav.freelance}</h3>
+              <p className="mt-2 text-lg leading-relaxed text-ink-muted">{h.freelanceBody}</p>
+              <p className="mt-4 flex flex-wrap gap-x-6 gap-y-2 font-semibold">
+                <Link href={`/${lang}/services`} className="underline underline-offset-4 hover:text-brand-600">{dict.market.servicesTitle}</Link>
+                <Link href={`/${lang}/projects`} className="underline underline-offset-4 hover:text-brand-600">{dict.market.projectsTitle}</Link>
+              </p>
             </div>
-          ))}
-        </div>
+            <div className="border-t border-line py-6 md:border-t-0 md:ps-8">
+              <h3 className="text-xl font-bold">{dict.nav.jobs}</h3>
+              <p className="mt-2 text-lg leading-relaxed text-ink-muted">{h.jobsBody}</p>
+              <p className="mt-4 flex flex-wrap gap-x-6 gap-y-2 font-semibold">
+                <Link href={`/${lang}/jobs`} className="underline underline-offset-4 hover:text-brand-600">{dict.nav.browseJobs}</Link>
+                <Link href={`/${lang}/dashboard/jobs/new`} className="underline underline-offset-4 hover:text-brand-600">{dict.jobs.newJob}</Link>
+              </p>
+            </div>
+          </div>
+        </section>
       </Container>
 
       {/* What you can hire for: a ruled list, no fake listings */}
@@ -109,7 +118,6 @@ export default async function HomePage({ params, searchParams }: PageProps<"/[la
           </div>
           <div className="flex flex-col gap-3 sm:items-end">
             <ButtonLink href={`/${lang}/sign-up`} variant="dark" size="lg">{dict.nav.join}</ButtonLink>
-            <Link href={`/${lang}/jobs`} className="text-[0.95rem] underline underline-offset-4 hover:text-brand-600">{h.jobsLink}</Link>
           </div>
         </div>
       </Container>

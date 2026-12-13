@@ -1,6 +1,7 @@
 import "server-only";
 import type { Tables } from "@/lib/database.types";
 import { createClient } from "@/lib/supabase/server";
+import type { JobFilters } from "@/lib/job-filters";
 
 /**
  * Jobs posted by Employers. Legacy imported rows have review_status NULL and are hidden by RLS and by every
@@ -22,16 +23,18 @@ export type PublicJob = Pick<
 
 const live = () => new Date().toISOString();
 
-export async function listJobs(): Promise<PublicJob[]> {
+export async function listJobs(filters: JobFilters = {}): Promise<PublicJob[]> {
   const supabase = await createClient();
   if (!supabase) return [];
-  const { data, error } = await supabase
+  let query = supabase
     .from("jobs")
     .select(PUBLIC_COLUMNS)
     .eq("review_status", "published")
-    .gt("expires_at", live())
-    .order("approved_at", { ascending: false })
-    .limit(200);
+    .gt("expires_at", live());
+  if (filters.city) query = query.eq("city", filters.city);
+  if (filters.category) query = query.eq("category", filters.category);
+  if (filters.type) query = query.eq("job_type", filters.type);
+  const { data, error } = await query.order("approved_at", { ascending: false }).limit(200);
   if (error) {
     console.error("[jobs] list failed", error.message);
     return [];
@@ -154,4 +157,16 @@ export async function sourcedJobs(): Promise<PublicJob[]> {
     .order("approved_at", { ascending: false })
     .limit(50);
   return (data ?? []) as unknown as PublicJob[];
+}
+
+/** The Jobs a Member saved. Reads go through RLS, so a Job that was hidden, closed or has expired simply isn't returned. */
+export async function savedJobs(userId: string): Promise<PublicJob[]> {
+  const supabase = await createClient();
+  if (!supabase) return [];
+  const { data: rows } = await supabase.from("saved_items").select("item_id, created_at").eq("user_id", userId).eq("item_type", "job").order("created_at", { ascending: false });
+  const refs = (rows ?? []).map((r) => r.item_id);
+  if (refs.length === 0) return [];
+  const { data } = await supabase.from("jobs").select(PUBLIC_COLUMNS).in("ref", refs).eq("review_status", "published").gt("expires_at", live());
+  const byRef = new Map(((data ?? []) as unknown as PublicJob[]).map((j) => [j.ref, j]));
+  return refs.flatMap((r) => byRef.get(r) ?? []);
 }

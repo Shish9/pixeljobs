@@ -10,6 +10,7 @@ import { listServices } from "@/lib/market";
 import { ButtonLink } from "@/components/ui/Button";
 import { Container, EmptyState } from "@/components/ui/Card";
 import { FilterBar } from "@/components/market/FilterBar";
+import { FreelanceTabs } from "@/components/market/FreelanceTabs";
 import { PageHead, ServiceTile } from "@/components/market/parts";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/services">): Promise<Metadata> {
@@ -32,6 +33,7 @@ export default async function ServicesPage({ params, searchParams }: PageProps<"
   const m = dict.market;
   return (
     <Container className="py-10 sm:py-14">
+      <FreelanceTabs locale={lang} label={dict.nav.freelance} services={dict.market.servicesTitle} projects={dict.market.projectsTitle} current="services" />
       <PageHead
         title={m.servicesTitle}
         intro={m.servicesIntro}

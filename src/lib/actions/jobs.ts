@@ -169,3 +169,33 @@ export async function moderateJobAction(fd: FormData): Promise<void> {
   await c.supabase.rpc("moderate", { p_target_type: "job", p_target_id: ref, p_action: action, p_note: null, p_report_id: null });
   revalidatePath(`/${localeFrom(fd)}`, "layout");
 }
+
+/**
+ * Save or unsave a Job for the signed-in Member. Saving needs Job seeker mode (the database enforces it too).
+ * "enable_and_save" is the one-tap path for a Member without the mode: they tapped a button that says so, so the mode is
+ * switched on first and the Job saved. Every failure comes back as a message the page shows; nothing fails silently.
+ */
+export async function toggleSavedJobAction(_prev: ActionState, fd: FormData): Promise<ActionState> {
+  const c = await ctx();
+  if (!c) return forbidden;
+  const ref = str(fd, "ref") ?? "";
+  const op = str(fd, "op");
+  if (!UUID.test(ref) || (op !== "save" && op !== "unsave" && op !== "enable_and_save")) return forbidden;
+
+  if (op === "unsave") {
+    const { error } = await c.supabase.from("saved_items").delete().eq("user_id", c.userId).eq("item_type", "job").eq("item_id", ref);
+    if (error) return { status: "error", message: dbErrorKey(error) };
+  } else {
+    if (!c.viewer.profile.is_job_seeker) {
+      if (op === "save") return { status: "error", message: "jobs.needJobSeeker" };
+      const { error } = await c.supabase.from("profiles").update({ is_job_seeker: true }).eq("id", c.userId);
+      if (error) return { status: "error", message: dbErrorKey(error) };
+    }
+    const { error } = await c.supabase.from("saved_items").insert({ item_type: "job", item_id: ref });
+    if (error && error.code !== "23505") {   // 23505: already saved, which is the state they asked for
+      return { status: "error", message: error.code === "42501" ? "jobs.saveUnavailable" : dbErrorKey(error) };
+    }
+  }
+  revalidatePath(`/${localeFrom(fd)}`, "layout");
+  return { status: "success" };
+}

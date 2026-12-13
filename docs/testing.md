@@ -31,3 +31,7 @@ Needs `E2E_MODERATOR_EMAIL` and `E2E_PASSWORD`. The moderator posts a Job found 
 ## Reporting a Job (`tests/e2e/jobs-report.spec.ts`)
 
 Needs `E2E_EMPLOYER_EMAIL`, `E2E_MODERATOR_EMAIL` and `E2E_PASSWORD`. The employer posts a Job and staff approve it; visitors and the owner see no Report button; the moderator reports it; the queue shows it as a "Job" with its copy and a link; staff hide it (the page 404s, the employer sees "Hidden by staff"); staff restore it from "Hidden jobs" on `/admin/jobs`; the log shows no raw dictionary keys. The auto-hide at 3 different reporters is covered by `supabase/tests/rls_reports_jobs.sql` (35 checks).
+
+## Saving and finding Jobs (`tests/e2e/jobs-save.spec.ts`)
+
+Needs `E2E_EMPLOYER_EMAIL`, `E2E_MODERATOR_EMAIL` and `E2E_PASSWORD`. Filters (city, category, employment type) show in the URL and unknown values are ignored; a visitor sees "Sign in to save jobs"; a Member without Job seeker mode who taps Save is told to turn the mode on and does so with one tap that also saves; the dashboard lists saved Jobs and unsaves them; a Job seeker saves in one tap. A second test checks that Freelance and Jobs have equal weight in navigation, the home page and search. The rule itself (Job seeker mode, readable Job, own rows only) is covered by `supabase/tests/rls_saved_jobs.sql` (17 checks). Posting Jobs is rate limited, so repeated runs in a short time can hit "Too many attempts".
