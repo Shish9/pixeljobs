@@ -39,3 +39,7 @@ Needs `E2E_EMPLOYER_EMAIL`, `E2E_MODERATOR_EMAIL` and `E2E_PASSWORD`. Filters (c
 ## Moderator role (`tests/e2e/staff-roles.spec.ts`)
 
 Needs `E2E_ADMIN_EMAIL`, `E2E_MODERATOR_EMAIL`, `E2E_MEMBER_EMAIL` (username `e2e.member`) and `E2E_PASSWORD`. A moderator sees no role buttons; the admin sees them for others but not on their own row; granting and revoking change the badge and button and show in the moderation log with who did it. The database rules are in `supabase/tests/rls_staff_roles.sql` (21 checks). Scripts that count the whole moderation log delete the setup role-grant rows first, because since #24 those inserts are logged.
+
+## Backup script (`tests/unit/backup.test.ts`)
+
+Runs `scripts/backup.sh` with a stand-in `pg_dump` on `PATH` (no real database). Checks that a missing secret fails and is named without printing values; that a run leaves exactly one `.sql.gpg` file with no plaintext in it and none beside it; that only the passphrase opens it; that triggers are switched off in the restore script; and that a failed dump or a dump with no tables fails and leaves nothing behind. It does not test the dump against the real database or a restore into a project; see `docs/known-limitations.md`.

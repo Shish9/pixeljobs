@@ -1,0 +1,39 @@
+name: Backup
+
+# Once a week this dumps the database, encrypts it with a passphrase and keeps the encrypted file as a workflow artifact.
+# The repository is public, so artifacts are public too: ONLY the encrypted file is ever uploaded (see scripts/backup.sh).
+# It also runs on demand (Actions tab -> Backup -> Run workflow). Restore steps are in docs/deployment.md.
+on:
+  schedule:
+    - cron: "41 3 * * 0"   # every Sunday at 03:41 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      # Repository secrets only. A missing one fails the run.
+      BACKUP_DATABASE_URL: ${{ secrets.BACKUP_DATABASE_URL }}
+      BACKUP_PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
+      BACKUP_OUT_DIR: backup-out
+    steps:
+      - uses: actions/checkout@v4
+      # The database runs PostgreSQL 17; pg_dump must be the same version or newer.
+      - name: Install the PostgreSQL 17 client
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq postgresql-common
+          sudo /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh -y
+          sudo apt-get install -y -qq postgresql-client-17
+      - run: bash scripts/backup.sh
+      - name: Upload the encrypted backup
+        uses: actions/upload-artifact@v4
+        with:
+          name: pixeljobs-backup-encrypted
+          path: backup-out/*.sql.gpg      # only the encrypted file; never a plain .sql
+          if-no-files-found: error
+          retention-days: 90              # the longest GitHub allows
