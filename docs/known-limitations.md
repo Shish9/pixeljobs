@@ -84,3 +84,9 @@
 
 - "Completed Engagements with a review" counts the freelancer's published reviews. Completed Engagements nobody reviewed are not counted, because Service requests are visible only to the two people involved. A true public count would need a database change.
 - The guided request stores its deadline and budget as lines inside the one message (no new columns), so they can't be filtered or sorted.
+
+## Policy text (#25)
+
+- The terms promise "one appeal by email, answered within 7 days", but no public contact email exists yet (the footer shows WhatsApp and Instagram only, until ownership of the domain is confirmed). Publish an address before launch, or change the sentence.
+- There is no verified badge in the app. The terms say so, and say what the badge would mean if it is added.
+- The new sections are English in Arabic, Sorani and Badini until the owner reviews translations (`getLegal` appends sections marked with a key). All four pages are still marked as drafts and still need a lawyer.

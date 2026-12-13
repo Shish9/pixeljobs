@@ -417,3 +417,4 @@ market.trustNoReviews | kmr | هێشتا چ هەلسەنگاندن نینن.
 market.trustLanguages | kmr | زمان
 market.paymentGuaranteeNote | kmr | پارەدان د ناڤبەرا تە و فریلانسەری دایە. PixelJobs گەرەنتیێ ناکەت.
 validation.deadline | kmr | ڕێکەوتەکێ هەلبژێرە یێ ئەڤرۆ یان پاشتر.
+legal.terms sections "We do not guarantee payments", "Scam rules", "Appeals", "Verified badge" and legal.safety section "What PixelJobs can and can't do" | ar, ckb, kmr | English fallback; translate (and have a lawyer review) before launch
