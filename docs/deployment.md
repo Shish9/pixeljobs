@@ -58,3 +58,37 @@ Add these under Settings → Secrets and variables → Actions (as **secrets**; 
 Never put the service-role/secret key here. The script never prints these values.
 GitHub switches scheduled workflows off after 60 days without any repository activity. If the repository goes quiet, re-enable
 the workflow in the Actions tab.
+
+
+## Weekly backup (`.github/workflows/backup.yml`)
+
+Free Supabase projects have no point-in-time backups you control, so a scheduled GitHub Actions workflow takes one every Sunday
+at 03:41 UTC (and on demand: Actions tab → Backup → Run workflow). `scripts/backup.sh` dumps the `public` schema (tables, data,
+policies, grants, functions) plus the sign-in accounts (`auth.users`, `auth.identities`) and **encrypts the dump while it is being
+written**, with GPG (AES-256) and a passphrase. A plaintext dump never touches disk, and the workflow uploads only the
+`*.sql.gpg` file. The repository is public and so are its artifacts, which is why the passphrase matters. The file is kept as the
+artifact `pixeljobs-backup-encrypted` for 90 days, the longest GitHub allows.
+
+Add these under Settings → Secrets and variables → Actions, as **secrets** (never variables):
+
+| Name | Value |
+| --- | --- |
+| `BACKUP_DATABASE_URL` | The Supabase **Session pooler** connection string (Project → Connect), with the database password filled in. Use the pooler, not the direct connection: GitHub's runners only have IPv4 and the free direct connection is IPv6 only |
+| `BACKUP_PASSPHRASE` | A long random passphrase (say 6 or more random words). **Keep a copy somewhere that is not this repository, such as a password manager. If it is lost, every backup is unreadable** |
+
+A missing secret, a failed dump, a dump with no tables or a file that does not open with the passphrase fails the run, so it
+shows red in the Actions tab. The script never prints the secrets. After adding them, run the workflow once by hand and then do a
+trial restore (below) into a throwaway project, so you know it works before you need it.
+
+### Restore
+
+1. Actions tab → Backup → pick a green run → download the artifact `pixeljobs-backup-encrypted` and unzip it.
+2. Decrypt it (it asks for the passphrase): `gpg --output restore.sql --decrypt pixeljobs-<time>.sql.gpg`
+3. Create a new, empty Supabase project (or reset a staging one). Its `auth` schema and API roles already exist; the backup only brings the data and the `public` schema.
+4. Load it with the new project's **direct or session pooler** connection string: `psql "<connection string>" -v ON_ERROR_STOP=1 -f restore.sql`. The file starts by switching triggers off for the session, so profile rows come back exactly as they were instead of being created twice.
+5. Check it: row counts of `profiles`, `jobs`, `services`, `projects`; sign in with a known account; open the admin screen.
+6. Point the site at the new project (the Supabase URL and publishable key in Vercel, and the keep-alive and backup secrets here), then delete `restore.sql`: it is the unencrypted data.
+
+What a backup does **not** contain: files in Storage (profile photos and portfolio images; the database only keeps their paths), the
+project's settings (auth providers, SMTP, redirect URLs: see #28), and edge function code. Passwords are stored as hashes in
+`auth.users` and stay hashed. Treat the decrypted file as sensitive, as it holds every Member's email address and messages.

@@ -70,3 +70,12 @@
 - The screen only grants and revokes the moderator role. Making someone an admin, or removing an admin, is still done in SQL; the database would allow an admin to do it through the API, and the change would be logged.
 - A role change made in SQL or by deleting an account is logged with no actor and shows as "System".
 - The log says which role changed and for whom, not why; there is no note field on role changes yet.
+
+## Backups (#27)
+
+- Backups cover the database only. Photos and portfolio images in Storage are not included, and a restore brings back their paths, not the files.
+- The workflow has not yet run against the real database: it needs `BACKUP_DATABASE_URL` and `BACKUP_PASSPHRASE` added by the owner (#28). Run it once by hand and do a trial restore into a throwaway project before relying on it.
+- The restore steps are untested against a fresh Supabase project. They are written from how `pg_dump` and Supabase behave; the first trial restore may need small changes, which should go into `docs/deployment.md`.
+- Backups are weekly, so up to a week of data can be lost. Artifacts are kept for 90 days; older ones are deleted by GitHub.
+- GitHub switches scheduled workflows off after 60 days without repository activity, like the keep-alive.
+- Anyone with the passphrase and read access to the artifact can read all data. Keep the passphrase out of the repository.
