@@ -6,6 +6,8 @@ import { defaultLocale, isLocale, type Locale } from "@/i18n/config";
 import type { ActionState } from "@/lib/action-state";
 import { getViewer } from "@/lib/auth";
 import { dbErrorKey } from "@/lib/db-errors";
+import { getDictionary } from "@/i18n/dictionaries";
+import { composeRequestMessage } from "@/lib/request-brief";
 import { removeMedia, uploadMedia } from "@/lib/media";
 import { createClient } from "@/lib/supabase/server";
 import {
@@ -28,7 +30,7 @@ import {
   profileDetailsSchema,
   projectSchema,
   proposalSchema,
-  requestSchema,
+  guidedRequestSchema,
   serviceSchema,
 } from "@/lib/validation";
 
@@ -301,10 +303,18 @@ export async function requestServiceAction(_prev: ActionState, fd: FormData): Pr
   const c = await ctx();
   if (!c) return forbidden;
   const values = echo(fd);
-  const parsed = requestSchema.safeParse({ serviceId: str(fd, "serviceId"), tier: str(fd, "tier"), message: str(fd, "message") });
+  const parsed = guidedRequestSchema.safeParse({
+    serviceId: str(fd, "serviceId"), tier: str(fd, "tier"), message: str(fd, "message"), deadline: str(fd, "deadline"), budget: str(fd, "budget"),
+  });
   if (!parsed.success) return { status: "error", fieldErrors: fieldErrors(parsed.error), values };
+  // The guided answers go into the same `message` column as before: the freelancer reads one normal Service request.
+  const dict = await getDictionary(localeFrom(fd));
+  const message = composeRequestMessage(
+    { need: parsed.data.message, deadline: parsed.data.deadline, budget: parsed.data.budget },
+    { deadline: dict.market.fDeadline, budget: dict.market.briefBudget },
+  );
   const { error } = await c.supabase.from("service_requests").insert({
-    service_id: parsed.data.serviceId, tier: parsed.data.tier, message: parsed.data.message,
+    service_id: parsed.data.serviceId, tier: parsed.data.tier, message,
   });
   if (error) return { status: "error", message: dbErrorKey(error), values };
   revalidatePath(`/${localeFrom(fd)}/dashboard/requests`);

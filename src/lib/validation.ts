@@ -234,6 +234,33 @@ export const requestSchema = z.object({
   message: trimmed.min(20, msg("validation.tooShort")).max(2000, msg("validation.tooLong")),
 });
 
+/** Calendar date as typed in a date input: real, and not in the past (compared in UTC, so a day of slack at most). */
+const futureDate = z
+  .string()
+  .optional()
+  .transform((v) => (v ?? "").trim())
+  .refine((v) => {
+    if (v === "") return true;
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(v)) return false;
+    const d = new Date(`${v}T00:00:00Z`);
+    return !Number.isNaN(d.getTime()) && d.toISOString().slice(0, 10) === v && v >= new Date().toISOString().slice(0, 10);
+  }, msg("validation.deadline"))
+  .transform((v) => (v === "" ? null : v));
+
+/** Same Service request as before: tier plus a message, now guided as need, deadline and budget. */
+export const guidedRequestSchema = z.object({
+  serviceId: z.uuid(),
+  tier: z.enum(TIERS),
+  message: trimmed.min(20, msg("validation.tooShort")).max(1500, msg("validation.tooLong")),
+  deadline: futureDate,
+  budget: z
+    .string()
+    .optional()
+    .transform((v) => (v ? normalizeDigits(v) : ""))
+    .refine((v) => v === "" || /^\d{1,12}$/.test(v), msg("validation.amount"))
+    .transform((v) => (v === "" ? null : Number(v))),
+});
+
 export const projectSchema = z
   .object({
     title: trimmed.min(10, msg("validation.tooShort")).max(120, msg("validation.tooLong")),

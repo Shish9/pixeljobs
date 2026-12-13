@@ -173,6 +173,14 @@ export async function ratingsFor(userIds: string[]): Promise<Map<string, Rating>
   return new Map((data ?? []).map((r) => [r.reviewee_id, { count: r.review_count, avg: Number(r.rating_avg) }]));
 }
 
+/** When the Member joined, from the public profile row. Null when it can't be read. */
+export async function memberSince(userId: string): Promise<string | null> {
+  const supabase = await db();
+  if (!supabase) return null;
+  const { data } = await supabase.from("profiles").select("created_at").eq("id", userId).maybeSingle();
+  return data?.created_at ?? null;
+}
+
 export async function serviceRatings(serviceIds: string[]): Promise<Map<string, Rating>> {
   const supabase = await db();
   const ids = [...new Set(serviceIds)];
