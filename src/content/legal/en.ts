@@ -81,6 +81,36 @@ const en: LegalSet = {
         ],
       },
       {
+        k: "no-guarantee",
+        h: "We do not guarantee payments",
+        p: [
+          "PixelJobs does not guarantee that a member will pay or be paid, or that work will be delivered. We judge conduct on the platform, not payments or the quality of work. Reviews are the main protection members have.",
+        ],
+      },
+      {
+        k: "scam-rules",
+        h: "Scam rules",
+        p: [
+          "These rules apply to every Job, Service, Project and message. It is not allowed to ask anyone for an application fee or any payment to apply or to start, to ask for ID documents or bank details before an agreement is made, or to offer paid work abroad.",
+          "Posting a Job needs a confirmed email address and a working phone or WhatsApp contact.",
+          "Breaking a scam rule hides the Job or listing at once. A second offence suspends the account.",
+        ],
+      },
+      {
+        k: "appeals",
+        h: "Appeals",
+        p: [
+          "If we hide your content or suspend your account, you can make one appeal by email to the contact address published on PixelJobs. Say what was hidden and why you think it was a mistake. We answer within 7 days.",
+        ],
+      },
+      {
+        k: "verified-badge",
+        h: "Verified badge",
+        p: [
+          "PixelJobs does not offer a verified badge yet. If we add one, it will mean only that the owner of PixelJobs confirmed that member's phone number and identity. It is not a guarantee that the person is trustworthy, will deliver the work, or will pay.",
+        ],
+      },
+      {
         h: "Limits",
         p: ["PixelJobs is provided as it is, while it is being built. We are not responsible for losses from agreements between users."],
       },
@@ -145,6 +175,14 @@ const en: LegalSet = {
         p: [
           "Never share passwords, verification codes or bank card details. PixelJobs staff will never ask for them.",
           "Be careful opening files or links from people you don't know.",
+        ],
+      },
+      {
+        k: "no-guarantee",
+        h: "What PixelJobs can and can't do",
+        p: [
+          "PixelJobs does not guarantee payments between members. We look at conduct: we can hide content and suspend accounts that break the rules. We cannot get your money back.",
+          "Reviews from completed work are the best signal you have, so read them before you agree.",
         ],
       },
       {
