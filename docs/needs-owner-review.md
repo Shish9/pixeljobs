@@ -357,6 +357,11 @@ trust.act_role_grant | kmr | هاتە کرن چاڤدێر
 trust.act_role_revoke | ar | أُزيلت صلاحية الإشراف
 trust.act_role_revoke | ckb | ڕۆڵی چاودێری لابرا
 trust.act_role_revoke | kmr | ڕۆلا چاڤدێریێ هاتە ڤەبرن
+
+## #23: Guided Service request and trust details
+
+Key | Language | Text
+--- | --- | ---
 market.stepOf | ar | الخطوة {n} من {total}
 market.stepNeed | ar | ما تحتاجه
 market.stepWhen | ar | الموعد والميزانية
@@ -417,4 +422,7 @@ market.trustNoReviews | kmr | هێشتا چ هەلسەنگاندن نینن.
 market.trustLanguages | kmr | زمان
 market.paymentGuaranteeNote | kmr | پارەدان د ناڤبەرا تە و فریلانسەری دایە. PixelJobs گەرەنتیێ ناکەت.
 validation.deadline | kmr | ڕێکەوتەکێ هەلبژێرە یێ ئەڤرۆ یان پاشتر.
+
+## #25: Policy text
+
 legal.terms sections "We do not guarantee payments", "Scam rules", "Appeals", "Verified badge" and legal.safety section "What PixelJobs can and can't do" | ar, ckb, kmr | English fallback; translate (and have a lawyer review) before launch
