@@ -1,0 +1,24 @@
+name: Keep alive
+
+# Free Supabase projects pause after a week without activity. Once a day this requests the site and makes one
+# light read, so the project stays awake. It also runs on demand (Actions tab -> Keep alive -> Run workflow).
+on:
+  schedule:
+    - cron: "17 5 * * *"   # every day at 05:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      # Repository secrets (or, for the public values, repository variables). A missing one fails the run.
+      SITE_URL: ${{ secrets.SITE_URL || vars.SITE_URL }}
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL || vars.SUPABASE_URL }}
+      SUPABASE_PUBLISHABLE_KEY: ${{ secrets.SUPABASE_PUBLISHABLE_KEY || vars.SUPABASE_PUBLISHABLE_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash scripts/keep-alive.sh
