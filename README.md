@@ -3,11 +3,13 @@
 A local-first freelance marketplace for Kurdistan and Iraq — fixed-price services, client projects and
 proposals, in **English, Arabic, Sorani (ckb) and Badini (kmr)** with full right-to-left support.
 
-> Status: **Phase 6 (marketplace core) complete.** Freelancer profiles and portfolios, fixed-price services with
-> Basic/Standard/Premium packages, service requests, client projects with a full lifecycle, proposals with
-> shortlist/accept, saved items, and search across all of it — in four languages. Messaging, reviews and moderation
-> tools are Phase 7. PixelJobs does **not** process payments. Services, projects, proposals, messaging, reviews and
-> moderation tools arrive in Phases 6–7. PixelJobs does **not** process payments.
+> Status: **public beta, built and waiting on the owner's launch steps.** Both sides are in: the freelance
+> marketplace (Services, Projects, Proposals, messaging, Reviews, a guided Service request) and the Jobs board (Employers
+> post Jobs, staff approve each one, Job seekers filter and save them, Members report scams). Staff tools, policy
+> pages (drafts), a daily keep-alive and an encrypted weekly backup are in place. PixelJobs does **not** process
+> payments, hold money, offer escrow or guarantee payment between members. Remaining launch steps are in
+> [the roadmap](docs/roadmap.md); decisions and their reasons live on the
+> [wayfinder map](https://github.com/Shish9/pixeljobs/issues/1) and the [beta spec](https://github.com/Shish9/pixeljobs/issues/16).
 
 ## Stack
 
