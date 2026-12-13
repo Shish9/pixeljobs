@@ -12,6 +12,9 @@ import { safeExternalUrl } from "@/lib/text";
 import { buttonClasses } from "@/components/ui/Button";
 import { Badge, Card, Container } from "@/components/ui/Card";
 import { SourceLabel, cityLabel, salaryLabel, typeLabel } from "@/components/jobs/JobParts";
+import { savedSet } from "@/lib/market";
+import { SaveJobButton } from "@/components/jobs/SaveJobButton";
+import { pickJobMessages } from "@/components/jobs/messages";
 import { ReportButton } from "@/components/trust/TrustForms";
 import { pickTrustMessages } from "@/components/trust/messages";
 
@@ -32,6 +35,7 @@ export default async function JobPage({ params }: PageProps<"/[lang]/jobs/[slug]
   const j = dict.jobs;
   // Signed-in Members who don't own the Job may report it (3 different reporters hide it until staff decide).
   const tm = viewer && viewer.user.id !== job.owner_id ? pickTrustMessages(dict) : undefined;
+  const saved = viewer ? (await savedSet(viewer.user.id)).has(`job:${job.ref}`) : false;
   const applyUrl = job.apply_url ? safeExternalUrl(job.apply_url) : null;
   const city = cityLabel(dict, job.city);
   const salary = salaryLabel(dict, fmt, job);
@@ -73,6 +77,13 @@ export default async function JobPage({ params }: PageProps<"/[lang]/jobs/[slug]
               </p>
             )}
             <p className="mt-3 text-xs text-ink-subtle">{j.applyNote}</p>
+            <div className="mt-4 border-t border-line pt-4">
+              {viewer ? (
+                <SaveJobButton locale={lang} jobRef={job.ref} saved={saved} jobSeeker={viewer.profile.is_job_seeker} m={pickJobMessages(dict)} />
+              ) : (
+                <Link href={`/${lang}/sign-in?next=${encodeURIComponent(`/${lang}/jobs/${slug}`)}`} className="inline-flex min-h-11 items-center text-sm font-semibold underline underline-offset-4">{j.signInToSave}</Link>
+              )}
+            </div>
           </Card>
           <Card className="p-5">
             <h2 className="font-bold">{j.safetyTitle}</h2>

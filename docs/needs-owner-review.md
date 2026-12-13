@@ -291,3 +291,51 @@ jobs.hiddenIntro | kmr | ئەو هەلێن ستافی ڤەشارتین، یان 
 jobs.hiddenEmpty | ar | لا توجد وظائف مخفية.
 jobs.hiddenEmpty | ckb | هیچ هەلێکی شاراوە نییە.
 jobs.hiddenEmpty | kmr | چ هەلێن ڤەشارتی نینن.
+nav.freelance | ar | عمل حر
+nav.freelance | ckb | فریلانس
+nav.freelance | kmr | فریلانس
+nav.browseJobs | ar | تصفح الوظائف
+nav.browseJobs | ckb | گەڕان بەدوای هەلەکان
+nav.browseJobs | kmr | هەلان ببینە
+home.freelanceBody | ar | استأجر مستقلين محليين لخدمات بسعر ثابت، أو انشر مشروعاً واستقبل العروض. الأسعار بالدينار العراقي.
+home.freelanceBody | ckb | فریلانسەری ناوخۆیی بۆ خزمەتگوزاری بە نرخی جێگیر بگرە، یان پڕۆژەیەک بڵاو بکەرەوە و پێشنیار وەربگرە. نرخەکان بە دیناری عێراقین.
+home.freelanceBody | kmr | فریلانسەرێن ناڤخۆیی بۆ خزمەتگوزاریێن ب بەهایەکێ جێگیر بگرە، یان پرۆژەیەکێ بەلاڤ بکە و پێشنیاران وەربگرە. بها ب دیناری عیراقینە.
+home.jobsBody | ar | تصفح وظائف من أصحاب عمل في العراق وكردستان، أو انشر وظيفة إن كنت توظّف. يراجع فريقنا كل وظيفة قبل عرضها. وتتقدّم لصاحب العمل مباشرة.
+home.jobsBody | ckb | هەلی کار لە خاوەنکارانی عێراق و کوردستان ببینە، یان ئەگەر کارمەند دەگریت هەلێک بڵاو بکەرەوە. ستاف هەر هەلێک پێش لیستکردن دەبینێت. ڕاستەوخۆ بۆ خاوەنکار داوا دەکەیت.
+home.jobsBody | kmr | هەلێن کاری ژ خودان کارێن عیراق و کوردستانێ ببینە، یان ئەگەر کارمەندان وەردگری هەلەکێ بەلاڤ بکە. ستاف هەر هەلەکێ بەری لیستکرنێ دبینیت. تو ڕاستەوخۆ داخوازیێ ل خودان کار دکەی.
+jobs.filterLabel | ar | تصفية الوظائف
+jobs.filterLabel | ckb | پاڵاوتنی هەلەکان
+jobs.filterLabel | kmr | فلتەرکرنا هەلان
+jobs.filterAny | ar | الكل
+jobs.filterAny | ckb | هەموو
+jobs.filterAny | kmr | هەمی
+jobs.filterShow | ar | عرض الوظائف
+jobs.filterShow | ckb | پیشاندانی هەلەکان
+jobs.filterShow | kmr | هەلان نیشان بدە
+jobs.filterClear | ar | مسح التصفية
+jobs.filterClear | ckb | پاککردنەوەی پاڵاوتن
+jobs.filterClear | kmr | فلتەران پاقژ بکە
+jobs.save | ar | حفظ الوظيفة
+jobs.save | ckb | پاشەکەوتکردنی هەل
+jobs.save | kmr | هەلێ پاشەکەفت بکە
+jobs.saved | ar | محفوظة
+jobs.saved | ckb | پاشەکەوتکراوە
+jobs.saved | kmr | هاتیە پاشەکەفتکرن
+jobs.needJobSeeker | ar | فعّل وضع الباحث عن عمل لحفظ الوظائف
+jobs.needJobSeeker | ckb | دۆخی گەڕان بەدوای کار چالاک بکە بۆ پاشەکەوتکردنی هەلەکان
+jobs.needJobSeeker | kmr | دۆخێ گەڕیان ل کار چالاک بکە دا هەلان پاشەکەفت بکەی
+jobs.needJobSeekerHint | ar | يمكنك تغيير الأوضاع لاحقاً من الإعدادات.
+jobs.needJobSeekerHint | ckb | دەتوانیت دۆخەکانت دواتر لە ڕێکخستنەکان بگۆڕیت.
+jobs.needJobSeekerHint | kmr | تو دشێی دۆخان پاشی د ڕێکخستناندا بگوهۆڕی.
+jobs.enableAndSave | ar | تفعيل وحفظ
+jobs.enableAndSave | ckb | چالاککردن و پاشەکەوتکردن
+jobs.enableAndSave | kmr | چالاک بکە و پاشەکەفت بکە
+jobs.signInToSave | ar | سجّل الدخول لحفظ الوظائف
+jobs.signInToSave | ckb | بچۆ ژوورەوە بۆ پاشەکەوتکردنی هەلەکان
+jobs.signInToSave | kmr | ژ بۆ پاشەکەفتکرنا هەلان بچە ژۆر
+jobs.saveUnavailable | ar | لا يمكن حفظ هذه الوظيفة لأنها لم تعد معروضة.
+jobs.saveUnavailable | ckb | ناتوانرێت ئەم هەلە پاشەکەوت بکرێت چونکە چیتر لیست نەکراوە.
+jobs.saveUnavailable | kmr | ئەڤ هەل ناهێتە پاشەکەفتکرن چونکی ئیدی ل لیستێ نینە.
+market.savedJobs | ar | وظائف
+market.savedJobs | ckb | هەلەکانی کار
+market.savedJobs | kmr | هەلێن کاری

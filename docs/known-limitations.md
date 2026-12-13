@@ -59,3 +59,8 @@
 
 - The keep-alive keeps the free Supabase project from pausing, but GitHub disables scheduled workflows after 60 days with no repository activity; someone must re-enable it then. The workflow only runs once its three secrets are added.
 - It proves the site and the database answer. It is not monitoring: nobody is paged, and the only alert is GitHub's failed-run email.
+
+## Saved Jobs (#22)
+
+- A saved Job stays in the database when staff hide it or it expires, but it leaves the saved list because the Member can no longer read it. It comes back if staff restore the Job.
+- Turning Job seeker mode off does not remove saved Jobs and they stay listed; the mode only gates saving a new one.
