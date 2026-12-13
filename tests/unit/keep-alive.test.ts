@@ -1,4 +1,4 @@
-import { spawn } from "node:child_process";
+import { execFile } from "node:child_process";
 import { createServer, type Server } from "node:http";
 import type { AddressInfo } from "node:net";
 import { afterEach, describe, expect, it } from "vitest";
@@ -13,11 +13,9 @@ afterEach(() => new Promise<void>((done) => (server ? server.close(() => done())
 
 function run(env: Record<string, string>) {
   return new Promise<{ code: number | null; out: string }>((resolve) => {
-    const child = spawn("bash", [SCRIPT], { env: { PATH: process.env.PATH ?? "", ...env } });
-    let out = "";
-    child.stdout.on("data", (d) => (out += d));
-    child.stderr.on("data", (d) => (out += d));
-    child.on("close", (code) => resolve({ code, out }));
+    execFile("bash", [SCRIPT], { env: { ...env, PATH: process.env.PATH ?? "" } as unknown as NodeJS.ProcessEnv }, (error, stdout, stderr) => {
+      resolve({ code: error ? (typeof error.code === "number" ? error.code : 1) : 0, out: `${stdout}${stderr}` });
+    });
   });
 }
 
