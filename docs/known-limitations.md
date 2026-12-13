@@ -64,3 +64,9 @@
 
 - A saved Job stays in the database when staff hide it or it expires, but it leaves the saved list because the Member can no longer read it. It comes back if staff restore the Job.
 - Turning Job seeker mode off does not remove saved Jobs and they stay listed; the mode only gates saving a new one.
+
+## Moderator role (#24)
+
+- The screen only grants and revokes the moderator role. Making someone an admin, or removing an admin, is still done in SQL; the database would allow an admin to do it through the API, and the change would be logged.
+- A role change made in SQL or by deleting an account is logged with no actor and shows as "System".
+- The log says which role changed and for whom, not why; there is no note field on role changes yet.

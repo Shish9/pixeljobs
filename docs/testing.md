@@ -35,3 +35,7 @@ Needs `E2E_EMPLOYER_EMAIL`, `E2E_MODERATOR_EMAIL` and `E2E_PASSWORD`. The employ
 ## Saving and finding Jobs (`tests/e2e/jobs-save.spec.ts`)
 
 Needs `E2E_EMPLOYER_EMAIL`, `E2E_MODERATOR_EMAIL` and `E2E_PASSWORD`. Filters (city, category, employment type) show in the URL and unknown values are ignored; a visitor sees "Sign in to save jobs"; a Member without Job seeker mode who taps Save is told to turn the mode on and does so with one tap that also saves; the dashboard lists saved Jobs and unsaves them; a Job seeker saves in one tap. A second test checks that Freelance and Jobs have equal weight in navigation, the home page and search. The rule itself (Job seeker mode, readable Job, own rows only) is covered by `supabase/tests/rls_saved_jobs.sql` (17 checks). Posting Jobs is rate limited, so repeated runs in a short time can hit "Too many attempts".
+
+## Moderator role (`tests/e2e/staff-roles.spec.ts`)
+
+Needs `E2E_ADMIN_EMAIL`, `E2E_MODERATOR_EMAIL`, `E2E_MEMBER_EMAIL` (username `e2e.member`) and `E2E_PASSWORD`. A moderator sees no role buttons; the admin sees them for others but not on their own row; granting and revoking change the badge and button and show in the moderation log with who did it. The database rules are in `supabase/tests/rls_staff_roles.sql` (21 checks). Scripts that count the whole moderation log delete the setup role-grant rows first, because since #24 those inserts are logged.

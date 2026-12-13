@@ -127,11 +127,34 @@ begin
   checks := checks + 2;
   reset role;
 
+  -- (the claim set above outlives `reset role`; clear it so these run like the SQL editor, with nobody signed in)
+  perform set_config('request.jwt.claims', '', true);
+
   -- a change made outside the app (no signed-in user, e.g. the SQL editor) is logged with no actor
   delete from public.moderation_actions where action in ('role_grant', 'role_revoke');
   insert into public.user_roles (user_id, role) values (usr2, 'moderator');
   select * into r from public.moderation_actions where action = 'role_grant' and target_id = usr2;
   if not found or r.actor_id is not null then raise exception 'RLS_TEST_FAILED: change outside the app not logged as system'; end if;
+  checks := checks + 1;
+
+  -- deleting a staff user's account works, and logs the loss of their role with no actor (nobody was signed in as them)
+  delete from public.moderation_actions where action in ('role_grant', 'role_revoke');
+  delete from auth.users where id = adm2;
+  select * into r from public.moderation_actions where action = 'role_revoke' and target_id = adm2;
+  if not found then raise exception 'RLS_TEST_FAILED: deleting a staff account did not log a role_revoke'; end if;
+  if r.actor_id is not null or r.note <> 'admin' then
+    raise exception 'RLS_TEST_FAILED: account-deletion revoke has an actor or the wrong role (%, %)', r.actor_id, r.note;
+  end if;
+  if exists (select 1 from public.user_roles where user_id = adm2) then
+    raise exception 'RLS_TEST_FAILED: deleted account kept a role';
+  end if;
+  checks := checks + 3;
+
+  -- test cleanup: log rows about the removed accounts can be deleted afterwards, leaving none behind
+  delete from auth.users where id in (mod, usr2);
+  delete from public.moderation_actions where target_type = 'user' and target_id in (adm, adm2, mod, usr, usr2);
+  select count(*) into n from public.moderation_actions where target_type = 'user' and target_id in (adm, adm2, mod, usr, usr2);
+  if n <> 0 then raise exception 'RLS_TEST_FAILED: % role log rows remain after cleanup', n; end if;
   checks := checks + 1;
 
   raise exception 'RLS_TESTS_PASSED (% checks)', checks;

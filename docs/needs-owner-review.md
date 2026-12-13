@@ -339,3 +339,21 @@ jobs.saveUnavailable | kmr | ئەڤ هەل ناهێتە پاشەکەفتکرن �
 market.savedJobs | ar | وظائف
 market.savedJobs | ckb | هەلەکانی کار
 market.savedJobs | kmr | هەلێن کاری
+admin.makeModerator | ar | تعيين كمشرف
+admin.makeModerator | ckb | بیکە بە چاودێر
+admin.makeModerator | kmr | بکە چاڤدێر
+admin.removeModerator | ar | إزالة صلاحية الإشراف
+admin.removeModerator | ckb | لابردنی ڕۆڵی چاودێر
+admin.removeModerator | kmr | ڕۆلا چاڤدێریێ ببە
+admin.roleModerator | ar | مشرف
+admin.roleModerator | ckb | چاودێر
+admin.roleModerator | kmr | چاڤدێر
+admin.roleAdmin | ar | مدير
+admin.roleAdmin | ckb | بەڕێوەبەر
+admin.roleAdmin | kmr | بەڕێڤەبەر
+trust.act_role_grant | ar | عُيّن مشرفاً
+trust.act_role_grant | ckb | کرا بە چاودێر
+trust.act_role_grant | kmr | هاتە کرن چاڤدێر
+trust.act_role_revoke | ar | أُزيلت صلاحية الإشراف
+trust.act_role_revoke | ckb | ڕۆڵی چاودێری لابرا
+trust.act_role_revoke | kmr | ڕۆلا چاڤدێریێ هاتە ڤەبرن

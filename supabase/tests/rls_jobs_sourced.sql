@@ -20,6 +20,8 @@ begin
   update public.profiles set is_employer = true where id = e;
   update public.profiles set account_status = 'suspended' where id = z;
   insert into public.user_roles (user_id, role) values (s, 'moderator'), (u, 'moderator'), (z, 'moderator');
+  -- setup grants staff roles as postgres; since #24 each grant is logged, and this script counts log rows, so drop that setup noise
+  delete from public.moderation_actions where action = 'role_grant';
 
   -- the Employer has an ordinary Job waiting for review
   set local role authenticated;

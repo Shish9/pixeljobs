@@ -38,6 +38,7 @@ with explicit approval.
 | `service_requests` | the two parties; staff | clients insert `service_id, tier, message` only; parties update `status` | price/delivery snapshotted from the package by trigger; transitions: freelancer pending→accepted/declined, accepted→completed; client pending/accepted→cancelled; max 20/day |
 | `projects` | listed (open…completed, not suspended, active client, public or members-only); owner; staff | clients | lifecycle trigger (draft→open→in_review⇄open→closed/cancelled; assigned only via an accepted proposal; assigned→in_progress→completed); confirmed email to open; max 10/day |
 | `proposals` | the freelancer and the project's client; staff | freelancers insert; parties update `status` | one per freelancer per project; only own published portfolio items may be attached; accepting assigns the project; max 30/day |
+| `user_roles` | self, admins (all) | admins (`granted_by` = themselves) | admins, never their own role; every insert/delete is logged to `moderation_actions` by trigger `user_roles_log_change` (`20261214100000_staff_role_log`) |
 | `saved_items` | owner | owner | services, projects, freelancers, Jobs (saving a Job needs Job seeker mode and a Job the Member can read; enforced by the policy, `20261213100000_saved_jobs`) |
 
 Trigger errors surface as short codes (`email_not_confirmed`, `service_needs_package`, `rate_limited`,
