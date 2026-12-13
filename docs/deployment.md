@@ -39,3 +39,22 @@ Authentication → Emails
 
 `pixeljobs.co` currently shows a registrar "recently registered" parking page. Confirm ownership before pointing it at
 Vercel or configuring email on it. Until then, no `@pixeljobs.co` address is shown in the UI.
+
+## Daily keep-alive (`.github/workflows/keep-alive.yml`)
+
+Free Supabase projects pause after a week without activity. A scheduled GitHub Actions workflow runs every day at 05:17 UTC
+(and on demand: Actions tab → Keep alive → Run workflow). It runs `scripts/keep-alive.sh`, which requests `<site>/en` and makes
+one `limit=1` read of the public Jobs list with the publishable key. Any non-2xx answer fails the run, and so does a missing setting.
+A failed run shows red in the Actions tab and GitHub emails the people watching the repository.
+
+Add these under Settings → Secrets and variables → Actions (as **secrets**; the workflow also accepts repository **variables** of the same name):
+
+| Name | Value |
+| --- | --- |
+| `SITE_URL` | The production origin, e.g. `https://pixeljobs.co` once it points at Vercel (until then the Vercel URL) |
+| `SUPABASE_URL` | `https://<ref>.supabase.co` |
+| `SUPABASE_PUBLISHABLE_KEY` | The `sb_publishable_…` key. It is public by design; it can read only what any visitor can read |
+
+Never put the service-role/secret key here. The script never prints these values.
+GitHub switches scheduled workflows off after 60 days without any repository activity. If the repository goes quiet, re-enable
+the workflow in the Actions tab.

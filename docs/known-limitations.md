@@ -54,3 +54,8 @@
 - Auto-hide counts open and reviewing reports from 3 different Members. Several accounts run by one person can still hide a Job until staff restore it; restoring closes those reports.
 - The owner isn't told who reported, and gets no message when a Job is hidden; they see "Hidden by staff" on their Jobs page.
 - An admin's ordinary Employer Job can't be approved by anyone (moderate() protects admins), so it never goes public and can't be reported.
+
+## Keep-alive (#26)
+
+- The keep-alive keeps the free Supabase project from pausing, but GitHub disables scheduled workflows after 60 days with no repository activity; someone must re-enable it then. The workflow only runs once its three secrets are added.
+- It proves the site and the database answer. It is not monitoring: nobody is paged, and the only alert is GitHub's failed-run email.
