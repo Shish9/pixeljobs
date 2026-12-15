@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PixelJobs · Prototype round 3</title>
+<link rel="icon" href="brand/favicon.svg" type="image/svg+xml">
+<script>(function(){var d=document.documentElement,t=new URLSearchParams(location.search).get("theme");try{t=t||localStorage.getItem("pj3-theme")}catch(e){}d.dataset.theme=t==="dark"||t==="light"?t:(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..900&display=swap">
+<link rel="stylesheet" href="shared/style.css">
+<style>
+.ix h1{font:900 clamp(44px,12vw,112px)/.95 var(--lat);font-variation-settings:"wdth" 75;padding:32px 0 10px}
+.ix h2{font:900 clamp(28px,7vw,44px)/1 var(--lat);font-variation-settings:"wdth" 75;margin:0 0 12px}
+.ix section{padding:26px 0;border-top:2px solid var(--line)}
+.vs3{display:grid;gap:0}@media(min-width:900px){.vs3{grid-template-columns:repeat(3,minmax(0,1fr))}.vs3>div+div{border-inline-start:1px solid var(--hair);padding-inline-start:22px}.vs3>div{padding-inline-end:22px}}
+.vs3>div{padding:16px 0;border-top:1px solid var(--hair)}@media(min-width:900px){.vs3>div{border-top:0}}
+.vs3 h3{font:800 22px/1.2 var(--lat);margin-bottom:8px}.vs3 h3 b{color:var(--acc-text)}
+.vs3 p{margin-bottom:8px}.who{color:var(--muted)}
+.links{display:grid;gap:0}@media(min-width:700px){.links{grid-template-columns:1fr 1fr}}
+.links a{display:flex;align-items:center;min-height:44px;border-bottom:1px solid var(--hair);font-weight:600}
+.rec{display:inline-block;background:var(--acc);color:var(--acc-ink);font:800 12px/1 var(--lat);padding:5px 7px;margin-inline-start:8px;vertical-align:middle;letter-spacing:.05em}
+code{font-size:15px;background:var(--soft);padding:2px 5px}
+</style></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<main id="main" class="ix"><div class="w" style="padding-bottom:48px">
+<h1>PixelJobs, round 3</h1>
+<p class="by">Direction A, made better: mobile first, Arabic script designed in, a wordmark, real-shaped stress content, and trust notes where people decide. Throwaway prototype. Every figure with a dashed underline is a sample.</p>
+
+<section><h2>Three home pages</h2>
+<div class="vs3">
+<div><h3>A1 · Headline <b>red</b><span class="rec">RECOMMENDED</span></h3>
+<p>The promise is the page: one huge headline in your language, the other two languages quietly under it, then search, then Jobs and Freelance side by side.</p>
+<p class="who">For first-time visitors who arrive from a WhatsApp link and need to know in two seconds what this is, in their own script.</p>
+<p><a href="home-1.html">Open A1</a></p></div>
+<div><h3>A2 · Two doors <b>teal</b></h3>
+<p>The headline shrinks to one line and the two sides become two giant words, JOBS and FREELANCE, that are the navigation.</p>
+<p class="who">For returning Members who already know the site and want to choose a side with one thumb; teal reads calmer than red for people wary of "urgent" ads.</p>
+<p><a href="home-2.html">Open A2</a></p></div>
+<div><h3>A3 · Sentence <b>lapis</b></h3>
+<p>The search is written as a sentence you complete, "I'm looking for ___ in ___", so the form itself is the headline.</p>
+<p class="who">For people less used to web forms: a sentence is easier to fill than labelled boxes. Lapis is the blue of Mesopotamian glazed brick (the Ishtar Gate): local, and trusted without looking like a bank.</p>
+<p><a href="home-3.html">Open A3</a></p></div>
+</div></section>
+
+<section><h2>Recommended set (A1)</h2>
+<div class="links">
+<a href="home-1.html">Home</a><a href="search.html?q=cashier">Search results</a>
+<a href="job.html">Job page</a><a href="service.html">Service page</a>
+<a href="profile.html">Freelancer profile</a><a href="list.html">All Jobs (40)</a>
+<a href="type.html">Type specimen and wordmark</a>
+</div></section>
+
+<section><h2>Stress tests and states</h2>
+<div class="links">
+<a href="job.html?case=long">90-character title, Arabic Employer name, pay not stated</a>
+<a href="job.html?case=sorani">Sorani-only title with a zero-width non-joiner</a>
+<a href="service.html">Service with no reviews</a>
+<a href="list.html?city=kirkuk">A city with 0 Jobs (Kirkuk)</a>
+<a href="home-1.html?case=stress">Home: a column with 40, a column with 1</a>
+<a href="list.html">A list with 40 Jobs</a>
+<a href="search.html?state=focus">Search: focus</a>
+<a href="search.html?q=xyz&amp;city=kirkuk">Search: no results</a>
+<a href="search.html?state=failed&amp;q=cashier">Search: failed</a>
+<a href="home-1.html?offline=1">Offline</a>
+</div>
+<p class="by" style="margin-top:14px">Change language and theme with the bar at the top of any page. Add <code>?lang=ar</code>, <code>?lang=ckb</code> or <code>?theme=dark</code> to a link to force them.</p></section>
+
+<section><h2>Opening this on Windows</h2>
+<p>No install needed. Download the branch as a zip, unzip it, open <code>prototype\issue-15-v3</code> and double-click <code>index.html</code>. Fonts need an internet connection; without one the pages still work in system fonts.</p></section>
+</div></main></body></html>

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PixelJobs · Type and wordmark (prototype round 3)</title>
+<link rel="icon" href="brand/favicon.svg" type="image/svg+xml">
+<script>(function(){var d=document.documentElement,t=new URLSearchParams(location.search).get("theme");try{t=t||localStorage.getItem("pj3-theme")}catch(e){}d.dataset.theme=t==="dark"||t==="light"?t:(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..900&family=Noto+Kufi+Arabic:wght@800&family=Vazirmatn:wght@400..700&family=Noto+Naskh+Arabic:wght@400;700&display=swap">
+<link rel="stylesheet" href="shared/style.css">
+<style>
+.sp{padding:28px 0;border-top:2px solid var(--line)}
+.sp h2{font:800 13px/1.4 var(--lat);text-transform:uppercase;letter-spacing:.08em;margin-bottom:14px}
+.sp .lab{font-size:14px;color:var(--muted);margin-top:6px}[dir=rtl] .lab{text-align:right}
+.row{display:grid;gap:22px}@media(min-width:900px){.row{grid-template-columns:1fr 1fr}}
+.k{font:800 clamp(40px,11vw,96px)/1.45 var(--kufi)}
+.v{font:400 19px/1.9 var(--ara)}.vb{font:700 19px/1.9 var(--ara)}
+.n{font:400 19px/1.9 "Noto Naskh Arabic",serif}
+.a9{font:900 clamp(44px,12vw,120px)/.95 var(--lat);font-variation-settings:"wdth" 75}
+.chk{font:800 clamp(34px,10vw,64px)/1.6 var(--kufi);letter-spacing:.1em}
+.draft{border-inline-start:4px solid var(--acc);padding-inline-start:14px}
+.tag{display:inline-block;font:700 12px/1 var(--lat);border:1px dashed var(--muted);padding:5px 7px;margin-bottom:8px;color:var(--muted)}
+.wms{display:flex;flex-wrap:wrap;gap:22px;align-items:end}
+.wms div{display:grid;gap:6px}
+.wms .wm{display:block;width:auto}
+.tiles{display:flex;gap:16px;flex-wrap:wrap}.tile{padding:18px;border:1px solid var(--hair);display:grid;gap:10px;justify-items:start}
+.tile.l{background:#fff;--ink:#0b0b0b;--acc:#b3122e;color:#0b0b0b}.tile.d{background:#0d0d0c;--ink:#f2f2ee;--acc:#c41733;color:#f2f2ee}
+</style></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<aside class="proto" aria-label="Prototype"><span>Prototype, round 3. Type specimen and wordmark.</span><a class="ov" href="index.html">Overview</a></aside>
+<main id="main"><div class="w" style="padding-bottom:48px">
+<h1 class="a9" style="padding:28px 0 8px">Type</h1>
+<p class="by">Three free faces, all SIL Open Font License 1.1, served by Google Fonts. Arabic subsets download only on pages that contain Arabic script.</p>
+
+<section class="sp"><h2>Latin: Archivo (variable width and weight)</h2>
+<p class="a9">Jobs and freelance work</p><p class="lab">Archivo 900, width 75. Headlines.</p>
+<p style="font-size:17px;max-width:60ch;margin-top:14px">Employers post Jobs. Freelancers offer Services. You deal with each other directly. 450,000–550,000 IQD a month.</p><p class="lab">Archivo 400, width 100. Body, 16–17 px.</p></section>
+
+<section class="sp" dir="rtl" lang="ckb"><h2 dir="ltr">Arabic script: Noto Kufi Arabic 800 (headlines) + Vazirmatn (text)</h2>
+<div class="row"><div><p class="k">کار و فریلانس</p><p class="lab" dir="ltr">Noto Kufi Arabic 800, Sorani</p></div>
+<div lang="ar"><p class="k">وظائف وعمل حر</p><p class="lab" dir="ltr">Noto Kufi Arabic 800, Arabic</p></div></div>
+<div class="row" style="margin-top:14px"><div><p class="v">خاوەنکارەکان کار بڵاو دەکەنەوە. فریلانسەرەکان خزمەتگوزاری پێشکەش دەکەن. ڕاستەوخۆ لەگەڵ یەکتر مامەڵە دەکەن.</p><p class="vb">مووچە: ٤٥٠٬٠٠٠–٥٥٠٬٠٠٠ د.ع مانگانە</p><p class="lab" dir="ltr">Vazirmatn 400 and 700, Sorani, 19 px / 1.9 (Latin body is 16 px / 1.55)</p></div>
+<div lang="ar"><p class="v">يعلن أصحاب العمل عن الوظائف. ويعرض المستقلون خدماتهم. وتتعاملون مباشرة مع بعضكم.</p><p class="vb">الراتب: ٤٥٠٬٠٠٠–٥٥٠٬٠٠٠ د.ع شهريًا</p><p class="lab" dir="ltr">Vazirmatn 400 and 700, Arabic</p></div></div></section>
+
+<section class="sp"><h2>Sorani letter check</h2>
+<p class="chk" dir="rtl" lang="ckb">ڕ ڵ ۆ ێ ە ڤ گ چ پ ژ</p>
+<p class="v" dir="rtl" lang="ckb">ڕێگا · گوڵ · کۆگا · بەڕێوەبەر · دەرمان‌خانە (with a zero-width non-joiner) · هەولێر · سلێمانی</p>
+<p class="lab">Tested by measuring each letter in each candidate font in Chromium. Passed: Vazirmatn, Noto Kufi Arabic, Noto Naskh Arabic, Noto Sans Arabic, IBM Plex Sans Arabic, Harmattan, Mada. Missing letters: Cairo, Tajawal, Almarai, Alexandria, Readex Pro, Changa, El Messiri, Lalezar, Rubik. Kufam has the letters but draws ە like an Arabic ه, so it was dropped.</p></section>
+
+<section class="sp" dir="rtl" lang="ku-Arab"><span class="tag" dir="ltr">DRAFT · needs a Badini reader</span>
+<h2 dir="ltr">Badini (Kurmanji in Arabic script)</h2>
+<div class="draft"><p class="k" style="font-size:clamp(32px,8vw,64px)">کار و فریلانس</p>
+<p class="v">خودانێن کاری کاران بەلاڤ دکەن. فریلانسەر خزمەتگوزاریان پێشکێش دکەن. هوین ڕاستەوخۆ دگەل ئێک و دوو مامەلێ دکەن.</p></div>
+<p class="lab" dir="ltr">Same faces as Sorani. The wording is my draft and is not for the site until a Badini speaker reviews it. It is here only to check that Badini spellings render.</p></section>
+
+<section class="sp"><h2>Why not Naskh for text?</h2>
+<div class="row" dir="rtl" lang="ckb"><div><p class="v">پاکێجی ستاندارد: دوو بیرۆکە، ڕەنگەکان، نموونەی تابلۆ</p><p class="lab" dir="ltr">Vazirmatn 400</p></div>
+<div><p class="n">پاکێجی ستاندارد: دوو بیرۆکە، ڕەنگەکان، نموونەی تابلۆ</p><p class="lab" dir="ltr">Noto Naskh Arabic 400 (bundled in the app today)</p></div></div>
+<p class="lab">Naskh is the book hand: beautiful in paragraphs, but at 14–16 px on a cheap phone screen its thin strokes and tight counters blur. Vazirmatn has open shapes and an even stroke closer to Archivo, so a mixed English and Sorani line does not change colour halfway. See the README for the conflict with spec #32.</p></section>
+
+<section class="sp"><h2>Wordmark</h2>
+<div class="tiles">
+<div class="tile l"><span id="w24l"></span><span id="w48l"></span><span id="wckl"></span><span id="warl"></span><img src="brand/favicon.svg" width="32" height="32" alt="Favicon"></div>
+<div class="tile d"><span id="w24d"></span><span id="w48d"></span><span id="wckd"></span><span id="ward"></span><img src="brand/favicon.svg" width="32" height="32" alt="Favicon"></div></div>
+<p class="lab" style="max-width:70ch">Archivo Black-weight letters drawn as outlines, so the mark never depends on a font loading. The dots of i and j are replaced by two accent squares: the "pixels". The Arabic-script lockups (بکسل جوبز / پیکسڵ جۆبز) are a proposal for the owner to approve; they keep one accent square. Sizes shown: 24 px and 48 px tall.</p></section>
+</div></main>
+<script src="brand/brand.js"></script>
+<script>
+const put = (id, svg, h) => { const e = document.getElementById(id); e.innerHTML = svg; const s = e.querySelector("svg"); s.classList.add("wm"); s.style.height = h + "px"; s.style.width = "auto"; s.setAttribute("role", "img"); s.setAttribute("aria-label", "PixelJobs"); };
+for (const t of ["l", "d"]) { put("w24" + t, BRAND.latin, 24); put("w48" + t, BRAND.latin, 48); put("wck" + t, BRAND.ckb, 40); put("war" + t, BRAND.ar, 40); }
+</script></body></html>
