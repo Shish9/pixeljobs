@@ -1,6 +1,6 @@
 /* Screens for round 3. Home has three variations (A1, A2, A3); every other screen uses the recommended one. */
 (function () {
-  const { t, L, num, fmt, esc, bdi, ph, money, pay, city, icon, count, header, footer, note, qs } = PJ;
+  const { t, L, num, esc, bdi, ph, money, pay, city, icon, count, header, footer, note, qs } = PJ;
   const page = document.body.dataset.page;
   const stress = qs.get("case") === "stress";
   const LANG3 = { en: "ltr", ar: "rtl", ckb: "rtl" };

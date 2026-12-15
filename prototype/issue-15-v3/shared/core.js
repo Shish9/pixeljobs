@@ -220,7 +220,7 @@
     const keep = f.lang ? `[data-lang="${f.lang}"]` : document.activeElement?.hasAttribute?.("data-theme-toggle") ? "[data-theme-toggle]" : "";
     document.getElementById("root").innerHTML = `<a class="skip" href="#main">${t("skip")}</a>${proto()}${topbar()}${offline()}${viewFn()}`;
     if (keep) document.querySelector(keep)?.focus();
-    afterFn && afterFn({ redraw: draw });
+    if (afterFn) afterFn({ redraw: draw });
   }
   document.addEventListener("click", (e) => {
     const b = e.target.closest("[data-lang],[data-theme-toggle],[data-toast]");
