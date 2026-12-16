@@ -11,6 +11,12 @@
 There are **no secret keys** in the app. Never add the service-role/secret key to a `NEXT_PUBLIC_*` variable.
 If an admin job ever needs it, use a server-only variable in a separate route with its own authorization.
 
+## CI needs the two public Supabase values
+
+`.github/workflows/ci.yml` passes `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` to the build and the end-to-end tests.
+Add them as **repository variables** (Settings → Secrets and variables → Actions → Variables), not secrets: both are public values.
+Without them the app answers "The service is not configured yet." and the end-to-end test "sign-in shows an error for wrong credentials" fails, because it needs a real Supabase to reject the password.
+
 ## Supabase dashboard settings (required before launch)
 
 Authentication → URL Configuration
