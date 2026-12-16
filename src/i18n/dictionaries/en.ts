@@ -636,7 +636,6 @@ const en = {
     emptyHelp: "Jobs appear here after staff have checked them.",
     allCities: "Show all cities",
     factsLabel: "About this Job",
-    factEmployer: "Employer",
     factPay: "Pay",
     factPosted: "Posted",
     factEnds: "Closes",

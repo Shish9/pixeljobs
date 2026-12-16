@@ -30,7 +30,6 @@ export function JobDetail({
   const pay = salaryLabel(dict, fmt, job);
 
   const facts: { label: string; value: ReactNode; muted?: boolean }[] = [
-    { label: j.factEmployer, value: <bdi>{job.company_name}</bdi> },
     ...(city ? [{ label: j.fCity, value: city }] : []),
     { label: j.fType, value: typeLabel(dict, job.job_type) },
     ...(category ? [{ label: j.fCategory, value: category }] : []),
@@ -49,7 +48,7 @@ export function JobDetail({
 
       {/* On a phone this group's children join the page flow (display: contents) so the order below applies. */}
       <div className="max-md:contents md:col-start-2 md:row-span-4 md:row-start-1 md:space-y-6 md:self-start">
-        <section aria-label={j.apply} className="min-w-0 border-y border-ink py-5 max-md:order-1 md:border-b-0 md:pb-0">
+        <section aria-label={j.apply} className="min-w-0 border-y border-ink py-5 max-md:order-1 max-md:border-b-0 md:border-b-0 md:pb-0">
           {applyUrl && (
             <a href={applyUrl} target="_blank" rel="noopener noreferrer nofollow" className={buttonClasses("primary", "lg", "w-full")}>
               {j.apply} <ExternalLink className="size-4" aria-hidden="true" />

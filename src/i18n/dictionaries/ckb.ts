@@ -635,7 +635,6 @@ const ckb: DeepPartial<Dictionary> = {
     emptyHelp: "هەلەکانی کار دوای ئەوەی ستاف پشکنینیان دەکات لێرە دەردەکەون.",
     allCities: "هەموو شارەکان پیشان بدە",
     factsLabel: "دەربارەی ئەم هەلی کارە",
-    factEmployer: "خاوەنکار",
     factPay: "مووچە",
     factPosted: "بڵاوکراوەتەوە",
     factEnds: "دادەخرێت",

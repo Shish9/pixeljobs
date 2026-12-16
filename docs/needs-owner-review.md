@@ -526,3 +526,31 @@ search.sideAll | ckb | هەموو
 search.sideJobs | ckb | کار
 search.sideFree | ckb | فریلانس
 jobs.payNotStated | ckb | مووچە دیاری نەکراوە
+
+## #37 Jobs list and Job page
+
+New strings in `jobs` (English is final; Arabic and Sorani are drafts for the owner to read; Badini falls back to English):
+
+- **Empty states.** "No Jobs in {city} yet" (a city alone), "No Jobs match these filters yet" (any other filter), the help line "Jobs appear here after staff have checked them." (true: every Job is approved by staff before it is listed), and the link "Show all cities". The Sorani and Arabic city sentence puts the city inside the sentence; check the word order and the plural.
+- **Job page.** Facts-list labels "Pay", "Posted", "Closes" (the end date) and the list's accessible name "About this Job".
+- **Count rule.** The results line ("{count} jobs") now shows only at 10 or more Jobs, as everywhere else. Below that the page shows no number.
+- **Not done here.** A friendlier page for an expired, closed or hidden Job is ticket #41.
+
+| Key | Locale | Draft |
+|---|---|---|
+| jobs.emptyCity | ar | لا توجد وظائف في {city} بعد |
+| jobs.emptyFiltered | ar | لا توجد وظائف تطابق هذه الفلاتر بعد |
+| jobs.emptyHelp | ar | تظهر الوظائف هنا بعد أن يراجعها فريقنا. |
+| jobs.allCities | ar | اعرض كل المدن |
+| jobs.factPay | ar | الراتب |
+| jobs.factPosted | ar | تاريخ النشر |
+| jobs.factEnds | ar | تنتهي |
+| jobs.factsLabel | ar | عن هذه الوظيفة |
+| jobs.emptyCity | ckb | هێشتا هیچ هەلێکی کار لە {city} نییە |
+| jobs.emptyFiltered | ckb | هێشتا هیچ هەلێکی کار لەگەڵ ئەم فلتەرانە ناگونجێت |
+| jobs.emptyHelp | ckb | هەلەکانی کار دوای ئەوەی ستاف پشکنینیان دەکات لێرە دەردەکەون. |
+| jobs.allCities | ckb | هەموو شارەکان پیشان بدە |
+| jobs.factPay | ckb | مووچە |
+| jobs.factPosted | ckb | بڵاوکراوەتەوە |
+| jobs.factEnds | ckb | دادەخرێت |
+| jobs.factsLabel | ckb | دەربارەی ئەم هەلی کارە |

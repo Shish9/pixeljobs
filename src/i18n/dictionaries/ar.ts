@@ -634,7 +634,6 @@ const ar: DeepPartial<Dictionary> = {
     emptyHelp: "تظهر الوظائف هنا بعد أن يراجعها فريقنا.",
     allCities: "اعرض كل المدن",
     factsLabel: "عن هذه الوظيفة",
-    factEmployer: "صاحب العمل",
     factPay: "الراتب",
     factPosted: "تاريخ النشر",
     factEnds: "تنتهي",
