@@ -86,7 +86,7 @@ const en = {
     sideJobs: "Jobs",
     sideFree: "Freelance",
     in: "in",
-    placeholder: "a logo, Kurdish subtitles, a translation…",
+    placeholder: "cashier, menu translation, logo design…",
     submit: "Search",
     findCity: "Find a city",
     groupKurdistan: "Kurdistan Region",

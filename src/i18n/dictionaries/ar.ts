@@ -85,7 +85,7 @@ const ar: DeepPartial<Dictionary> = {
     sideJobs: "الوظائف",
     sideFree: "العمل الحر",
     in: "في",
-    placeholder: "شعار، ترجمة فيديو، ترجمة مستند…",
+    placeholder: "كاشير، ترجمة قائمة طعام، تصميم شعار…",
     submit: "بحث",
     findCity: "ابحث عن مدينة",
     groupKurdistan: "إقليم كردستان",
