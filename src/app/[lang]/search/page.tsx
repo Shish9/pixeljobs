@@ -9,7 +9,7 @@ import { listJobs } from "@/lib/jobs";
 import { listProjects, listServices } from "@/lib/market";
 import { ALL_CITY_KEYS as CITY_KEYS, ANYWHERE } from "@/lib/cities";
 import { Container } from "@/components/ui/Card";
-import { SearchSentence } from "@/components/search/SearchSentence";
+import { SearchSentence, readSide } from "@/components/search/SearchSentence";
 import { ProjectLine, ServiceTile } from "@/components/market/parts";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/search">): Promise<Metadata> {
@@ -26,13 +26,16 @@ export default async function SearchPage({ params, searchParams }: PageProps<"/[
   const q = (typeof sp.q === "string" ? sp.q : "").trim().slice(0, 80);
   const city = typeof sp.city === "string" && CITY_KEYS.includes(sp.city) ? sp.city : ANYWHERE;
   const cityFilter = city === ANYWHERE ? undefined : city;
+  const side = readSide(sp.side);
+  const wantJobs = side !== "freelance";
+  const wantFreelance = side !== "jobs";
 
   const [dict, fmt, services, projects, jobs] = await Promise.all([
     getDictionary(lang),
     getFormatters(lang),
-    listServices({ q: q || undefined, city: cityFilter }, 12),
-    listProjects({ q: q || undefined, city: cityFilter }, 12),
-    listJobs(),
+    wantFreelance ? listServices({ q: q || undefined, city: cityFilter }, 12) : Promise.resolve([]),
+    wantFreelance ? listProjects({ q: q || undefined, city: cityFilter }, 12) : Promise.resolve([]),
+    wantJobs ? listJobs() : Promise.resolve([]),
   ]);
   const s = dict.search;
   const m = dict.market;
@@ -55,9 +58,10 @@ export default async function SearchPage({ params, searchParams }: PageProps<"/[
 
   return (
     <Container className="py-10 sm:py-14">
-      <SearchSentence locale={lang} dict={dict} q={q} city={city} size="md" />
+      <SearchSentence locale={lang} dict={dict} q={q} city={city} side={side} size="md" />
       <h1 className="mt-10 text-h1 font-extrabold tracking-tight rtl:tracking-normal" aria-live="polite">{heading}</h1>
 
+      {wantFreelance && (
       <section aria-labelledby="r-freelance" className="mt-10">
         <h2 id="r-freelance" className="text-2xl font-extrabold">{dict.nav.freelance}</h2>
       <div aria-labelledby="r-services" role="group" className="mt-4">
@@ -80,7 +84,9 @@ export default async function SearchPage({ params, searchParams }: PageProps<"/[
         )}
       </div>
       </section>
+      )}
 
+      {wantJobs && (
       <section aria-labelledby="r-jobs" className="mt-16">
         {sectionHead("r-jobs", dict.nav.jobs, jobMatches.length, `/${lang}/jobs`)}
         {jobMatches.length === 0 ? (
@@ -104,6 +110,7 @@ export default async function SearchPage({ params, searchParams }: PageProps<"/[
           </ul>
         )}
       </section>
+      )}
     </Container>
   );
 }

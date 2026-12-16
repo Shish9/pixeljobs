@@ -448,3 +448,81 @@ nav.cities | ar | المدن
 nav.cities | ckb | شارەکان
 footer.links | ar | روابط الموقع
 footer.links | ckb | بەستەرەکانی ماڵپەڕ
+
+## #35: Home page
+
+Badini (kmr) falls back to English for everything below. No Badini draft is shipped.
+
+**Needs a native speaker first** (these decide the page's voice):
+- Sorani sentence order: "دەگەړێم بۆ ___ لە ___" (search.need + search.in). Arabic: "أبحث عن ___ في ___".
+- The Arabic and Sorani headline and sub-line (home.headline, home.sub). Headline for now: "Jobs and freelance work, from Duhok to Basra."
+
+**Note strip.** Each claim was checked against what the app enforces, and reworded where the draft said more than the code does:
+- Jobs: staff approve a Job before it is listed, and an edit by the Employer sends it back to review. Three different Members with open reports hide a Job until staff restore or dismiss (migration 20261212210000_report_jobs).
+- Reviews: only after a request or project is marked complete; hidden until both sides have written one or 14 days pass (20261107215949_trust_and_safety). The draft's "we never invent any" was removed because the code cannot guarantee it.
+- Payment: PixelJobs does not hold money and does not guarantee payment (same as footer.paymentsNote).
+
+Key | Language | Text
+--- | --- | ---
+home.headline | ar | وظائف وعمل حر، من دهوك إلى البصرة.
+home.sub | ar | أصحاب العمل ينشرون الوظائف، والمستقلون يعرضون خدماتهم، والتعامل بينكم مباشر.
+home.colJobs | ar | وظائف لدى أصحاب عمل
+home.colFree | ar | خدمات بسعر ثابت من مستقلين
+home.offerService | ar | اعرض خدمة
+home.allJobs | ar | كل الوظائف
+home.allNJobs | ar | كل الوظائف ({count})
+home.allServices | ar | كل الخدمات
+home.allNServices | ar | كل الخدمات ({count})
+home.emptyJobs | ar | لا توجد وظائف منشورة بعد.
+home.emptyJobsHelp | ar | انشر أول وظيفة، أو عُد لاحقًا.
+home.emptyServices | ar | لا توجد خدمات منشورة بعد.
+home.emptyServicesHelp | ar | اعرض أول خدمة، أو عُد لاحقًا.
+home.failedTitle | ar | تعذّر تحميل هذه القائمة.
+home.failedBody | ar | حاول مرة أخرى بعد قليل.
+home.retry | ar | حاول مرة أخرى
+home.onlyOneJob | ar | وظيفة واحدة حتى الآن.
+home.onlyOneService | ar | خدمة واحدة حتى الآن.
+home.noteTitle | ar | ملاحظة عن طريقة العمل
+home.note1h | ar | فريقنا يراجع كل وظيفة
+home.note1 | ar | يقرأ أحد أفراد الفريق كل وظيفة قبل عرضها، ومرة أخرى إذا عدّلها صاحب العمل. وإذا بلّغ ثلاثة أعضاء مختلفين عن وظيفة، تُخفى حتى يراجعها الفريق.
+home.note2h | ar | التقييمات من عمل منتهٍ
+home.note2 | ar | لا يمكن كتابة تقييم إلا بعد اعتبار العمل مكتملًا. يكتب كل طرف تقييمه دون أن يرى تقييم الآخر، ويظهر التقييمان عند اكتمالهما أو بعد 14 يومًا.
+home.note3h | ar | الدفع بينكما
+home.note3 | ar | تدفع للمستقل، أو يدفع لك صاحب العمل، مباشرةً. لا يحتفظ PixelJobs بالمال ولا يضمن الدفع.
+search.need | ar | أبحث عن
+search.side | ar | ابحث في
+search.sideAll | ar | الكل
+search.sideJobs | ar | الوظائف
+search.sideFree | ar | العمل الحر
+jobs.payNotStated | ar | الراتب غير مذكور
+home.headline | ckb | کار و فریلانس، لە دهۆکەوە تا بەسرە.
+home.sub | ckb | خاوەنکاران کار بڵاودەکەنەوە، فریلانسەران خزمەتگوزاری پێشکەش دەکەن، و مامەڵە ڕاستەوخۆ لە نێوان خۆتاندایە.
+home.colJobs | ckb | کاری کراوە لای خاوەنکاران
+home.colFree | ckb | خزمەتگوزاری بە نرخی جێگیر لە فریلانسەرانەوە
+home.offerService | ckb | خزمەتگوزارییەک پێشکەش بکە
+home.allJobs | ckb | هەموو کارەکان
+home.allNJobs | ckb | هەموو کارەکان ({count})
+home.allServices | ckb | هەموو خزمەتگوزارییەکان
+home.allNServices | ckb | هەموو خزمەتگوزارییەکان ({count})
+home.emptyJobs | ckb | هێشتا هیچ کارێک بڵاو نەکراوەتەوە.
+home.emptyJobsHelp | ckb | یەکەمیان بڵاوبکەرەوە، یان دواتر بگەڕێوە.
+home.emptyServices | ckb | هێشتا هیچ خزمەتگوزارییەک بڵاو نەکراوەتەوە.
+home.emptyServicesHelp | ckb | یەکەمیان پێشکەش بکە، یان دواتر بگەڕێوە.
+home.failedTitle | ckb | ئەم لیستە بار نەکرا.
+home.failedBody | ckb | کەمێک دواتر دووبارە هەوڵ بدەرەوە.
+home.retry | ckb | دووبارە هەوڵ بدەرەوە
+home.onlyOneJob | ckb | تا ئێستا تەنها یەک کار.
+home.onlyOneService | ckb | تا ئێستا تەنها یەک خزمەتگوزاری.
+home.noteTitle | ckb | تێبینییەک دەربارەی چۆنیەتی کارکردن
+home.note1h | ckb | ستاف هەموو کارێک دەپشکنێت
+home.note1 | ckb | ئەندامێکی ستاف هەموو کارێک پێش پیشاندانی دەخوێنێتەوە، و دووبارە ئەگەر خاوەنکار بیگۆڕێت. ئەگەر سێ ئەندامی جیاواز ڕاپۆرتی کارێک بکەن، دەشاردرێتەوە تا ستاف سەیری بکات.
+home.note2h | ckb | هەڵسەنگاندن لە کاری تەواوبووەوە دێت
+home.note2 | ckb | هەڵسەنگاندن تەنها دوای ئەوە دەنووسرێت کە کارەکە وەک تەواوبوو دیاری کرابێت. هەر لایەک هی خۆی دەنووسێت بێ ئەوەی هی ئەوی تر ببینێت. هەردووکیان کاتێک دەردەکەون کە هەردووکیان نووسراون، یان دوای ١٤ ڕۆژ.
+home.note3h | ckb | پارەدان لە نێوان ئێوەدایە
+home.note3 | ckb | تۆ ڕاستەوخۆ پارە دەدەیت بە فریلانسەر، یان خاوەنکار پارەت پێدەدات. PixelJobs پارە هەڵناگرێت و گەرەنتی پارەدان ناکات.
+search.need | ckb | دەگەڕێم بۆ
+search.side | ckb | گەڕان لە
+search.sideAll | ckb | هەموو
+search.sideJobs | ckb | کار
+search.sideFree | ckb | فریلانس
+jobs.payNotStated | ckb | مووچە دیاری نەکراوە

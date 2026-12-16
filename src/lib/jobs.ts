@@ -170,3 +170,23 @@ export async function savedJobs(userId: string): Promise<PublicJob[]> {
   const byRef = new Map(((data ?? []) as unknown as PublicJob[]).map((j) => [j.ref, j]));
   return refs.flatMap((r) => byRef.get(r) ?? []);
 }
+
+/** The newest published Jobs for the home page, with the real total. `failed` is true when the read itself failed, so a page never says "no Jobs" during an outage. */
+export type Latest<T> = { items: T[]; total: number; failed: boolean };
+
+export async function latestJobs(limit = 5): Promise<Latest<PublicJob>> {
+  const supabase = await createClient();
+  if (!supabase) return { items: [], total: 0, failed: true };
+  const { data, count, error } = await supabase
+    .from("jobs")
+    .select(PUBLIC_COLUMNS, { count: "exact" })
+    .eq("review_status", "published")
+    .gt("expires_at", live())
+    .order("approved_at", { ascending: false })
+    .limit(limit);
+  if (error) {
+    console.error("[jobs] latest failed", error.message);
+    return { items: [], total: 0, failed: true };
+  }
+  return { items: data as unknown as PublicJob[], total: count ?? (data?.length ?? 0), failed: false };
+}
