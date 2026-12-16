@@ -45,17 +45,18 @@ export function canRenew(job: Pick<PublicJob, "review_status" | "expires_at" | "
  * "Posted by PixelJobs, source: X". The source name sits in <bdi> so a Latin name reads correctly inside an RTL
  * sentence. On the Job page it links to the source (nofollow); on the list it is plain text (the card is a link).
  */
-export function SourceLabel({ dict, job, link = false }: { dict: Dictionary; job: Pick<PublicJob, "source_name" | "source_url">; link?: boolean }) {
+export function SourceLabel({ dict, job, link = false, inline = false }: { dict: Dictionary; job: Pick<PublicJob, "source_name" | "source_url">; link?: boolean; inline?: boolean }) {
   if (!job.source_name) return null;
   const [before, after = ""] = dict.jobs.sourcedBy.split("{source}");
   const name = <bdi>{job.source_name}</bdi>;
+  const Tag = inline ? "span" : "p";
   return (
-    <p className="text-sm font-semibold text-ink-muted">
+    <Tag className="text-sm font-semibold break-words text-ink-muted">
       {before}
       {link && job.source_url ? (
         <a href={job.source_url} target="_blank" rel="noopener noreferrer nofollow ugc" className="underline underline-offset-4">{name}</a>
       ) : name}
       {after}
-    </p>
+    </Tag>
   );
 }
