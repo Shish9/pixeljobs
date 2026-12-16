@@ -13,7 +13,7 @@ afterEach(() => new Promise<void>((done) => (server ? server.close(() => done())
 
 function run(env: Record<string, string>) {
   return new Promise<{ code: number | null; out: string }>((resolve) => {
-    execFile("bash", [SCRIPT], { env: { ...env, PATH: process.env.PATH ?? "" } as unknown as NodeJS.ProcessEnv }, (error, stdout, stderr) => {
+    execFile("bash", [SCRIPT], { env: { KEEP_ALIVE_RETRIES: "0", ...env, PATH: process.env.PATH ?? "" } as unknown as NodeJS.ProcessEnv }, (error, stdout, stderr) => {
       resolve({ code: error ? (typeof error.code === "number" ? error.code : 1) : 0, out: `${stdout}${stderr}` });
     });
   });
