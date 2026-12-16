@@ -75,9 +75,9 @@ test.describe("search", () => {
     await filter.fill("duh");
     await page.keyboard.press("Enter");
     await expect(page.getByRole("button", { name: /Duhok/ })).toBeFocused();
-    await page.getByLabel("I need").fill("logo");
+    await page.getByLabel("I’m looking for").fill("logo");
     await page.getByRole("button", { name: "Search" }).click();
-    await expect(page).toHaveURL(/\/en\/search\?q=logo&city=duhok$/);
+    await expect(page).toHaveURL(/\/en\/search\?q=logo&city=duhok&side=all$/);
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("“logo” in Duhok");
     await expect(page.getByRole("heading", { name: /^Services/ })).toBeVisible();
     await expect(page.getByRole("heading", { name: /^Projects/ })).toBeVisible();

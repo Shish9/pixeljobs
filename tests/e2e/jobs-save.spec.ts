@@ -120,11 +120,13 @@ test("Freelance and Jobs get equal weight in navigation, home and search", async
   await expect(nav.getByRole("link", { name: "Jobs", exact: true })).toHaveAttribute("href", "/en/jobs");
   await expect(nav.getByRole("link", { name: "Freelance", exact: true })).toHaveAttribute("href", "/en/services");
   for (const name of ["Projects", "Post a job"]) await expect(visitor.locator("footer").getByRole("link", { name })).toBeVisible();
-  const paths = visitor.getByRole("region", { name: "Two ways to work together" });
-  await expect(paths.getByRole("heading", { level: 3, name: "Freelance" })).toBeVisible();
-  await expect(paths.getByRole("heading", { level: 3, name: "Jobs" })).toBeVisible();
-  await expect(paths.getByRole("link", { name: "Browse jobs" })).toHaveAttribute("href", "/en/jobs");
-  await expect(paths.getByRole("link", { name: "Services" })).toHaveAttribute("href", "/en/services");
+  // #35: the home page shows Jobs and Freelance as two equal columns, each with its own heading and links.
+  const jobsCol = visitor.locator("[data-column=home-jobs]");
+  const freeCol = visitor.locator("[data-column=home-freelance]");
+  await expect(jobsCol.getByRole("heading", { level: 2, name: /^Jobs/ })).toBeVisible();
+  await expect(freeCol.getByRole("heading", { level: 2, name: /^Freelance/ })).toBeVisible();
+  await expect(jobsCol.getByRole("link", { name: /^All (\d+ )?Jobs$/ })).toHaveAttribute("href", "/en/jobs");
+  await expect(freeCol.getByRole("link", { name: /^All (\d+ )?Services$/ })).toHaveAttribute("href", "/en/services");
 
   await visitor.goto("/en/search?q=accountant");
   await expect(visitor.getByRole("heading", { level: 2, name: /^Freelance/ })).toBeVisible();

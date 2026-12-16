@@ -87,6 +87,23 @@ export async function listServices(filters: ServiceFilters = {}, limit = 60): Pr
   return filters.maxPrice ? cards.filter((c) => c.fromPrice !== null && c.fromPrice <= filters.maxPrice!) : cards;
 }
 
+/** The newest published Services for the home page, with the real total. `failed` is true when the read failed. */
+export async function latestServices(limit = 5): Promise<{ items: ServiceCard[]; total: number; failed: boolean }> {
+  const supabase = await db();
+  if (!supabase) return { items: [], total: 0, failed: true };
+  const { data, count, error } = await supabase
+    .from("services")
+    .select(SERVICE_CARD_COLUMNS, { count: "exact" })
+    .eq("status", "published")
+    .order("published_at", { ascending: false })
+    .limit(limit);
+  if (error) {
+    console.error("[market] latestServices", error.message);
+    return { items: [], total: 0, failed: true };
+  }
+  return { items: await decorateServices(supabase, data), total: count ?? data.length, failed: false };
+}
+
 export const getService = cache(async (id: string) => {
   const supabase = await db();
   if (!supabase || !isUuid(id)) return null;
