@@ -23,6 +23,28 @@ export type PublicJob = Pick<
 
 const live = () => new Date().toISOString();
 
+/** The Jobs list with an honest `failed` flag, so a page never says "no Jobs" when the read itself failed. */
+export type JobList = { items: PublicJob[]; failed: boolean };
+
+export async function listJobsResult(filters: JobFilters = {}): Promise<JobList> {
+  const supabase = await createClient();
+  if (!supabase) return { items: [], failed: true };
+  let query = supabase
+    .from("jobs")
+    .select(PUBLIC_COLUMNS)
+    .eq("review_status", "published")
+    .gt("expires_at", live());
+  if (filters.city) query = query.eq("city", filters.city);
+  if (filters.category) query = query.eq("category", filters.category);
+  if (filters.type) query = query.eq("job_type", filters.type);
+  const { data, error } = await query.order("approved_at", { ascending: false }).limit(200);
+  if (error) {
+    console.error("[jobs] list failed", error.message);
+    return { items: [], failed: true };
+  }
+  return { items: data as unknown as PublicJob[], failed: false };
+}
+
 export async function listJobs(filters: JobFilters = {}): Promise<PublicJob[]> {
   const supabase = await createClient();
   if (!supabase) return [];
