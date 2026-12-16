@@ -31,6 +31,7 @@ const ar: DeepPartial<Dictionary> = {
   },
   nav: {
     primary: "التنقل الرئيسي",
+    cities: "المدن",
     home: "الرئيسية",
     jobs: "الوظائف",
     signIn: "تسجيل الدخول",
@@ -777,6 +778,7 @@ const ar: DeepPartial<Dictionary> = {
     contact: "تواصل معنا",
     rights: "© {year} PixelJobs",
     paymentsNote: "لا يعالج PixelJobs المدفوعات حاليًا.",
+    links: "روابط الموقع",
   },
 };
 

@@ -116,7 +116,10 @@ test("Freelance and Jobs get equal weight in navigation, home and search", async
   const visitor = await (await browser.newContext()).newPage();
   await visitor.goto("/en");
   const nav = visitor.getByRole("navigation", { name: "Main navigation" }).first();
-  for (const name of ["Services", "Projects", "Browse jobs", "Post a job"]) await expect(nav.getByRole("link", { name })).toBeVisible();
+  // #34: the header carries Jobs and Freelance side by side (then the cities); Projects and Post a job live in the footer.
+  await expect(nav.getByRole("link", { name: "Jobs", exact: true })).toHaveAttribute("href", "/en/jobs");
+  await expect(nav.getByRole("link", { name: "Freelance", exact: true })).toHaveAttribute("href", "/en/services");
+  for (const name of ["Projects", "Post a job"]) await expect(visitor.locator("footer").getByRole("link", { name })).toBeVisible();
   const paths = visitor.getByRole("region", { name: "Two ways to work together" });
   await expect(paths.getByRole("heading", { level: 3, name: "Freelance" })).toBeVisible();
   await expect(paths.getByRole("heading", { level: 3, name: "Jobs" })).toBeVisible();

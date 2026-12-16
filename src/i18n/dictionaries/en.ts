@@ -32,6 +32,7 @@ const en = {
   },
   nav: {
     primary: "Main navigation",
+    cities: "Cities",
     home: "Home",
     jobs: "Jobs",
     signIn: "Sign in",
@@ -779,6 +780,7 @@ const en = {
     contact: "Contact",
     rights: "© {year} PixelJobs",
     paymentsNote: "PixelJobs does not process payments yet.",
+    links: "Site links",
   },
 };
 
