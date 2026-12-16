@@ -11,6 +11,8 @@ const en = {
   },
   common: {
     skipToContent: "Skip to main content",
+    themeDark: "Dark mode",
+    themeLight: "Light mode",
     loading: "Loading…",
     save: "Save changes",
     saving: "Saving…",

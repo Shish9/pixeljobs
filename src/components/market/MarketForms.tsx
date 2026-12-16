@@ -72,7 +72,7 @@ function LanguageChecks({ m, values, legend }: { m: MarketMessages; values: stri
       <legend className="mb-2 text-sm font-semibold">{legend}</legend>
       <div className="flex flex-wrap gap-2">
         {LANG_KEYS.map((k) => (
-          <label key={`${k}-${values.includes(k)}`} className="inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-md border border-[#bdb4a3] px-3 text-sm has-[:checked]:border-brand-600 has-[:checked]:bg-brand-50 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ink">
+          <label key={`${k}-${values.includes(k)}`} className="inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-md border border-field px-3 text-sm has-[:checked]:border-brand-600 has-[:checked]:bg-brand-50 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ink">
             <input type="checkbox" name="languages" value={k} defaultChecked={values.includes(k)} className="size-4 accent-brand-600" />
             {translate(m, `market.lang_${k}`)}
           </label>
@@ -394,7 +394,7 @@ export function RequestForm({ locale, m, serviceId, tiers, priceLabels }: {
           <legend className="mb-2 text-sm font-semibold">{mk.selectedTier}</legend>
           <div className="grid gap-2">
             {tiers.map((k) => (
-              <label key={k} className="flex min-h-12 cursor-pointer items-center justify-between gap-3 rounded-md border border-[#bdb4a3] px-3 has-[:checked]:border-brand-600 has-[:checked]:bg-brand-50 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ink">
+              <label key={k} className="flex min-h-12 cursor-pointer items-center justify-between gap-3 rounded-md border border-field px-3 has-[:checked]:border-brand-600 has-[:checked]:bg-brand-50 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ink">
                 <span className="flex items-center gap-2">
                   <input type="radio" name="tier" value={k} checked={tier === k} onChange={() => setTier(k)} className="size-4 accent-brand-600" />
                   <span className="font-semibold">{translate(m, `market.tier_${k}`)}</span>
@@ -566,7 +566,7 @@ export function ProposalForm({ locale, m, projectId, portfolio }: {
         ) : (
           <div className="grid gap-2 sm:grid-cols-2">
             {portfolio.slice(0, 12).map((p) => (
-              <label key={p.id} className="flex min-h-11 cursor-pointer items-center gap-2 rounded-md border border-[#bdb4a3] px-3 text-sm has-[:checked]:border-brand-600 has-[:checked]:bg-brand-50">
+              <label key={p.id} className="flex min-h-11 cursor-pointer items-center gap-2 rounded-md border border-field px-3 text-sm has-[:checked]:border-brand-600 has-[:checked]:bg-brand-50">
                 <input key={`${p.id}-${state.values?.portfolioItemIds ?? ""}`} type="checkbox" name="portfolioItemIds" value={p.id} defaultChecked={(state.values?.portfolioItemIds ?? "").split(",").includes(p.id)} className="size-4 accent-brand-600" />
                 {p.title}
               </label>

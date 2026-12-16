@@ -19,7 +19,7 @@ export function FilterBar({
   withLanguage?: boolean;
 }) {
   const m = dict.market;
-  const control = "h-11 w-full rounded-md border border-[#bdb4a3] bg-surface px-3 text-base hover:border-ink focus:border-ink focus:outline-none";
+  const control = "h-11 w-full rounded-md border border-field bg-surface px-3 text-base hover:border-ink focus:border-ink focus:outline-none";
   const label = "mb-1 block text-xs font-bold tracking-wide text-ink-subtle uppercase rtl:text-sm rtl:tracking-normal";
   return (
     <form action={action} method="get" className="grid gap-3 border-y border-ink py-4 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr_1fr_auto] lg:items-end">
@@ -57,7 +57,7 @@ export function FilterBar({
         </div>
       )}
       <div className="flex items-center gap-3">
-        <button type="submit" className="h-11 rounded-md bg-ink px-5 font-semibold text-white hover:bg-[#2b2a26]">{m.filterApply}</button>
+        <button type="submit" className="h-11 rounded-md bg-ink px-5 font-semibold text-paper hover:bg-ink-hover">{m.filterApply}</button>
         <Link href={action} className="text-sm underline underline-offset-4">{m.filterClear}</Link>
       </div>
     </form>

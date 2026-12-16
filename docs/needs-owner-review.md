@@ -426,3 +426,14 @@ validation.deadline | kmr | ڕێکەوتەکێ هەلبژێرە یێ ئەڤرۆ 
 ## #25: Policy text
 
 legal.terms sections "We do not guarantee payments", "Scam rules", "Appeals", "Verified badge" and legal.safety section "What PixelJobs can and can't do" | ar, ckb, kmr | English fallback; translate (and have a lawyer review) before launch
+
+## #33: Light / Dark toggle
+
+Badini (kmr) falls back to English until reviewed.
+
+Key | Language | Text
+--- | --- | ---
+common.themeDark | ar | الوضع الداكن
+common.themeLight | ar | الوضع الفاتح
+common.themeDark | ckb | دۆخی تاریک
+common.themeLight | ckb | دۆخی ڕووناک

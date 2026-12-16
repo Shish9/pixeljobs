@@ -11,6 +11,8 @@ const ckb: DeepPartial<Dictionary> = {
   },
   common: {
     skipToContent: "بڕۆ بۆ ناوەڕۆکی سەرەکی",
+    themeDark: "دۆخی تاریک",
+    themeLight: "دۆخی ڕووناک",
     loading: "باردەکرێت…",
     save: "پاشەکەوتکردنی گۆڕانکارییەکان",
     saving: "پاشەکەوت دەکرێت…",
