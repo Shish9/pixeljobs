@@ -86,7 +86,7 @@ const ckb: DeepPartial<Dictionary> = {
     sideJobs: "کار",
     sideFree: "فریلانس",
     in: "لە",
-    placeholder: "لۆگۆ، ژێرنووس، وەرگێڕان…",
+    placeholder: "کاشێر، وەرگێڕانی مێنیو، دیزاینی لۆگۆ…",
     submit: "گەڕان",
     findCity: "شارێک بدۆزەرەوە",
     groupKurdistan: "هەرێمی کوردستان",

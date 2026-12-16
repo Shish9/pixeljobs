@@ -9,7 +9,9 @@ import { listJobs } from "@/lib/jobs";
 import { listProjects, listServices } from "@/lib/market";
 import { ALL_CITY_KEYS as CITY_KEYS, ANYWHERE } from "@/lib/cities";
 import { Container } from "@/components/ui/Card";
-import { SearchSentence, readSide } from "@/components/search/SearchSentence";
+import { SearchSentence } from "@/components/search/SearchSentence";
+import { readSide } from "@/lib/search-side";
+import { visibleCount } from "@/lib/counts";
 import { ProjectLine, ServiceTile } from "@/components/market/parts";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/search">): Promise<Metadata> {
@@ -51,7 +53,7 @@ export default async function SearchPage({ params, searchParams }: PageProps<"/[
   const more = (path: string) => `/${lang}/${path}?${new URLSearchParams({ ...(q ? { q } : {}), ...(cityFilter ? { city: cityFilter } : {}) })}`;
   const sectionHead = (id: string, title: string, count: number, href?: string, Tag: "h2" | "h3" = "h2") => (
     <Tag id={id} className="flex items-baseline justify-between gap-4 border-b border-ink pb-3 text-xl font-extrabold">
-      <span>{title} <span className="text-base font-medium text-ink-subtle">{fmt.number(count)}</span></span>
+      <span>{title}{visibleCount(count) !== null && <span className="ms-2 text-base font-medium text-ink-subtle">{fmt.number(count)}</span>}</span>
       {href && <Link href={href} className="text-sm font-semibold underline underline-offset-4">{m.view}</Link>}
     </Tag>
   );

@@ -132,3 +132,41 @@ test("the note strip states only the rules the app applies", async ({ page }) =>
   await expect(note).toContainText("does not hold money and does not guarantee payment");
   await expect(note).not.toContainText(/verified|escrow|protected|insured/i);
 });
+
+// #36: the placeholder is a real example in each language, and it covers both sides.
+const PLACEHOLDERS: Record<string, string> = {
+  en: "cashier, menu translation, logo design…",
+  ar: "كاشير، ترجمة قائمة طعام، تصميم شعار…",
+  ckb: "کاشێر، وەرگێڕانی مێنیو، دیزاینی لۆگۆ…",
+};
+for (const [lang, text] of Object.entries(PLACEHOLDERS)) {
+  test(`the search field has a real example placeholder in ${lang}`, async ({ page }) => {
+    await page.goto(`/${lang}`);
+    await expect(page.locator("#q")).toHaveAttribute("placeholder", text);
+  });
+}
+test("Badini keeps a placeholder of its own and shows no English or empty text", async ({ page }) => {
+  await page.goto("/kmr");
+  const ph = await page.locator("#q").getAttribute("placeholder");
+  expect(ph && ph.trim().length > 0 && !/[A-Za-z]/.test(ph)).toBe(true);
+});
+
+test("no stray text on the search results page, for any side or language", async ({ page }) => {
+  for (const lang of LOCALES) {
+    for (const side of ["all", "jobs", "freelance"]) {
+      await page.goto(`/${lang}/search?q=design&city=erbil&side=${side}`);
+      const text = await page.locator("main").innerText();
+      expect(text, `${lang}/${side}`).not.toMatch(/undefined|\bnull\b|\[object|NaN|\{[a-zA-Z]+\}/);
+      // The search carries over into the form.
+      await expect(page.locator("#q")).toHaveValue("design");
+      await expect(page.getByRole("radio", { checked: true })).toHaveAttribute("value", side);
+    }
+  }
+});
+
+test("search section headings show a count only at 10 or more", async ({ page }) => {
+  await page.goto("/en/search?q=zzzznothing&side=all");
+  for (const h of await page.getByRole("heading", { level: 2 }).allInnerTexts()) expect(h.trim()).not.toMatch(/\d/);
+  await page.goto("/en/search?q=zzzznothing&side=jobs");
+  await expect(page.getByRole("heading", { level: 2, name: "Jobs" })).toBeVisible();
+});

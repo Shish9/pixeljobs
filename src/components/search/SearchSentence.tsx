@@ -2,11 +2,8 @@ import { Search } from "lucide-react";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries/en";
 import { ANYWHERE } from "@/lib/cities";
+import { SEARCH_SIDES, type SearchSide } from "@/lib/search-side";
 import { CityPicker } from "./CityPicker";
-
-export const SEARCH_SIDES = ["all", "jobs", "freelance"] as const;
-export type SearchSide = (typeof SEARCH_SIDES)[number];
-export const readSide = (v: unknown): SearchSide => (SEARCH_SIDES as readonly string[]).includes(v as string) ? (v as SearchSide) : "all";
 
 /**
  * "I'm looking for [what] in [city]" with a Jobs / Freelance / All switch and a labelled Search button.
