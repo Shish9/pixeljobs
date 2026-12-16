@@ -1,48 +1,213 @@
 @import "tailwindcss";
 
 /*
- * PixelJobs design tokens — "second look".
- * Zagros green = actions and links. Saffron = prices and highlights only. Warm paper + ink, thin rules,
- * square-ish corners. All text/background pairs below meet WCAG AA (≥ 4.5:1).
- * The `brand-*` scale is the green so existing components pick it up.
+ * PixelJobs design tokens (redesign, #32 / #33).
+ *
+ * Two layers:
+ *   1. Raw values, `--pj-*`, one set per theme: light, dark, and dark again for visitors without JavaScript whose
+ *      device is dark. The two dark sets must stay identical (tests/unit/tokens.test.ts checks it).
+ *   2. Tailwind names, `--color-*`, built on the raw values in `@theme inline`. Components use these names
+ *      (bg-paper, text-ink, bg-brand-600 ...) and never a colour literal.
+ *
+ * The accent is ONE token, `--pj-accent` (lapis blue). Every brand shade is mixed from it, so changing the accent
+ * later (for example to teal) is a one-line change per theme. Contrast is measured in tests/unit/tokens.test.ts:
+ * text 4.5:1, control borders 3:1, in both themes.
  */
+:root {
+  color-scheme: light;
+  --pj-paper: #ffffff;
+  --pj-surface: #ffffff;
+  --pj-sunken: #f1f1ed;
+  --pj-line: #d9d9d4;
+  --pj-field: #80807a;
+  --pj-ink: #0b0b0b;
+  --pj-ink-muted: #3a3a36;
+  --pj-ink-subtle: #55554f;
+  --pj-accent: #2440b0;
+  --pj-accent-ink: #ffffff;
+  --pj-success-50: #ecfdf3;
+  --pj-success-700: #0f6b3f;
+  --pj-warning-50: #fff8e6;
+  --pj-warning-700: #7a4d00;
+  --pj-danger-50: #fef3f2;
+  --pj-danger-700: #b42318;
+  --pj-on-danger: #ffffff;
+  /* Precomputed fallbacks of the mixed shades, for browsers without color-mix. Kept in step by tokens.test.ts. */
+  --pj-fb-brand-50: #edf0f9;
+  --pj-fb-brand-100: #e0e4f4;
+  --pj-fb-brand-200: #c2cae9;
+  --pj-fb-brand-300: #96a3d9;
+  --pj-fb-brand-400: #6175c6;
+  --pj-fb-brand-500: #3e57b9;
+  --pj-fb-brand-700: #1f348c;
+  --pj-fb-brand-800: #1a2b6e;
+  --pj-fb-brand-900: #15204d;
+  --pj-fb-accent-100: #f0f2f9;
+  --pj-fb-accent-200: #dee2f3;
+  --pj-fb-ink-hover: #282828;
+  --pj-fb-danger-800: #961f16;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --pj-paper: #0d0d0c;
+  --pj-surface: #141413;
+  --pj-sunken: #1b1b19;
+  --pj-line: #2e2e2b;
+  --pj-field: #7a7a74;
+  --pj-ink: #f2f2ee;
+  --pj-ink-muted: #d2d2cc;
+  --pj-ink-subtle: #adada6;
+  --pj-accent: #9aaeff;
+  --pj-accent-ink: #0d0d0c;
+  --pj-success-50: #0f2a1c;
+  --pj-success-700: #6ee7a1;
+  --pj-warning-50: #2b2008;
+  --pj-warning-700: #f5c451;
+  --pj-danger-50: #2d1412;
+  --pj-danger-700: #ff9a90;
+  --pj-on-danger: #0d0d0c;
+  /* Fallbacks (see the light set). */
+  --pj-fb-brand-50: #181a1f;
+  --pj-fb-brand-100: #21242e;
+  --pj-fb-brand-200: #343a50;
+  --pj-fb-brand-300: #515a81;
+  --pj-fb-brand-400: #7381bb;
+  --pj-fb-brand-500: #899be2;
+  --pj-fb-brand-700: #adbdfb;
+  --pj-fb-brand-800: #bdc9f8;
+  --pj-fb-brand-900: #cfd7f5;
+  --pj-fb-accent-100: #17181d;
+  --pj-fb-accent-200: #222530;
+  --pj-fb-ink-hover: #d7d7d3;
+  --pj-fb-danger-800: #fdaaa1;
+}
+
+/* No JavaScript, nothing chosen: follow the device. (With JavaScript, data-theme is always set before first paint.) */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+    --pj-paper: #0d0d0c;
+    --pj-surface: #141413;
+    --pj-sunken: #1b1b19;
+    --pj-line: #2e2e2b;
+    --pj-field: #7a7a74;
+    --pj-ink: #f2f2ee;
+    --pj-ink-muted: #d2d2cc;
+    --pj-ink-subtle: #adada6;
+    --pj-accent: #9aaeff;
+    --pj-accent-ink: #0d0d0c;
+    --pj-success-50: #0f2a1c;
+    --pj-success-700: #6ee7a1;
+    --pj-warning-50: #2b2008;
+    --pj-warning-700: #f5c451;
+    --pj-danger-50: #2d1412;
+    --pj-danger-700: #ff9a90;
+    --pj-on-danger: #0d0d0c;
+    --pj-fb-brand-50: #181a1f;
+    --pj-fb-brand-100: #21242e;
+    --pj-fb-brand-200: #343a50;
+    --pj-fb-brand-300: #515a81;
+    --pj-fb-brand-400: #7381bb;
+    --pj-fb-brand-500: #899be2;
+    --pj-fb-brand-700: #adbdfb;
+    --pj-fb-brand-800: #bdc9f8;
+    --pj-fb-brand-900: #cfd7f5;
+    --pj-fb-accent-100: #17181d;
+    --pj-fb-accent-200: #222530;
+    --pj-fb-ink-hover: #d7d7d3;
+    --pj-fb-danger-800: #fdaaa1;
+  }
+}
+
+/* derived-tokens: every shade mixed from the accent. Plain hex by default; color-mix where the browser supports it. */
+html {
+  --pj-brand-50: var(--pj-fb-brand-50);
+  --pj-brand-100: var(--pj-fb-brand-100);
+  --pj-brand-200: var(--pj-fb-brand-200);
+  --pj-brand-300: var(--pj-fb-brand-300);
+  --pj-brand-400: var(--pj-fb-brand-400);
+  --pj-brand-500: var(--pj-fb-brand-500);
+  --pj-brand-700: var(--pj-fb-brand-700);
+  --pj-brand-800: var(--pj-fb-brand-800);
+  --pj-brand-900: var(--pj-fb-brand-900);
+  --pj-accent-100: var(--pj-fb-accent-100);
+  --pj-accent-200: var(--pj-fb-accent-200);
+  --pj-ink-hover: var(--pj-fb-ink-hover);
+  --pj-danger-800: var(--pj-fb-danger-800);
+}
+@supports (color: color-mix(in srgb, red 50%, blue)) {
+  html {
+    --pj-brand-50: color-mix(in srgb, var(--pj-accent) 8%, var(--pj-paper));
+    --pj-brand-100: color-mix(in srgb, var(--pj-accent) 14%, var(--pj-paper));
+    --pj-brand-200: color-mix(in srgb, var(--pj-accent) 28%, var(--pj-paper));
+    --pj-brand-300: color-mix(in srgb, var(--pj-accent) 48%, var(--pj-paper));
+    --pj-brand-400: color-mix(in srgb, var(--pj-accent) 72%, var(--pj-paper));
+    --pj-brand-500: color-mix(in srgb, var(--pj-accent) 88%, var(--pj-paper));
+    --pj-brand-700: color-mix(in srgb, var(--pj-accent) 78%, var(--pj-ink));
+    --pj-brand-800: color-mix(in srgb, var(--pj-accent) 60%, var(--pj-ink));
+    --pj-brand-900: color-mix(in srgb, var(--pj-accent) 40%, var(--pj-ink));
+    --pj-accent-100: color-mix(in srgb, var(--pj-accent) 7%, var(--pj-paper));
+    --pj-accent-200: color-mix(in srgb, var(--pj-accent) 15%, var(--pj-paper));
+    --pj-ink-hover: color-mix(in srgb, var(--pj-ink) 88%, var(--pj-paper));
+    --pj-danger-800: color-mix(in srgb, var(--pj-danger-700) 82%, var(--pj-ink));
+  }
+}
+
+/* Colours: `inline` so each utility reads the raw value of the current theme directly. */
+@theme inline {
+  --color-paper: var(--pj-paper);
+  --color-surface: var(--pj-surface);
+  --color-sunken: var(--pj-sunken);
+  --color-line: var(--pj-line);
+  --color-line-strong: var(--pj-ink);
+  --color-field: var(--pj-field);
+  --color-ink: var(--pj-ink);
+  --color-ink-muted: var(--pj-ink-muted);
+  --color-ink-subtle: var(--pj-ink-subtle);
+  /* ink-hover: a step toward the page colour (lighter in light mode, darker in dark mode). */
+  --color-ink-hover: var(--pj-ink-hover);
+
+  /* Accent and its text colour (white in light mode, near-black in dark mode). */
+  --color-accent-ink: var(--pj-accent-ink);
+  --color-brand-50: var(--pj-brand-50);
+  --color-brand-100: var(--pj-brand-100);
+  --color-brand-200: var(--pj-brand-200);
+  --color-brand-300: var(--pj-brand-300);
+  --color-brand-400: var(--pj-brand-400);
+  --color-brand-500: var(--pj-brand-500);
+  --color-brand-600: var(--pj-accent);
+  /* Darker shades mix toward ink, which is dark in light mode and light in dark mode: hover always moves toward contrast. */
+  --color-brand-700: var(--pj-brand-700);
+  --color-brand-800: var(--pj-brand-800);
+  --color-brand-900: var(--pj-brand-900);
+
+  /* Highlights (prices, notes). Formerly saffron; now a pale tint of the accent, with ink text. */
+  --color-accent-100: var(--pj-accent-100);
+  --color-accent-200: var(--pj-accent-200);
+  --color-accent-500: var(--pj-accent);
+  --color-accent-600: var(--pj-ink);
+  --color-accent-800: var(--pj-ink);
+
+  --color-success-50: var(--pj-success-50);
+  --color-success-700: var(--pj-success-700);
+  --color-warning-50: var(--pj-warning-50);
+  --color-warning-700: var(--pj-warning-700);
+  --color-danger-50: var(--pj-danger-50);
+  --color-danger-700: var(--pj-danger-700);
+  --color-danger-800: var(--pj-danger-800);
+  --color-on-danger: var(--pj-on-danger);
+  --color-info-50: var(--color-brand-50);
+  --color-info-700: var(--color-brand-700);
+}
+
+/* Type, radii and the rest do not change with the theme. */
 @theme {
-  --color-brand-50: #eef3f0;
-  --color-brand-100: #dce7e1;
-  --color-brand-200: #b9cfc3;
-  --color-brand-300: #8aae9b;
-  --color-brand-400: #4f8670;
-  --color-brand-500: #2e6b57;
-  --color-brand-600: #1f4d3f;
-  --color-brand-700: #163a2f;
-  --color-brand-800: #10291f;
-  --color-brand-900: #0a1a14;
-
-  --color-accent-100: #fbefd6;
-  --color-accent-200: #f6e3bc;
-  --color-accent-500: #e5a230;
-  --color-accent-800: #6a4510;
-
-  --color-ink: #161512;
-  --color-ink-muted: #3c3830;
-  --color-ink-subtle: #5a554b;
-  --color-paper: #fbf9f4;
-  --color-surface: #ffffff;
-  --color-sunken: #f2eee6;
-  --color-line: #ddd6c8;
-  --color-line-strong: #161512;
-
-  --color-success-50: #ecfdf3;
-  --color-success-700: #0f6b3f;
-  --color-warning-50: #fff8e6;
-  --color-warning-700: #7a4d00;
-  --color-danger-50: #fef3f2;
-  --color-danger-700: #b42318;
-  --color-info-50: #eef3f0;
-  --color-info-700: #1f4d3f;
-
-  --font-sans: var(--font-jakarta), var(--font-arabic), ui-sans-serif, system-ui, "Segoe UI", sans-serif;
-  --font-arabic-first: var(--font-arabic), var(--font-jakarta), ui-serif, serif;
+  /* Latin: Archivo. Arabic script: Vazirmatn for text, Noto Kufi Arabic for headlines (see layout.tsx). */
+  --font-sans: var(--font-archivo), var(--font-vazirmatn), ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+  --font-display: var(--font-archivo), var(--font-kufi), ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+  --font-arabic-first: var(--font-vazirmatn), var(--font-archivo), ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+  --font-arabic-display: var(--font-kufi), var(--font-vazirmatn), ui-sans-serif, system-ui, "Segoe UI", sans-serif;
 
   /* Square-ish corners: the look is ruled lines, not soft cards. */
   --radius-sm: 2px;
@@ -59,8 +224,13 @@
   --text-h2--line-height: 1.2;
 
   --shadow-card: none;
-  --shadow-raised: 0 24px 48px -20px rgb(22 21 18 / 0.35);
+  --shadow-raised: 0 24px 48px -20px rgb(0 0 0 / 0.4);
 }
+
+/* Variants for things that depend on the chosen theme without JavaScript state (the Light/Dark toggle labels). */
+@custom-variant theme-dark (:root[data-theme="dark"] &);
+@custom-variant theme-light (:root[data-theme="light"] &);
+@custom-variant no-theme (:root:not([data-theme]) &);
 
 @layer base {
   html {
@@ -75,10 +245,19 @@
     -webkit-font-smoothing: antialiased;
   }
 
+  /* Latin headlines: Archivo in its narrow width, tight. */
+  :is(h1, h2) {
+    font-family: var(--font-display);
+    font-stretch: 75%;
+  }
+  h1 {
+    letter-spacing: -0.015em;
+  }
+
   /*
-   * Arabic-script languages use Noto Naskh Arabic. Naskh reads smaller than Latin at the same size, so the
-   * root size goes up (every rem-based size scales with it: text-sm ≈ 15.3px, text-xs ≈ 13.1px) and lines
-   * get taller for diacritics.
+   * Arabic-script languages: Vazirmatn for text, Noto Kufi Arabic for headlines. Arabic script reads smaller than
+   * Latin at the same size, so the root size goes up (every rem-based size scales with it: text-sm ≈ 15.3px,
+   * text-xs ≈ 13.1px) and lines get taller for dots and marks.
    */
   html[dir="rtl"] {
     font-size: 109.375%;
@@ -88,13 +267,17 @@
     line-height: 1.85;
   }
   html[dir="rtl"] :is(h1, h2, h3) {
+    font-family: var(--font-arabic-display);
+    font-stretch: 100%;
     line-height: 1.45;
     letter-spacing: 0;
   }
 
+  /* Focus ring: an ink outline, set off from the element by a gap in the page colour so it shows on buttons too. */
   :focus-visible {
-    outline: 2px solid var(--color-ink);
+    outline: 3px solid var(--color-ink);
     outline-offset: 2px;
+    box-shadow: 0 0 0 2px var(--color-paper);
     border-radius: 4px;
   }
 

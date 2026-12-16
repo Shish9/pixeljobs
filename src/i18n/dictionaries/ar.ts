@@ -10,6 +10,8 @@ const ar: DeepPartial<Dictionary> = {
   },
   common: {
     skipToContent: "انتقل إلى المحتوى الرئيسي",
+    themeDark: "الوضع الداكن",
+    themeLight: "الوضع الفاتح",
     loading: "جارٍ التحميل…",
     save: "حفظ التغييرات",
     saving: "جارٍ الحفظ…",

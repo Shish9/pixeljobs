@@ -59,8 +59,8 @@ export function ModerationForm({
   const tr = dict.trust;
   const noteId = `note-${reportId ?? targetId}`;
   const tone = {
-    danger: "bg-danger-700 text-white hover:bg-[#912018]",
-    primary: "bg-brand-600 text-white hover:bg-brand-700",
+    danger: "bg-danger-700 text-on-danger hover:bg-danger-800",
+    primary: "bg-brand-600 text-accent-ink hover:bg-brand-700",
     secondary: "border border-ink hover:bg-sunken",
   };
   return (
@@ -72,7 +72,7 @@ export function ModerationForm({
       {withNote && (
         <div>
           <label htmlFor={noteId} className="text-sm font-semibold">{tr.modNote}</label>
-          <input id={noteId} name="note" maxLength={1000} className="mt-1 h-10 w-full rounded-md border border-[#bdb4a3] bg-surface px-3 text-sm" />
+          <input id={noteId} name="note" maxLength={1000} className="mt-1 h-10 w-full rounded-md border border-field bg-surface px-3 text-sm" />
         </div>
       )}
       <div className="flex flex-wrap gap-2">

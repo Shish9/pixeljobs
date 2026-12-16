@@ -49,7 +49,7 @@ export function SaveJobButton({ locale, jobRef, saved, jobSeeker, m }: { locale:
           {hidden("enable_and_save")}
           <p className="font-semibold">{j.needJobSeeker}</p>
           <p className="text-sm text-ink-muted">{j.needJobSeekerHint}</p>
-          <button type="submit" className="inline-flex min-h-11 items-center rounded-md bg-brand-600 px-4 text-sm font-semibold text-white hover:bg-brand-700">{j.enableAndSave}</button>
+          <button type="submit" className="inline-flex min-h-11 items-center rounded-md bg-brand-600 px-4 text-sm font-semibold text-accent-ink hover:bg-brand-700">{j.enableAndSave}</button>
         </form>
       )}
       {error && <Alert tone="danger">{error}</Alert>}

@@ -6,6 +6,7 @@ import { avatarUrl } from "@/lib/profile";
 import { ButtonLink } from "@/components/ui/Button";
 import { Logo } from "./Logo";
 import { LanguageSwitcher } from "./LanguageSwitcher";
+import { ThemeToggle } from "./ThemeToggle";
 import { UserMenu } from "./UserMenu";
 import { MobileTabBar } from "./MobileTabBar";
 
@@ -38,6 +39,7 @@ export async function SiteHeader({ locale, dict }: { locale: Locale; dict: Dicti
           </div>
           <div className="flex min-w-0 items-center gap-2 sm:gap-3">
             <LanguageSwitcher locale={locale} label={dict.common.language} />
+            <ThemeToggle lightLabel={dict.common.themeLight} darkLabel={dict.common.themeDark} />
             {viewer ? (
               <UserMenu
                 locale={locale}

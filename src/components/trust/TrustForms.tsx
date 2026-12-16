@@ -119,7 +119,7 @@ export function ReviewForm({
         <legend className="mb-2 text-sm font-semibold">{m.trust.ratingLabel}</legend>
         <div key={rating} className="flex flex-wrap gap-2">
           {[5, 4, 3, 2, 1].map((n) => (
-            <label key={n} className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-md border border-[#bdb4a3] px-3 text-sm has-[:checked]:border-brand-600 has-[:checked]:bg-brand-50 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ink">
+            <label key={n} className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-md border border-field px-3 text-sm has-[:checked]:border-brand-600 has-[:checked]:bg-brand-50 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ink">
               <input type="radio" name="rating" value={n} defaultChecked={rating === String(n)} className="size-4 accent-brand-600" />
               <span aria-hidden="true" className="text-accent-600">{"★".repeat(n)}</span>
               <span>{translate(m, `trust.star_${n}`)}</span>

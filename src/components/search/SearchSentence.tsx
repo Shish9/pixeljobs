@@ -58,7 +58,7 @@ export function SearchSentence({
       />
       <button
         type="submit"
-        className="ms-auto grid size-14 shrink-0 place-items-center rounded-md bg-brand-600 text-white hover:bg-brand-700 active:translate-y-px"
+        className="ms-auto grid size-14 shrink-0 place-items-center rounded-md bg-brand-600 text-accent-ink hover:bg-brand-700 active:translate-y-px"
       >
         <ArrowRight className="size-6 rtl:-scale-x-100" strokeWidth={2.4} aria-hidden="true" />
         <span className="sr-only">{s.submit}</span>

@@ -203,7 +203,7 @@ export function StatusAction({
   tone?: "primary" | "secondary" | "danger";
 }) {
   const cls = {
-    primary: "bg-brand-600 text-white hover:bg-brand-700",
+    primary: "bg-brand-600 text-accent-ink hover:bg-brand-700",
     secondary: "border border-ink hover:bg-sunken",
     danger: "border border-danger-700 text-danger-700 hover:bg-danger-50",
   }[tone];
@@ -266,7 +266,7 @@ export function DashboardNav({
               >
                 {l.label}
                 {"badge" in l && l.badge ? (
-                  <span className="ms-1.5 inline-grid min-w-5 place-items-center rounded-full bg-brand-600 px-1.5 text-xs leading-5 font-bold text-white">
+                  <span className="ms-1.5 inline-grid min-w-5 place-items-center rounded-full bg-brand-600 px-1.5 text-xs leading-5 font-bold text-accent-ink">
                     <span aria-hidden="true">{l.badge}</span>
                     <span className="sr-only">{interpolate(dict.trust.unreadCount, { count: l.badge })}</span>
                   </span>
