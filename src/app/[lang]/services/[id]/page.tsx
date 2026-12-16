@@ -15,7 +15,7 @@ import { Container } from "@/components/ui/Card";
 import { RequestForm } from "@/components/market/MarketForms";
 import { pickMarketMessages } from "@/components/market/messages";
 import { Person, SaveButton, StatusBadge, money, statusTone } from "@/components/market/parts";
-import { reviewsAbout, serviceRatings } from "@/lib/trust";
+import { memberSince, ratingsFor, reviewsAbout, serviceRatings } from "@/lib/trust";
 import { RatingInline, ReviewList } from "@/components/trust/Rating";
 import { ReportButton } from "@/components/trust/TrustForms";
 import { pickTrustMessages } from "@/components/trust/messages";
@@ -36,7 +36,11 @@ export default async function ServicePage({ params }: PageProps<"/[lang]/service
   const { service, packages, owner } = data;
   const m = dict.market;
   const isOwner = viewer?.user.id === service.owner_id;
-  const [savedIds, ratings, reviews] = await Promise.all([savedSet(viewer?.user.id), serviceRatings([service.id]), reviewsAbout({ service: service.id })]);
+  const [savedIds, ratings, reviews, ownerRatings, since] = await Promise.all([
+    savedSet(viewer?.user.id), serviceRatings([service.id]), reviewsAbout({ service: service.id }),
+    ratingsFor([service.owner_id]), memberSince(service.owner_id),
+  ]);
+  const ownerRating = ownerRatings.get(service.owner_id);
   const saved = savedIds.has(`service:${service.id}`);
   const rating = ratings.get(service.id);
   const tm = viewer && !isOwner ? pickTrustMessages(dict) : undefined;
@@ -67,6 +71,21 @@ export default async function ServicePage({ params }: PageProps<"/[lang]/service
             {owner?.username && <Link className="text-sm font-semibold underline underline-offset-4" href={`/${lang}/u/${owner.username}`}>{m.viewProfile}</Link>}
             {viewer && !isOwner && <SaveButton locale={lang} itemType="service" itemId={service.id} saved={saved} label={m.save} savedLabel={m.unsave} />}
           </div>
+
+          <section className="mt-6 rounded-md border border-line p-4" aria-labelledby="trust-facts">
+            <h2 id="trust-facts" className="text-base font-extrabold">{m.trustTitle}</h2>
+            <ul className="mt-2 space-y-1 text-sm text-ink-muted">
+              {since && <li>{interpolate(m.trustMemberSince, { date: fmt.date(since) })}</li>}
+              <li>
+                {ownerRating && ownerRating.count > 0
+                  ? <>{interpolate(m.trustReviewed, { count: fmt.number(ownerRating.count) })} · <RatingInline rating={ownerRating} dict={dict} fmt={fmt} /></>
+                  : m.trustNoReviews}
+              </li>
+              {service.languages.length > 0 && (
+                <li>{m.trustLanguages}: {service.languages.map((l) => translate(dict, `market.lang_${l}`)).join(", ")}</li>
+              )}
+            </ul>
+          </section>
 
           {cover && (
             // eslint-disable-next-line @next/next/no-img-element -- user upload from Supabase storage
@@ -153,7 +172,7 @@ export default async function ServicePage({ params }: PageProps<"/[lang]/service
               <p className="text-ink-subtle">{m.noPackages}</p>
             )}
           </div>
-          <p className="mt-3 bg-accent-100 p-4 text-sm leading-relaxed text-accent-800">{m.paymentNote}</p>
+          <p className="mt-3 bg-accent-100 p-4 text-sm leading-relaxed text-accent-800">{m.paymentNote} {m.paymentGuaranteeNote}</p>
         </aside>
       </div>
     </Container>

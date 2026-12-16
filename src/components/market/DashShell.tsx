@@ -4,6 +4,7 @@ import type { Dictionary } from "@/i18n/dictionaries/en";
 import type { Viewer } from "@/lib/auth";
 import { Alert } from "@/components/ui/Alert";
 import { Container } from "@/components/ui/Card";
+import { showsJobsNav } from "@/lib/jobs";
 import { unreadCount } from "@/lib/trust";
 import { DashboardNav, PageHead } from "./parts";
 
@@ -26,18 +27,20 @@ export async function DashShell({
   title: string;
   intro?: string;
   action?: ReactNode;
-  requires?: "freelancer" | "client";
+  requires?: "freelancer" | "client" | "employer";
   children: ReactNode;
 }) {
-  const unread = await unreadCount();
+  const [unread, jobsNav] = await Promise.all([unreadCount(), showsJobsNav(viewer.user.id, viewer.profile.is_employer)]);
   const blocked =
-    (requires === "freelancer" && !viewer.profile.is_freelancer) || (requires === "client" && !viewer.profile.is_client);
+    (requires === "freelancer" && !viewer.profile.is_freelancer) ||
+    (requires === "client" && !viewer.profile.is_client) ||
+    (requires === "employer" && !viewer.profile.is_employer);
   return (
     <Container className="py-8 sm:py-12">
-      <DashboardNav locale={locale} dict={dict} current={current} isFreelancer={viewer.profile.is_freelancer} isClient={viewer.profile.is_client} unread={unread} />
+      <DashboardNav locale={locale} dict={dict} current={current} isFreelancer={viewer.profile.is_freelancer} isClient={viewer.profile.is_client} isEmployer={jobsNav} unread={unread} />
       <div className="mt-8"><PageHead title={title} intro={intro} action={blocked ? undefined : action} /></div>
       <div className="mt-8">
-        {blocked ? <Alert>{requires === "freelancer" ? dict.market.freelancerOnly : dict.market.clientOnly}</Alert> : children}
+        {blocked ? <Alert>{requires === "freelancer" ? dict.market.freelancerOnly : requires === "employer" ? dict.jobs.employerOnly : dict.market.clientOnly}</Alert> : children}
       </div>
     </Container>
   );

@@ -29,7 +29,7 @@ export default async function ModerationLogPage({ params }: PageProps<"/[lang]/a
               <span className="font-bold">{translate(dict, `trust.act_${r.action}`)}</span>
               <span>{translate(dict, `trust.target_${r.target_type}`)}</span>
               <span className="ltr-isolate font-mono text-xs text-ink-subtle">{r.target_id.slice(0, 8)}</span>
-              <span className="text-sm text-ink-subtle">{interpolate(tr.logBy, { name: r.actor?.display_name || tr.someone })}</span>
+              <span className="text-sm text-ink-subtle">{interpolate(tr.logBy, { name: r.actor_id ? r.actor?.display_name || tr.someone : tr.system })}</span>
               {r.note && <span className="basis-full text-sm" dir="auto">{r.note}</span>}
             </li>
           ))}

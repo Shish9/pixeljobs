@@ -173,6 +173,14 @@ export async function ratingsFor(userIds: string[]): Promise<Map<string, Rating>
   return new Map((data ?? []).map((r) => [r.reviewee_id, { count: r.review_count, avg: Number(r.rating_avg) }]));
 }
 
+/** When the Member joined, from the public profile row. Null when it can't be read. */
+export async function memberSince(userId: string): Promise<string | null> {
+  const supabase = await db();
+  if (!supabase) return null;
+  const { data } = await supabase.from("profiles").select("created_at").eq("id", userId).maybeSingle();
+  return data?.created_at ?? null;
+}
+
 export async function serviceRatings(serviceIds: string[]): Promise<Map<string, Rating>> {
   const supabase = await db();
   const ids = [...new Set(serviceIds)];
@@ -207,7 +215,14 @@ export async function myReviewedEngagements(userId: string): Promise<Set<string>
 // Moderation (staff pages; RLS returns nothing to non-staff)
 // ---------------------------------------------------------------------------------------------------------------
 
-export type QueueRow = Tables<"reports"> & { reporter: PublicPerson | null; owner: PublicPerson | null; ownerStatus: string | null; targetStatus: string | null };
+export type QueueRow = Tables<"reports"> & {
+  reporter: PublicPerson | null;
+  owner: PublicPerson | null;
+  ownerStatus: string | null;
+  targetStatus: string | null;
+  /** Public slug of a reported Job while it is live (staff can read every Job, so check the state, not the row). */
+  targetSlug: string | null;
+};
 
 export async function reportQueue(status: ReportStatus | "active"): Promise<QueueRow[]> {
   const supabase = await db();
@@ -217,7 +232,7 @@ export async function reportQueue(status: ReportStatus | "active"): Promise<Queu
   const { data } = await q.order("created_at", { ascending: status === "active" }).limit(100);
   const rows = data ?? [];
   const ownerIds = rows.flatMap((r) => (r.target_owner ? [r.target_owner] : []));
-  const [people, { data: owners }, targetStatus] = await Promise.all([
+  const [people, { data: owners }, { out: targetStatus, slugs }] = await Promise.all([
     peopleById(supabase, [...rows.map((r) => r.reporter_id), ...ownerIds]),
     ownerIds.length
       ? supabase.from("profiles").select("id, account_status").in("id", ownerIds)
@@ -231,6 +246,7 @@ export async function reportQueue(status: ReportStatus | "active"): Promise<Queu
     owner: r.target_owner ? people.get(r.target_owner) ?? null : null,
     ownerStatus: r.target_owner ? ownerStatus.get(r.target_owner) ?? null : null,
     targetStatus: targetStatus.get(`${r.target_type}:${r.target_id}`) ?? null,
+    targetSlug: r.target_type === "job" ? slugs.get(r.target_id) ?? null : null,
   }));
 }
 
@@ -238,19 +254,26 @@ export async function reportQueue(status: ReportStatus | "active"): Promise<Queu
 async function targetStatuses(supabase: DB, rows: Tables<"reports">[]) {
   const ids = (t: string) => [...new Set(rows.filter((r) => r.target_type === t).map((r) => r.target_id))];
   const out = new Map<string, string>();
-  const [services, portfolio, projects, reviews, users] = await Promise.all([
+  const slugs = new Map<string, string>();
+  const [services, portfolio, projects, reviews, users, jobs] = await Promise.all([
     ids("service").length ? supabase.from("services").select("id, status").in("id", ids("service")) : null,
     ids("portfolio").length ? supabase.from("portfolio_items").select("id, status").in("id", ids("portfolio")) : null,
     ids("project").length ? supabase.from("projects").select("id, moderation").in("id", ids("project")) : null,
     ids("review").length ? supabase.from("reviews").select("id, status").in("id", ids("review")) : null,
     ids("user").length ? supabase.from("profiles").select("id, account_status").in("id", ids("user")) : null,
+    ids("job").length ? supabase.from("jobs").select("ref, review_status, expires_at, slug").in("ref", ids("job")) : null,
   ]);
   for (const s of services?.data ?? []) out.set(`service:${s.id}`, s.status === "suspended" ? "suspended" : "ok");
   for (const s of portfolio?.data ?? []) out.set(`portfolio:${s.id}`, s.status === "suspended" ? "suspended" : "ok");
   for (const s of projects?.data ?? []) out.set(`project:${s.id}`, s.moderation === "suspended" ? "suspended" : "ok");
   for (const s of reviews?.data ?? []) out.set(`review:${s.id}`, s.status === "hidden" ? "hidden" : "ok");
   for (const s of users?.data ?? []) out.set(`user:${s.id}`, s.account_status === "suspended" ? "suspended" : "ok");
-  return out;
+  const now = new Date().toISOString();
+  for (const j of jobs?.data ?? []) {
+    out.set(`job:${j.ref}`, j.review_status === "suspended" ? "hidden" : "ok");
+    if (j.review_status === "published" && j.expires_at && j.expires_at > now && j.slug) slugs.set(j.ref, j.slug);
+  }
+  return { out, slugs };
 }
 
 export async function moderationLog(limit = 100) {
@@ -270,6 +293,16 @@ export async function staffUserList(query: string, limit = 50) {
   if (term) q = q.or(`display_name.ilike.%${term}%,username.ilike.%${term}%`);
   const { data } = await q.order("created_at", { ascending: false }).limit(limit);
   return data ?? [];
+}
+
+/** Staff roles by user id. Row level security lets only admins read other people's roles, so others get only their own. */
+export async function staffRolesFor(ids: string[]): Promise<Map<string, string[]>> {
+  const map = new Map<string, string[]>();
+  const supabase = await db();
+  if (!supabase || ids.length === 0) return map;
+  const { data } = await supabase.from("user_roles").select("user_id, role").in("user_id", ids);
+  for (const r of data ?? []) map.set(r.user_id, [...(map.get(r.user_id) ?? []), r.role]);
+  return map;
 }
 
 export async function moderationCounts() {

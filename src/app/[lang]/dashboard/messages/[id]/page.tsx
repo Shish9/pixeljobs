@@ -15,6 +15,7 @@ import { Container } from "@/components/ui/Card";
 import { DashboardNav, Person, StatusBadge, statusTone } from "@/components/market/parts";
 import { AutoRefresh, Composer, ReportButton } from "@/components/trust/TrustForms";
 import { pickTrustMessages } from "@/components/trust/messages";
+import { showsJobsNav } from "@/lib/jobs";
 import { unreadCount } from "@/lib/trust";
 
 export const metadata: Metadata = { robots: { index: false } };
@@ -26,7 +27,7 @@ export default async function ThreadPage({ params }: PageProps<"/[lang]/dashboar
   const [dict, fmt, thread] = await Promise.all([getDictionary(lang), getFormatters(lang), getThread(id, viewer.user.id, lang)]);
   if (!thread) notFound();
   await markRead(id);
-  const unread = await unreadCount();
+  const [unread, jobsNav] = await Promise.all([unreadCount(), showsJobsNav(viewer.user.id, viewer.profile.is_employer)]);
   const tr = dict.trust;
   const tm = pickTrustMessages(dict);
   const name = thread.other?.display_name || (thread.otherRole === "client" ? tr.clientLabel : tr.freelancerLabel);
@@ -36,7 +37,7 @@ export default async function ThreadPage({ params }: PageProps<"/[lang]/dashboar
 
   return (
     <Container className="py-8 sm:py-12">
-      <DashboardNav locale={lang} dict={dict} current="/messages" isFreelancer={viewer.profile.is_freelancer} isClient={viewer.profile.is_client} unread={unread} />
+      <DashboardNav locale={lang} dict={dict} current="/messages" isFreelancer={viewer.profile.is_freelancer} isClient={viewer.profile.is_client} isEmployer={jobsNav} unread={unread} />
       <AutoRefresh seconds={10} />
       <div className="mx-auto mt-6 max-w-3xl">
         <Link href={`/${lang}/dashboard/messages`} className="inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-ink-muted hover:text-ink">

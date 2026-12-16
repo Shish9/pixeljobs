@@ -78,6 +78,8 @@ test("freelancer publishes, client requests and posts, freelancer proposes, clie
   await client.getByRole("button", { name: "Save", exact: true }).click();
   await expect(client.getByRole("button", { name: "Saved" })).toBeVisible();
   await client.getByLabel("Message to the freelancer").fill(`Hello! We are opening a café in Ankawa and need a logo in two languages (${stamp}).`);
+  await client.getByRole("button", { name: "Next" }).click(); // guided request (#23): need, deadline and budget, review
+  await client.getByRole("button", { name: "Next" }).click();
   await client.getByRole("button", { name: "Request this package" }).click();
   await expect(client.getByText("Request sent.")).toBeVisible();
 

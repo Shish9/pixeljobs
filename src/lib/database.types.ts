@@ -13,7 +13,7 @@ export type Tier = "basic" | "standard" | "premium";
 export type ProjectStatus = "draft" | "open" | "in_review" | "assigned" | "in_progress" | "completed" | "cancelled" | "closed";
 export type ProposalStatus = "submitted" | "shortlisted" | "accepted" | "rejected" | "withdrawn" | "archived";
 export type RequestStatus = "pending" | "accepted" | "declined" | "cancelled" | "completed";
-export type ReportTarget = "user" | "service" | "project" | "portfolio" | "message" | "review";
+export type ReportTarget = "user" | "service" | "project" | "portfolio" | "message" | "review" | "job";
 export type ReportReason = "spam" | "scam" | "offensive" | "inappropriate" | "fake" | "other";
 export type ReportStatus = "open" | "reviewing" | "actioned" | "dismissed";
 
@@ -82,7 +82,9 @@ type ProfileRow = {
   headline: string | null;
   id: string;
   is_client: boolean;
+  is_employer: boolean;
   is_freelancer: boolean;
+  is_job_seeker: boolean;
   languages: string[];
   onboarded_at: string | null;
   preferred_currency: string;
@@ -99,7 +101,7 @@ type ProfileUpdate = Partial<
   Pick<
     ProfileRow,
     | "username" | "display_name" | "headline" | "bio" | "avatar_path" | "city" | "country_code" | "preferred_locale"
-    | "preferred_currency" | "is_freelancer" | "is_client" | "visibility" | "skills" | "languages" | "availability"
+    | "preferred_currency" | "is_freelancer" | "is_client" | "is_employer" | "is_job_seeker" | "visibility" | "skills" | "languages" | "availability"
     | "rate_minor" | "rate_currency" | "website_url"
   >
 >;
@@ -152,8 +154,17 @@ type ProposalRow = {
 type JobRow = {
   apply_url: string; company_name: string; company_website: string | null; created_at: string; expires_at: string | null;
   featured: boolean; id: number; job_description: string; job_title: string; job_type: string; listing_type: string;
-  location: string | null; published_date: string; remote_policy: string; role_category: string; salary_range: string | null;
+  location: string | null; published_date: string; remote_policy: string; role_category: string | null; salary_range: string | null;
   slug: string; source: string; status: string; updated_at: string;
+  // Member-posted Jobs (20261212190000). Legacy imported rows have review_status null and are never shown.
+  ref: string; owner_id: string | null; review_status: ContentStatus | null; city: string | null; category: string | null;
+  salary_min_iqd: number | null; salary_max_iqd: number | null; contact_phone: string | null; rejection_reason: string | null;
+  approved_at: string | null; rules_accepted_at: string | null; source_name: string | null; source_url: string | null;
+};
+type JobWrite = {
+  job_title?: string; company_name?: string; company_website?: string | null; job_type?: string; remote_policy?: string;
+  city?: string | null; category?: string | null; job_description?: string; salary_min_iqd?: number | null;
+  salary_max_iqd?: number | null; apply_url?: string; contact_phone?: string | null; review_status?: ContentStatus;
 };
 
 export type Database = {
@@ -166,7 +177,7 @@ export type Database = {
         { digit_style?: string; marketing_emails?: boolean }
       >;
       currencies: Table<{ code: string; created_at: string; is_active: boolean; is_default: boolean; minor_units: number }>;
-      jobs: Table<JobRow>;
+      jobs: Table<JobRow, JobWrite & { job_title: string; job_description: string; rules_accepted_at: string }, JobWrite>;
       profiles: Table<ProfileRow, Record<string, never>, ProfileUpdate>;
       profile_entries: Table<EntryRow, EntryWrite & { kind: string; title: string }, EntryWrite>;
       portfolio_items: Table<PortfolioRow, PortfolioWrite & { title: string }, PortfolioWrite>;
@@ -205,6 +216,15 @@ export type Database = {
     Functions: {
       mark_conversation_read: { Args: { p_conversation: string }; Returns: undefined };
       unread_conversation_count: { Args: Record<string, never>; Returns: number };
+      renew_job: { Args: { p_job_id: number }; Returns: undefined };
+      post_sourced_job: {
+        Args: {
+          p_title: string; p_company: string; p_city: string; p_category: string; p_job_type: string; p_description: string;
+          p_apply_url: string; p_phone: string | null; p_salary_min: number | null; p_salary_max: number | null;
+          p_source_name: string; p_source_url: string;
+        };
+        Returns: number;
+      };
       moderate: {
         Args: { p_target_type: string; p_target_id: string; p_action: string; p_note?: string | null; p_report_id?: string | null };
         Returns: undefined;

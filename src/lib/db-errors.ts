@@ -27,6 +27,11 @@ const CODES: Record<string, string> = {
   own_content: "errors.forbidden",
   target_protected: "errors.forbidden",
   unknown_action: "errors.generic",
+  rules_not_accepted: "validation.rulesRequired",
+  renew_too_early: "jobs.renewTooEarly",
+  renew_not_allowed: "errors.transitionNotAllowed",
+  note_required: "jobs.reasonRequired",
+  source_required: "validation.sourceName",
 };
 
 export function dbErrorKey(error: PostgrestError | null | undefined): string {

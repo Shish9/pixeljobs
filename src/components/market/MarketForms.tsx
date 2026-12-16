@@ -26,6 +26,7 @@ import {
 } from "@/lib/taxonomy";
 import { ALL_CITY_KEYS } from "@/lib/cities";
 import { Alert } from "@/components/ui/Alert";
+import { Button } from "@/components/ui/Button";
 import { Field, Input, Select, Textarea } from "@/components/ui/Field";
 import { SubmitButton } from "@/components/ui/SubmitButton";
 
@@ -347,33 +348,95 @@ export function RequestForm({ locale, m, serviceId, tiers, priceLabels }: {
 }) {
   const [state, action] = useActionState(requestServiceAction, idleState);
   const [tier, setTier] = useState<Tier>(tiers.includes("standard") ? "standard" : tiers[0]!);
+  const [step, setStep] = useState<1 | 2 | 3>(1);
+  const [need, setNeed] = useState("");
+  const [deadline, setDeadline] = useState("");
+  const [budget, setBudget] = useState("");
+  const [needError, setNeedError] = useState<string | undefined>();
+  const headingRef = useRef<HTMLHeadingElement>(null);
   const t = useT(m);
   const fe = state.fieldErrors ?? {};
   const mk = m.market;
+  // A server rejection puts the person back on the step that holds the field (state adjusted during render).
+  const [seen, setSeen] = useState(state);
+  if (seen !== state) {
+    setSeen(state);
+    if (state.status === "error" && state.fieldErrors) {
+      if (state.fieldErrors.message) setStep(1);
+      else if (state.fieldErrors.deadline || state.fieldErrors.budget) setStep(2);
+    }
+  }
+  useEffect(() => { if (step > 1) headingRef.current?.focus(); }, [step]);
   if (state.status === "success") return <Alert tone="success">{t(state.message)}</Alert>;
+
+  const titles = { 1: mk.stepNeed, 2: mk.stepWhen, 3: mk.stepReview } as const;
+  function next() {
+    if (step === 1) {
+      if (need.trim().length < 20) { setNeedError(t("validation.tooShort", { min: 20 })); return; }
+      setNeedError(undefined);
+      setStep(2);
+    } else setStep(3);
+  }
+  const given = (v: string) => (v.trim() === "" ? mk.reviewNotGiven : v);
+
   return (
     <form action={action} noValidate className="space-y-4">
       <Hidden name="locale" value={locale} />
       <Hidden name="serviceId" value={serviceId} />
       <Status state={state} m={m} />
-      <fieldset>
-        <legend className="mb-2 text-sm font-semibold">{mk.selectedTier}</legend>
-        <div className="grid gap-2">
-          {tiers.map((k) => (
-            <label key={k} className="flex min-h-12 cursor-pointer items-center justify-between gap-3 rounded-md border border-[#bdb4a3] px-3 has-[:checked]:border-brand-600 has-[:checked]:bg-brand-50 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ink">
-              <span className="flex items-center gap-2">
-                <input type="radio" name="tier" value={k} checked={tier === k} onChange={() => setTier(k)} className="size-4 accent-brand-600" />
-                <span className="font-semibold">{translate(m, `market.tier_${k}`)}</span>
-              </span>
-              <span className="text-sm font-bold">{priceLabels[k]}</span>
-            </label>
-          ))}
-        </div>
-      </fieldset>
-      <Field id="message" label={mk.fMessage} hint={mk.fMessageHint} error={t(fe.message, { min: 20, max: 2000 })}>
-        {(d, invalid) => <Textarea id="message" name="message" rows={5} required minLength={20} maxLength={2000} defaultValue={state.values?.message} aria-describedby={d} aria-invalid={invalid} />}
-      </Field>
-      <SubmitButton className="w-full" size="lg" pendingLabel={m.common.loading}>{mk.requestPackage}</SubmitButton>
+      <div>
+        <p className="text-xs font-bold text-ink-subtle">{translate(m, "market.stepOf", { n: step, total: 3 })}</p>
+        <h3 ref={headingRef} tabIndex={-1} className="text-lg font-extrabold outline-none">{titles[step]}</h3>
+      </div>
+
+      <div hidden={step !== 1} className="space-y-4">
+        <fieldset>
+          <legend className="mb-2 text-sm font-semibold">{mk.selectedTier}</legend>
+          <div className="grid gap-2">
+            {tiers.map((k) => (
+              <label key={k} className="flex min-h-12 cursor-pointer items-center justify-between gap-3 rounded-md border border-[#bdb4a3] px-3 has-[:checked]:border-brand-600 has-[:checked]:bg-brand-50 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ink">
+                <span className="flex items-center gap-2">
+                  <input type="radio" name="tier" value={k} checked={tier === k} onChange={() => setTier(k)} className="size-4 accent-brand-600" />
+                  <span className="font-semibold">{translate(m, `market.tier_${k}`)}</span>
+                </span>
+                <span className="text-sm font-bold">{priceLabels[k]}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+        <Field id="message" label={mk.fMessage} hint={mk.fMessageHint} error={needError ?? t(fe.message, { min: 20, max: 1500 })}>
+          {(d, invalid) => (
+            <Textarea id="message" name="message" rows={5} required minLength={20} maxLength={1500} value={need} onChange={(e) => setNeed(e.target.value)} aria-describedby={d} aria-invalid={invalid} />
+          )}
+        </Field>
+      </div>
+
+      <div hidden={step !== 2} className="space-y-4">
+        <Field id="deadline" label={mk.fDeadline} hint={mk.fDeadlineHint} optionalLabel={m.common.optional} error={t(fe.deadline)}>
+          {(d, invalid) => <Input id="deadline" name="deadline" type="date" dir="ltr" value={deadline} onChange={(e) => setDeadline(e.target.value)} aria-describedby={d} aria-invalid={invalid} />}
+        </Field>
+        <Field id="budget" label={mk.fBudgetIqd} hint={mk.fBudgetIqdHint} optionalLabel={m.common.optional} error={t(fe.budget)}>
+          {(d, invalid) => <Input id="budget" name="budget" inputMode="numeric" dir="ltr" value={budget} onChange={(e) => setBudget(e.target.value)} aria-describedby={d} aria-invalid={invalid} />}
+        </Field>
+      </div>
+
+      {step === 3 && (
+        <dl className="space-y-3 rounded-md border border-line p-3 text-sm">
+          <div><dt className="font-bold">{mk.selectedTier}</dt><dd>{translate(m, `market.tier_${tier}`)} · {priceLabels[tier]}</dd></div>
+          <div><dt className="font-bold">{mk.fMessage}</dt><dd className="whitespace-pre-line text-ink-muted" dir="auto">{need}</dd></div>
+          <div><dt className="font-bold">{mk.fDeadline}</dt><dd dir="auto">{given(deadline)}</dd></div>
+          <div><dt className="font-bold">{mk.fBudgetIqd}</dt><dd dir="auto">{given(budget)}</dd></div>
+        </dl>
+      )}
+
+      <div className="flex gap-3">
+        {step > 1 && <Button type="button" variant="secondary" onClick={() => setStep((step - 1) as 1 | 2)}>{mk.guidedBack}</Button>}
+        {step < 3 ? (
+          <Button type="button" className="flex-1" onClick={next}>{mk.guidedNext}</Button>
+        ) : (
+          <SubmitButton className="flex-1" size="lg" pendingLabel={m.common.loading}>{mk.requestPackage}</SubmitButton>
+        )}
+      </div>
     </form>
   );
 }

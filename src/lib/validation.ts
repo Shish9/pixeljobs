@@ -57,9 +57,11 @@ export const onboardingSchema = z
   .object({
     isClient: checkbox,
     isFreelancer: checkbox,
+    isEmployer: checkbox,
+    isJobSeeker: checkbox,
     city: z.enum([...CITY_KEYS, "other"]).optional().or(z.literal("").transform(() => undefined)),
   })
-  .refine((v) => v.isClient || v.isFreelancer, { ...msg("validation.pickRole"), path: ["roles"] });
+  .refine((v) => v.isClient || v.isFreelancer || v.isEmployer || v.isJobSeeker, { ...msg("validation.pickRole"), path: ["roles"] });
 
 export const profileSchema = z.object({
   displayName: trimmed.min(2, msg("validation.tooShort")).max(80, msg("validation.tooLong")),
@@ -75,6 +77,8 @@ export const preferencesSchema = z.object({
   digitStyle: z.enum(["native", "latin"]),
   isClient: checkbox,
   isFreelancer: checkbox,
+  isEmployer: checkbox,
+  isJobSeeker: checkbox,
 });
 
 export const privacySchema = z.object({
@@ -230,6 +234,33 @@ export const requestSchema = z.object({
   message: trimmed.min(20, msg("validation.tooShort")).max(2000, msg("validation.tooLong")),
 });
 
+/** Calendar date as typed in a date input: real, and not in the past (compared in UTC, so a day of slack at most). */
+const futureDate = z
+  .string()
+  .optional()
+  .transform((v) => (v ?? "").trim())
+  .refine((v) => {
+    if (v === "") return true;
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(v)) return false;
+    const d = new Date(`${v}T00:00:00Z`);
+    return !Number.isNaN(d.getTime()) && d.toISOString().slice(0, 10) === v && v >= new Date().toISOString().slice(0, 10);
+  }, msg("validation.deadline"))
+  .transform((v) => (v === "" ? null : v));
+
+/** Same Service request as before: tier plus a message, now guided as need, deadline and budget. */
+export const guidedRequestSchema = z.object({
+  serviceId: z.uuid(),
+  tier: z.enum(TIERS),
+  message: trimmed.min(20, msg("validation.tooShort")).max(1500, msg("validation.tooLong")),
+  deadline: futureDate,
+  budget: z
+    .string()
+    .optional()
+    .transform((v) => (v ? normalizeDigits(v) : ""))
+    .refine((v) => v === "" || /^\d{1,12}$/.test(v), msg("validation.amount"))
+    .transform((v) => (v === "" ? null : Number(v))),
+});
+
 export const projectSchema = z
   .object({
     title: trimmed.min(10, msg("validation.tooShort")).max(120, msg("validation.tooLong")),
@@ -263,7 +294,7 @@ export const MEDIA_MAX_BYTES = 5 * 1024 * 1024;
 // ---------------------------------------------------------------------------------------------------------------
 // Trust & safety (Phase 7)
 // ---------------------------------------------------------------------------------------------------------------
-export const REPORT_TARGETS = ["user", "service", "project", "portfolio", "message", "review"] as const;
+export const REPORT_TARGETS = ["user", "service", "project", "portfolio", "message", "review", "job"] as const;
 export const REPORT_REASONS = ["spam", "scam", "offensive", "inappropriate", "fake", "other"] as const;
 /** Moderation actions per target type; mirrors the CASE in public.moderate(). */
 export const MODERATION_ACTIONS = {
@@ -273,6 +304,7 @@ export const MODERATION_ACTIONS = {
   project: ["suspend", "restore"],
   review: ["hide", "restore"],
   message: ["hide", "restore"],
+  job: ["approve", "reject", "suspend", "restore"],
 } as const;
 
 export const messageSchema = z.object({
@@ -295,3 +327,74 @@ export const reportSchema = z.object({
   reason: z.enum(REPORT_REASONS, { error: () => "validation.pickReason" }),
   details: optionalText(1000),
 });
+
+// ---------------------------------------------------------------------------------------------------------------
+// Jobs (Employer posts a Job)
+// ---------------------------------------------------------------------------------------------------------------
+export const JOB_TYPES = ["Full-time", "Part-time", "Contract", "Freelance"] as const;
+
+/** Phone or WhatsApp number: digits normalised to Western, spaces kept, optional leading +. Mirrors jobs_phone_check. */
+const optionalPhone = z
+  .string()
+  .optional()
+  .transform((v) => (v ? v.trim().replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 0x0660)).replace(/[۰-۹]/g, (d) => String(d.charCodeAt(0) - 0x06f0)) : ""))
+  .refine((v) => v === "" || /^\+?[0-9 ()-]{7,20}$/.test(v), msg("validation.phone"))
+  .transform((v) => (v === "" ? null : v));
+
+const optionalApplyUrl = z
+  .string()
+  .trim()
+  .max(500, msg("validation.tooLong"))
+  .optional()
+  .transform((v) => v ?? "")
+  .refine((v) => v === "" || /^https?:\/\/\S+$/.test(v), msg("validation.url"));
+
+export const jobSchema = z
+  .object({
+    title: trimmed.min(5, msg("validation.tooShort")).max(120, msg("validation.tooLong")),
+    company: trimmed.max(120, msg("validation.tooLong")).optional().default(""),
+    description: trimmed.min(50, msg("validation.tooShort")).max(5000, msg("validation.tooLong")),
+    city: z.enum(CITY_KEYS, msg("validation.required")),
+    category: z.enum(CATEGORY_KEYS, msg("validation.required")),
+    jobType: z.enum(JOB_TYPES, msg("validation.required")),
+    salaryMin: optionalIqd,
+    salaryMax: optionalIqd,
+    applyUrl: optionalApplyUrl,
+    phone: optionalPhone,
+    acceptRules: checkbox.refine((v) => v === true, msg("validation.rulesRequired")),
+  })
+  .superRefine((v, ctx) => {
+    if ((v.salaryMin === null) !== (v.salaryMax === null)) {
+      ctx.addIssue({ code: "custom", path: ["salaryMax"], message: "validation.salaryBoth" });
+    } else if (v.salaryMin !== null && v.salaryMax !== null && (v.salaryMin <= 0 || v.salaryMax < v.salaryMin)) {
+      ctx.addIssue({ code: "custom", path: ["salaryMax"], message: v.salaryMin <= 0 ? "validation.amount" : "validation.budgetRange" });
+    }
+    if (v.applyUrl === "" && v.phone === null) {
+      ctx.addIssue({ code: "custom", path: ["contact"], message: "validation.contactRequired" });
+    }
+  });
+
+/** Staff post a Job found elsewhere (#20): same fields and rules, plus a required source; no scam-rules checkbox. */
+export const sourcedJobSchema = z
+  .object({
+    title: trimmed.min(5, msg("validation.tooShort")).max(120, msg("validation.tooLong")),
+    company: trimmed.min(1, msg("validation.required")).max(120, msg("validation.tooLong")),
+    description: trimmed.min(50, msg("validation.tooShort")).max(5000, msg("validation.tooLong")),
+    city: z.enum(CITY_KEYS, msg("validation.required")),
+    category: z.enum(CATEGORY_KEYS, msg("validation.required")),
+    jobType: z.enum(JOB_TYPES, msg("validation.required")),
+    salaryMin: optionalIqd,
+    salaryMax: optionalIqd,
+    applyUrl: optionalApplyUrl,
+    phone: optionalPhone,
+    sourceName: trimmed.min(2, msg("validation.sourceName")).max(120, msg("validation.tooLong")),
+    sourceUrl: trimmed.max(500, msg("validation.tooLong")).refine((v) => /^https?:\/\/\S+$/.test(v), msg("validation.url")),
+  })
+  .superRefine((v, ctx) => {
+    if ((v.salaryMin === null) !== (v.salaryMax === null)) {
+      ctx.addIssue({ code: "custom", path: ["salaryMax"], message: "validation.salaryBoth" });
+    } else if (v.salaryMin !== null && v.salaryMax !== null && (v.salaryMin <= 0 || v.salaryMax < v.salaryMin)) {
+      ctx.addIssue({ code: "custom", path: ["salaryMax"], message: v.salaryMin <= 0 ? "validation.amount" : "validation.budgetRange" });
+    }
+    if (v.applyUrl === "" && v.phone === null) ctx.addIssue({ code: "custom", path: ["contact"], message: "validation.contactRequired" });
+  });

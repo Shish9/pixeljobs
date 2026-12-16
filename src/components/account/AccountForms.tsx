@@ -62,7 +62,7 @@ function LocaleSelect({ id, defaultValue }: { id: string; defaultValue: string }
 export function OnboardingForm({ locale, m, defaults }: {
   locale: string;
   m: AccountMessages;
-  defaults: { city: string | null; isClient: boolean; isFreelancer: boolean };
+  defaults: { city: string | null; isClient: boolean; isFreelancer: boolean; isEmployer: boolean; isJobSeeker: boolean };
 }) {
   const [state, action] = useActionState(completeOnboardingAction, idleState);
   const t = useT(m);
@@ -77,6 +77,8 @@ export function OnboardingForm({ locale, m, defaults }: {
         <div className="grid gap-3 sm:grid-cols-2">
           <ChoiceCard name="isClient" defaultChecked={defaults.isClient} title={m.onboarding.roleClient} description={m.onboarding.roleClientBody} />
           <ChoiceCard name="isFreelancer" defaultChecked={defaults.isFreelancer} title={m.onboarding.roleFreelancer} description={m.onboarding.roleFreelancerBody} />
+          <ChoiceCard name="isEmployer" defaultChecked={defaults.isEmployer} title={m.onboarding.roleEmployer} description={m.onboarding.roleEmployerBody} />
+          <ChoiceCard name="isJobSeeker" defaultChecked={defaults.isJobSeeker} title={m.onboarding.roleJobSeeker} description={m.onboarding.roleJobSeekerBody} />
         </div>
         {fe.roles && <p id="roles-error" className="text-sm font-medium text-danger-700">{t(fe.roles)}</p>}
       </fieldset>
@@ -165,7 +167,7 @@ export function AvatarForm({ locale, m, current }: { locale: string; m: AccountM
 export function PreferencesForm({ locale, m, defaults }: {
   locale: string;
   m: AccountMessages;
-  defaults: { preferredLocale: string; preferredCurrency: string; digitStyle: string; isClient: boolean; isFreelancer: boolean };
+  defaults: { preferredLocale: string; preferredCurrency: string; digitStyle: string; isClient: boolean; isFreelancer: boolean; isEmployer: boolean; isJobSeeker: boolean };
 }) {
   const [state, action] = useActionState(updatePreferencesAction, idleState);
   const t = useT(m);
@@ -179,6 +181,8 @@ export function PreferencesForm({ locale, m, defaults }: {
         <div className="grid gap-3 sm:grid-cols-2">
           <ChoiceCard name="isClient" defaultChecked={defaults.isClient} title={m.onboarding.roleClient} description={m.onboarding.roleClientBody} />
           <ChoiceCard name="isFreelancer" defaultChecked={defaults.isFreelancer} title={m.onboarding.roleFreelancer} description={m.onboarding.roleFreelancerBody} />
+          <ChoiceCard name="isEmployer" defaultChecked={defaults.isEmployer} title={m.onboarding.roleEmployer} description={m.onboarding.roleEmployerBody} />
+          <ChoiceCard name="isJobSeeker" defaultChecked={defaults.isJobSeeker} title={m.onboarding.roleJobSeeker} description={m.onboarding.roleJobSeekerBody} />
         </div>
         {fe.roles && <p className="text-sm font-medium text-danger-700" role="alert">{t(fe.roles)}</p>}
       </fieldset>

@@ -26,15 +26,19 @@ describe("safeExternalUrl", () => {
 });
 
 describe("profileCompletion", () => {
-  const empty = { display_name: "", username: null, headline: null, bio: null, avatar_path: null, city: null, is_freelancer: false, is_client: false };
+  const empty = { display_name: "", username: null, headline: null, bio: null, avatar_path: null, city: null, is_freelancer: false, is_client: false, is_employer: false, is_job_seeker: false };
   it("is 0 for an empty profile and 100 for a complete one", () => {
     expect(profileCompletion(empty).percent).toBe(0);
     expect(
       profileCompletion({
         display_name: "Aram", username: "aram", headline: "Designer", bio: "x".repeat(40),
-        avatar_path: "u/a.png", city: "erbil", is_freelancer: true, is_client: false,
+        avatar_path: "u/a.png", city: "erbil", is_freelancer: true, is_client: false, is_employer: false, is_job_seeker: false,
       }),
     ).toEqual({ percent: 100, missing: [] });
+  });
+  it("counts Employer and Job seeker as a mode", () => {
+    expect(profileCompletion({ ...empty, is_employer: true }).percent).toBe(10);
+    expect(profileCompletion({ ...empty, is_job_seeker: true }).percent).toBe(10);
   });
   it("lists missing items", () => {
     const r = profileCompletion({ ...empty, display_name: "Aram", username: "aram", is_client: true });

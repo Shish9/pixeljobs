@@ -107,3 +107,22 @@ export async function moderateAction(fd: FormData): Promise<void> {
   });
   revalidatePath(`/${localeFrom(fd)}`, "layout");
 }
+
+/**
+ * Grant or revoke the moderator role. Admin only: the role rules live in the database (only admins may insert or delete
+ * user_roles rows, a grant must name its admin, nobody can revoke their own role) and a trigger logs every change; this
+ * checks the same thing first so the page can say why, and only ever touches the moderator role.
+ */
+export async function setModeratorAction(_prev: ActionState, fd: FormData): Promise<ActionState> {
+  const c = await ctx();
+  if (!c || !c.viewer.isAdmin) return forbidden;
+  const target = str(fd, "userId") ?? "";
+  const op = str(fd, "op");
+  if (!UUID.test(target) || (op !== "grant" && op !== "revoke") || target === c.userId) return forbidden;
+  const { error } = op === "grant"
+    ? await c.supabase.from("user_roles").insert({ user_id: target, role: "moderator", granted_by: c.userId })
+    : await c.supabase.from("user_roles").delete().eq("user_id", target).eq("role", "moderator");
+  if (error && error.code !== "23505") return { status: "error", message: dbErrorKey(error) };   // 23505: already a moderator
+  revalidatePath(`/${localeFrom(fd)}/admin`, "layout");
+  return { status: "success" };
+}

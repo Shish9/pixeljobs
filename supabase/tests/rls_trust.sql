@@ -22,6 +22,8 @@ begin
   update public.profiles set is_freelancer = true, is_client = true where id = x;
   update public.profiles set is_client = true where id in (m, a);
   insert into public.user_roles (user_id, role) values (m, 'moderator'), (a, 'admin');
+  -- setup grants staff roles as postgres; since #24 each grant is logged, and this script counts log rows, so drop that setup noise
+  delete from public.moderation_actions where action = 'role_grant';
 
   -------------------------------------------------------------------- setup: service, two requests, project + proposal
   set local role authenticated;

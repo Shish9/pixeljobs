@@ -3,7 +3,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Briefcase, Home, Package, Search, UserRound } from "lucide-react";
 
-type Tab = { href: string; label: string; icon: "home" | "search" | "services" | "jobs" | "account"; exact?: boolean };
+type Tab = { href: string; label: string; icon: "home" | "search" | "services" | "jobs" | "account"; exact?: boolean; also?: string[] };
 const ICONS = { home: Home, search: Search, services: Package, jobs: Briefcase, account: UserRound } as const;
 
 /** Bottom navigation on phones: the main destinations stay within thumb reach. */
@@ -17,7 +17,8 @@ export function MobileTabBar({ label, tabs }: { label: string; tabs: Tab[] }) {
       <ul className="grid" style={{ gridTemplateColumns: `repeat(${tabs.length}, minmax(0, 1fr))` }}>
         {tabs.map((t) => {
           const Icon = ICONS[t.icon];
-          const active = t.exact ? pathname === t.href : pathname === t.href || pathname.startsWith(`${t.href}/`);
+          const on = (h: string) => pathname === h || pathname.startsWith(`${h}/`);
+          const active = t.exact ? pathname === t.href : on(t.href) || (t.also ?? []).some(on);
           return (
             <li key={t.href}>
               <Link

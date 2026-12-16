@@ -12,6 +12,7 @@ export function AdminShell({ locale, dict, current, children }: { locale: Locale
   const tabs = [
     { href: "", label: tr.tabOverview },
     { href: "/reports", label: tr.tabQueue },
+    { href: "/jobs", label: dict.jobs.adminTab },
     { href: "/users", label: tr.tabUsers },
     { href: "/log", label: tr.tabLog },
   ];
@@ -51,7 +52,8 @@ export function ModerationForm({
   targetType: string;
   targetId: string;
   reportId?: string;
-  actions: { action: string; tone: "danger" | "secondary" | "primary" }[];
+  /** `label` picks a different button text (trust.act_<label>) for the same action, e.g. "keep_hidden" for suspend. */
+  actions: { action: string; tone: "danger" | "secondary" | "primary"; label?: string }[];
   withNote?: boolean;
 }) {
   const tr = dict.trust;
@@ -75,9 +77,9 @@ export function ModerationForm({
       )}
       <div className="flex flex-wrap gap-2">
         {actions.map((a) => (
-          <button key={a.action} type="submit" name="action" value={a.action}
+          <button key={a.label ?? a.action} type="submit" name="action" value={a.action}
             className={cn("inline-flex h-10 items-center rounded-md px-3 text-sm font-semibold", tone[a.tone])}>
-            {(tr as Record<string, string>)[`act_${a.action}`] ?? a.action}
+            {(tr as Record<string, string>)[`act_${a.label ?? a.action}`] ?? a.action}
           </button>
         ))}
       </div>

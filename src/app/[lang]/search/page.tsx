@@ -3,7 +3,6 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { isLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
-import en from "@/i18n/dictionaries/en";
 import { getFormatters } from "@/i18n/format-server";
 import { interpolate } from "@/i18n/translate";
 import { listJobs } from "@/lib/jobs";
@@ -39,20 +38,19 @@ export default async function SearchPage({ params, searchParams }: PageProps<"/[
   const m = dict.market;
 
   const needle = q.toLocaleLowerCase();
-  const cityName = cityFilter ? en.cities[cityFilter as keyof typeof en.cities].toLowerCase() : null;
   const jobMatches = jobs.filter((j) => {
-    const haystack = `${j.job_title} ${j.company_name} ${j.role_category} ${j.job_description}`.toLocaleLowerCase();
-    return (!needle || haystack.includes(needle)) && (!cityName || (j.location ?? "").toLowerCase().includes(cityName));
+    const haystack = `${j.job_title} ${j.company_name} ${j.category ?? ""} ${j.job_description}`.toLocaleLowerCase();
+    return (!needle || haystack.includes(needle)) && (!cityFilter || j.city === cityFilter);
   });
 
   const cityLabel = city === ANYWHERE ? s.anywhere : dict.cities[city as keyof typeof dict.cities];
   const heading = q ? interpolate(s.resultsFor, { q, city: cityLabel }) : interpolate(s.browseCity, { city: cityLabel });
   const more = (path: string) => `/${lang}/${path}?${new URLSearchParams({ ...(q ? { q } : {}), ...(cityFilter ? { city: cityFilter } : {}) })}`;
-  const sectionHead = (id: string, title: string, count: number, href?: string) => (
-    <h2 id={id} className="flex items-baseline justify-between gap-4 border-b border-ink pb-3 text-xl font-extrabold">
+  const sectionHead = (id: string, title: string, count: number, href?: string, Tag: "h2" | "h3" = "h2") => (
+    <Tag id={id} className="flex items-baseline justify-between gap-4 border-b border-ink pb-3 text-xl font-extrabold">
       <span>{title} <span className="text-base font-medium text-ink-subtle">{fmt.number(count)}</span></span>
       {href && <Link href={href} className="text-sm font-semibold underline underline-offset-4">{m.view}</Link>}
-    </h2>
+    </Tag>
   );
 
   return (
@@ -60,8 +58,10 @@ export default async function SearchPage({ params, searchParams }: PageProps<"/[
       <SearchSentence locale={lang} dict={dict} q={q} city={city} size="md" />
       <h1 className="mt-10 text-h1 font-extrabold tracking-tight rtl:tracking-normal" aria-live="polite">{heading}</h1>
 
-      <section aria-labelledby="r-services" className="mt-10">
-        {sectionHead("r-services", s.servicesTitle, services.length, more("services"))}
+      <section aria-labelledby="r-freelance" className="mt-10">
+        <h2 id="r-freelance" className="text-2xl font-extrabold">{dict.nav.freelance}</h2>
+      <div aria-labelledby="r-services" role="group" className="mt-4">
+        {sectionHead("r-services", s.servicesTitle, services.length, more("services"), "h3")}
         {services.length === 0 ? (
           <p className="py-6 text-ink-muted">{m.noServices}</p>
         ) : (
@@ -69,19 +69,20 @@ export default async function SearchPage({ params, searchParams }: PageProps<"/[
             {services.map((x) => <li key={x.id}><ServiceTile service={x} locale={lang} dict={dict} fmt={fmt} /></li>)}
           </ul>
         )}
-      </section>
+      </div>
 
-      <section aria-labelledby="r-projects" className="mt-12">
-        {sectionHead("r-projects", m.projectsTitle, projects.length, more("projects"))}
+      <div aria-labelledby="r-projects" role="group" className="mt-10">
+        {sectionHead("r-projects", m.projectsTitle, projects.length, more("projects"), "h3")}
         {projects.length === 0 ? (
           <p className="py-6 text-ink-muted">{m.noProjects}</p>
         ) : (
           <ul>{projects.map((p) => <ProjectLine key={p.id} project={p} locale={lang} dict={dict} fmt={fmt} />)}</ul>
         )}
+      </div>
       </section>
 
-      <section aria-labelledby="r-jobs" className="mt-12">
-        {sectionHead("r-jobs", s.jobsTitle, jobMatches.length)}
+      <section aria-labelledby="r-jobs" className="mt-16">
+        {sectionHead("r-jobs", dict.nav.jobs, jobMatches.length, `/${lang}/jobs`)}
         {jobMatches.length === 0 ? (
           <div className="py-6">
             <p className="text-ink-muted">{s.jobsNone}</p>
@@ -94,7 +95,7 @@ export default async function SearchPage({ params, searchParams }: PageProps<"/[
                 <Link href={`/${lang}/jobs/${job.slug}`} className="group grid gap-1 py-4 sm:grid-cols-[1fr_auto] sm:items-baseline sm:gap-6" dir="auto">
                   <span>
                     <span className="block text-lg font-semibold group-hover:text-brand-600">{job.job_title}</span>
-                    <span className="text-ink-subtle">{job.company_name}{job.location ? ` · ${job.location}` : ""}</span>
+                    <span className="text-ink-subtle">{job.company_name}{job.city ? ` · ${dict.cities[job.city as keyof typeof dict.cities] ?? ""}` : ""}</span>
                   </span>
                   <span className="text-sm text-ink-subtle">{interpolate(dict.jobs.posted, { date: fmt.date(job.published_date) })}</span>
                 </Link>
