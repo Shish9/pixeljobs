@@ -437,3 +437,14 @@ common.themeDark | ar | الوضع الداكن
 common.themeLight | ar | الوضع الفاتح
 common.themeDark | ckb | دۆخی تاریک
 common.themeLight | ckb | دۆخی ڕووناک
+
+## #34: Header and footer
+
+Badini (kmr) falls back to English until reviewed.
+
+Key | Language | Text
+--- | --- | ---
+nav.cities | ar | المدن
+nav.cities | ckb | شارەکان
+footer.links | ar | روابط الموقع
+footer.links | ckb | بەستەرەکانی ماڵپەڕ

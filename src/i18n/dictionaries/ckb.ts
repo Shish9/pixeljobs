@@ -32,6 +32,7 @@ const ckb: DeepPartial<Dictionary> = {
   },
   nav: {
     primary: "ڕێنیشاندەری سەرەکی",
+    cities: "شارەکان",
     home: "سەرەکی",
     jobs: "هەلی کار",
     signIn: "چوونەژوورەوە",
@@ -778,6 +779,7 @@ const ckb: DeepPartial<Dictionary> = {
     contact: "پەیوەندی",
     rights: "© {year} PixelJobs",
     paymentsNote: "PixelJobs هێشتا پارەدان ئەنجام نادات.",
+    links: "بەستەرەکانی ماڵپەڕ",
   },
 };
 

@@ -15,7 +15,7 @@ export function LanguageSwitcher({ locale, label }: { locale: Locale; label: str
       <button
         type="button"
         {...buttonProps}
-        className="flex h-10 min-w-10 items-center justify-center gap-2 rounded-md border border-ink px-2.5 text-sm whitespace-nowrap text-ink hover:bg-sunken sm:px-3"
+        className="flex h-11 min-w-11 items-center justify-center gap-2 rounded-md border border-ink px-2.5 text-sm whitespace-nowrap text-ink hover:bg-sunken sm:px-3"
       >
         <Globe className="size-4 shrink-0" aria-hidden="true" />
         <span className="sr-only">{label}: </span>

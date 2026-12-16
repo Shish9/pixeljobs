@@ -97,17 +97,14 @@ test.describe("search", () => {
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Freelancers and jobs: any city");
   });
 
-  test("mobile tab bar shows on phones only", async ({ page, isMobile }) => {
+  // #34 replaced the fixed bottom tab bar with the scrollable navigation row under the wordmark.
+  test("phones have no fixed bottom bar; the same navigation works on every size", async ({ page }) => {
     await page.goto("/ckb");
-    const tabs = page.locator("nav.fixed");
-    if (isMobile) {
-      await expect(tabs).toBeVisible();
-      await tabs.getByRole("link", { name: "گەڕان" }).click();
-      await expect(page).toHaveURL(/\/ckb\/search$/);
-      await expect(tabs.getByRole("link", { name: "گەڕان" })).toHaveAttribute("aria-current", "page");
-    } else {
-      await expect(tabs).toBeHidden();
-    }
+    await expect(page.locator("nav.fixed")).toHaveCount(0);
+    const nav = page.locator("header").getByRole("navigation");
+    await nav.getByRole("link", { name: "هەلی کار" }).click();
+    await expect(page).toHaveURL(/\/ckb\/jobs$/);
+    await expect(page.locator("header").locator("[aria-current=page]")).toHaveText("هەلی کار");
   });
 });
 
