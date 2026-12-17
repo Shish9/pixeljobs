@@ -33,3 +33,7 @@ reviewed by a native Duhok speaker** before launch.
 
 Adding a language: add it to `locales`/`localeMeta` in `src/i18n/config.ts`, add a dictionary, add it to the
 `locale_code` enum (migration) and to `handle_new_user()`.
+
+## Held-back strings
+
+Strings that state a rule, a payment term, a review or moderation promise, or policy text show the English source in `ar`, `ckb` and `kmr` until the owner marks them reviewed. The only list is `HELD_BACK_KEYS` (and `HELD_BACK_LEGAL`) in `src/i18n/owner-review.ts`; remove one line to release that string's draft. Buttons, navigation and other labels keep their drafts. Tests: `tests/unit/owner-review.test.ts`, `tests/e2e/owner-review.spec.ts`.

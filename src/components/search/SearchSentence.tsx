@@ -40,7 +40,7 @@ export function SearchSentence({
           defaultValue={q}
           maxLength={80}
           placeholder={s.placeholder}
-          className="h-14 min-w-0 flex-[999_1_16rem] border-b-[3px] border-brand-600 bg-transparent px-1 font-medium text-ink outline-none placeholder:text-ink-subtle placeholder:font-normal focus-visible:border-ink"
+          className="h-14 min-w-0 flex-[999_1_16rem] border-b-[3px] border-brand-600 bg-transparent px-1 font-medium text-ink placeholder:text-ink-subtle placeholder:font-normal"
         />
         <span id="city-label" className="shrink-0">
           {s.in}

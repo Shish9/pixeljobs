@@ -5,7 +5,7 @@ import { createElement, type ReactNode } from "react";
 import en from "../../src/i18n/dictionaries/en";
 import ar from "../../src/i18n/dictionaries/ar";
 import ckb from "../../src/i18n/dictionaries/ckb";
-import { mergeDictionary } from "../../src/i18n/merge";
+import { buildDictionary } from "../../src/i18n/owner-review";
 import { JobList } from "../../src/components/jobs/JobList";
 import { JobFilterForm } from "../../src/components/jobs/JobFilterForm";
 import { JobDetail } from "../../src/components/jobs/JobDetail";
@@ -22,7 +22,7 @@ test.beforeEach(({ page }, info) => {
   test.skip(info.project.name !== "desktop", "sizes are set explicitly below");
 });
 
-const DICTS = { en, ar: mergeDictionary(en, ar), ckb: mergeDictionary(en, ckb) } as const;
+const DICTS = { en, ar: buildDictionary(en, ar), ckb: buildDictionary(en, ckb) } as const;
 const DIR = { en: "ltr", ar: "rtl", ckb: "rtl" } as const;
 type L = keyof typeof DICTS;
 
