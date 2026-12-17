@@ -70,8 +70,13 @@ const SERVICE_CARD_COLUMNS = "id, title, category, city, languages, cover_path, 
 export type ServiceFilters = { q?: string; category?: string; city?: string; lang?: string; maxPrice?: number | null };
 
 export async function listServices(filters: ServiceFilters = {}, limit = 60): Promise<ServiceCard[]> {
+  return (await listServicesResult(filters, limit)).items;
+}
+
+/** Like listServices, but says when the read failed so a page never shows "no Services" for an outage. */
+export async function listServicesResult(filters: ServiceFilters = {}, limit = 60): Promise<{ items: ServiceCard[]; failed: boolean }> {
   const supabase = await db();
-  if (!supabase) return [];
+  if (!supabase) return { items: [], failed: true };
   let query = supabase.from("services").select(SERVICE_CARD_COLUMNS).eq("status", "published");
   if (filters.category) query = query.eq("category", filters.category);
   if (filters.city) query = query.eq("city", filters.city);
@@ -81,10 +86,10 @@ export async function listServices(filters: ServiceFilters = {}, limit = 60): Pr
   const { data, error } = await query.order("published_at", { ascending: false }).limit(limit);
   if (error) {
     console.error("[market] listServices", error.message);
-    return [];
+    return { items: [], failed: true };
   }
   const cards = await decorateServices(supabase, data);
-  return filters.maxPrice ? cards.filter((c) => c.fromPrice !== null && c.fromPrice <= filters.maxPrice!) : cards;
+  return { items: filters.maxPrice ? cards.filter((c) => c.fromPrice !== null && c.fromPrice <= filters.maxPrice!) : cards, failed: false };
 }
 
 /** The newest published Services for the home page, with the real total. `failed` is true when the read failed. */

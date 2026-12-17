@@ -3,15 +3,16 @@ import { notFound } from "next/navigation";
 import { isLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { getFormatters } from "@/i18n/format-server";
-import { interpolate } from "@/i18n/translate";
 import { getViewer } from "@/lib/auth";
 import { readFilters } from "@/lib/filters";
-import { listServices } from "@/lib/market";
+import { listServicesResult } from "@/lib/market";
+import { serviceListRow, serviceResultsLine } from "@/lib/service-list";
 import { ButtonLink } from "@/components/ui/Button";
-import { Container, EmptyState } from "@/components/ui/Card";
+import { Container } from "@/components/ui/Card";
 import { FilterBar } from "@/components/market/FilterBar";
 import { FreelanceTabs } from "@/components/market/FreelanceTabs";
-import { PageHead, ServiceTile } from "@/components/market/parts";
+import { ServiceList } from "@/components/market/ServiceList";
+import { PageHead } from "@/components/market/parts";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/services">): Promise<Metadata> {
   const { lang } = await params;
@@ -24,16 +25,20 @@ export default async function ServicesPage({ params, searchParams }: PageProps<"
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
   const f = readFilters(await searchParams);
-  const [dict, fmt, services, viewer] = await Promise.all([
+  const [dict, fmt, list, viewer] = await Promise.all([
     getDictionary(lang),
     getFormatters(lang),
-    listServices({ q: f.q, category: f.category, city: f.city, lang: f.lang, maxPrice: f.maxPrice }),
+    listServicesResult({ q: f.q, category: f.category, city: f.city, lang: f.lang, maxPrice: f.maxPrice }),
     getViewer(),
   ]);
   const m = dict.market;
+  const rows = list.items.map((s) => serviceListRow(dict, fmt, lang, s));
+  // The count rule: a number shows only at 10 or more.
+  const line = list.failed ? null : serviceResultsLine(dict, fmt, rows.length);
+  const filtered = Object.values(f.raw).some(Boolean);
   return (
-    <Container className="py-10 sm:py-14">
-      <FreelanceTabs locale={lang} label={dict.nav.freelance} services={dict.market.servicesTitle} projects={dict.market.projectsTitle} current="services" />
+    <Container className="max-w-4xl py-10 sm:py-14">
+      <FreelanceTabs locale={lang} label={dict.nav.freelance} services={m.servicesTitle} projects={m.projectsTitle} current="services" />
       <PageHead
         title={m.servicesTitle}
         intro={m.servicesIntro}
@@ -42,14 +47,10 @@ export default async function ServicesPage({ params, searchParams }: PageProps<"
       <div className="mt-8">
         <FilterBar dict={dict} action={`/${lang}/services`} values={f.raw} withPrice withLanguage />
       </div>
-      <p className="mt-6 text-sm text-ink-subtle" aria-live="polite">{interpolate(m.resultsCount, { count: fmt.number(services.length) })}</p>
-      {services.length === 0 ? (
-        <div className="mt-4"><EmptyState title={m.noServices} /></div>
-      ) : (
-        <ul className="mt-4 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
-          {services.map((s) => <li key={s.id}><ServiceTile service={s} locale={lang} dict={dict} fmt={fmt} /></li>)}
-        </ul>
-      )}
+      {line && <p className="mt-6 text-sm text-ink-subtle" aria-live="polite">{line}</p>}
+      <div className={line ? "mt-2" : "mt-6"}>
+        <ServiceList locale={lang} dict={dict} rows={rows} failed={list.failed} filtered={filtered} />
+      </div>
     </Container>
   );
 }

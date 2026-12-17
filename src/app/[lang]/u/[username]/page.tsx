@@ -10,7 +10,9 @@ import { getPublicProfile, savedSet } from "@/lib/market";
 import { mediaUrl } from "@/lib/taxonomy";
 import { safeExternalUrl } from "@/lib/text";
 import { Container } from "@/components/ui/Card";
-import { Person, SaveButton, ServiceTile, StatusBadge, money } from "@/components/market/parts";
+import { ServiceList } from "@/components/market/ServiceList";
+import { serviceListRow } from "@/lib/service-list";
+import { Person, SaveButton, StatusBadge, money } from "@/components/market/parts";
 import { ratingsFor, reviewsAbout } from "@/lib/trust";
 import { RatingInline, ReviewList } from "@/components/trust/Rating";
 import { ReportButton } from "@/components/trust/TrustForms";
@@ -45,12 +47,12 @@ export default async function ProfilePage({ params }: PageProps<"/[lang]/u/[user
     s ? `${fmt.number(s, { useGrouping: false })} – ${e ? fmt.number(e, { useGrouping: false }) : m.present}` : e ? fmt.number(e, { useGrouping: false }) : "";
 
   return (
-    <Container className="py-10 sm:py-14">
+    <Container className="max-w-5xl py-10 sm:py-14">
       <header className="flex flex-col gap-6 border-b border-ink pb-8 sm:flex-row sm:items-center">
         <Person person={p} fallback={p.display_name || username} size="lg" />
         <div className="min-w-0 flex-1">
-          <h1 className="text-h1 font-extrabold tracking-tight rtl:tracking-normal">{p.display_name || `@${username}`}</h1>
-          {p.headline && <p className="mt-1 text-xl text-ink-muted">{p.headline}</p>}
+          <h1 className="text-h1 font-extrabold tracking-tight break-words rtl:tracking-normal">{p.display_name || `@${username}`}</h1>
+          {p.headline && <p className="mt-1 text-xl break-words text-ink-muted">{p.headline}</p>}
           <p className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-ink-subtle">
             <span className="ltr-isolate">@{p.username}</span>
             <RatingInline rating={ratings.get(p.id)} dict={dict} fmt={fmt} showEmpty />
@@ -60,8 +62,8 @@ export default async function ProfilePage({ params }: PageProps<"/[lang]/u/[user
             <span>{interpolate(m.memberSince, { date: fmt.date(p.created_at, { year: "numeric", month: "long" }) })}</span>
           </p>
         </div>
-        <div className="flex gap-3">
-          {website && <a href={website} target="_blank" rel="noopener noreferrer nofollow" className="inline-flex h-10 items-center gap-2 rounded-md border border-ink px-3 text-sm font-semibold hover:bg-sunken">{m.fLink}<ExternalLink className="size-4" aria-hidden="true" /></a>}
+        <div className="flex flex-wrap items-center gap-3">
+          {website && <a href={website} target="_blank" rel="noopener noreferrer nofollow" className="inline-flex min-h-11 items-center gap-2 rounded-md border border-ink px-3 text-sm font-semibold hover:bg-sunken">{m.fLink}<ExternalLink className="size-4" aria-hidden="true" /></a>}
           {viewer && !isSelf && <SaveButton locale={lang} itemType="freelancer" itemId={p.id} saved={saved} label={m.save} savedLabel={m.unsave} />}
           {tm && <ReportButton locale={lang} m={tm} targetType="user" targetId={p.id} />}
         </div>
@@ -74,9 +76,9 @@ export default async function ProfilePage({ params }: PageProps<"/[lang]/u/[user
           {services.length > 0 && (
             <section aria-labelledby="svc">
               <h2 id="svc" className="border-b border-ink pb-2 text-xl font-extrabold">{m.servicesBy}</h2>
-              <ul className="mt-6 grid gap-x-6 gap-y-10 sm:grid-cols-2">
-                {services.map((s) => <li key={s.id}><ServiceTile service={s} locale={lang} dict={dict} fmt={fmt} /></li>)}
-              </ul>
+              <div className="mt-2">
+                <ServiceList locale={lang} dict={dict} rows={services.map((s) => serviceListRow(dict, fmt, lang, s))} failed={false} filtered={false} />
+              </div>
             </section>
           )}
 

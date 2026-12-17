@@ -554,3 +554,23 @@ New strings in `jobs` (English is final; Arabic and Sorani are drafts for the ow
 | jobs.factPosted | ckb | بڵاوکراوەتەوە |
 | jobs.factEnds | ckb | دادەخرێت |
 | jobs.factsLabel | ckb | دەربارەی ئەم هەلی کارە |
+
+## #38 Services and Freelancer profile
+
+English is final. Arabic and Sorani are drafts for the owner to read; Badini falls back to English.
+
+- **Services list.** The list is text rows (title, Freelancer, city, "from" price, category, delivery days, rating) with no cover pictures, as the redesign has no image slots. The results line "Results: {count}" now shows only at 10 or more.
+- **Empty and failed.** "No Services are published yet." (nothing is published) is told apart from "No services match these filters yet." (filters), and a failed read shows "This list could not be loaded." with Try again.
+- **Service page.** Trust details, the payment note and the guided request are unchanged word for word. Only the order changed: on a phone the request panel follows the packages, then the questions and Reviews.
+- **Pictures.** A cover or portfolio image is shown only when the Freelancer uploaded one.
+
+| Key | Locale | Draft |
+|---|---|---|
+| market.noServicesYet | ar | لم تُنشر أي خدمة بعد. |
+| market.priceNotListed | ar | السعر غير مذكور |
+| market.servicesListLabel | ar | الخدمات |
+| market.requestPanelLabel | ar | اطلب هذه الخدمة |
+| market.noServicesYet | ckb | هێشتا هیچ خزمەتگوزارییەک بڵاو نەکراوەتەوە. |
+| market.priceNotListed | ckb | نرخ دیارنەکراوە |
+| market.servicesListLabel | ckb | خزمەتگوزارییەکان |
+| market.requestPanelLabel | ckb | ئەم خزمەتگوزارییە داوا بکە |
