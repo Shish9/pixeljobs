@@ -38,7 +38,7 @@ export default async function MessagesPage({ params }: PageProps<"/[lang]/dashbo
                   <span className="min-w-0">
                     <span className="flex items-center gap-2">
                       <span className={c.unread ? "font-extrabold" : "font-semibold"}>{name}</span>
-                      {c.unread && <span className="rounded-full bg-brand-600 px-2 text-xs leading-5 font-bold text-white">{tr.unread}</span>}
+                      {c.unread && <span className="rounded-full bg-brand-600 px-2 text-xs leading-5 font-bold text-accent-ink">{tr.unread}</span>}
                     </span>
                     <span className="block truncate text-sm text-ink-subtle" dir="auto">{about}</span>
                     <span className={`mt-1 block truncate ${c.unread ? "text-ink" : "text-ink-muted"}`} dir="auto">

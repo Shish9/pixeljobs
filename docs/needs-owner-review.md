@@ -3,6 +3,26 @@
 Arabic, Sorani (ckb) and Badini (kmr) strings drafted by the agent. Each needs a native-speaker check before launch.
 New rows are appended as tickets add strings; English is the source text. Keys that exist only in English fall back to English at runtime (#18).
 
+## Held back until you mark them reviewed
+
+Some strings state a rule, a payment term, a review or moderation promise, or policy text. **Until you mark one reviewed, Arabic, Sorani and Badini show the English text for it**, not the draft. The list is one array in code, `HELD_BACK_KEYS` in `src/i18n/owner-review.ts` (and `HELD_BACK_LEGAL` for the four policy pages). To mark a string reviewed, delete its line; its draft below (or in the dictionary file) is then shown. To mark everything reviewed, empty both lists. Buttons, navigation, form labels and page headings stay in their drafts.
+
+Held-back strings that were not listed in any section below (written before this document started to list drafts):
+
+| Key | English text |
+|---|---|
+| home.beforeBody | PixelJobs doesn't handle money yet. Agree on the price and how you'll pay in your messages, pay the way you both trust, and leave an honest review when the work is done. We'll tell you clearly when that changes. |
+| market.paymentNote | Payment is arranged directly with the freelancer. PixelJobs does not hold or process money yet. |
+| trust.payNote | PixelJobs doesn't hold payments or offer escrow yet. Agree on price and delivery in writing here before you start. |
+| trust.blindNote | Reviews stay hidden until both sides have written one, or 14 days pass. Neither side can see the other's review first. |
+| trust.legalDraft | Draft. This text hasn't been reviewed by a lawyer yet and may change before launch. |
+| trust.privacyNote | Moderators can't read your conversations. If you report a message, they see a copy of that message only. |
+| trust.reportSent | Thanks. A moderator will look at it. The other person isn't told who reported. |
+| trust.reviewBodyHint | Optional. Be specific and fair. Reviews can't be edited later. |
+| trust.reviewSaved | Thanks. Your review appears when the other person reviews too, or after 14 days. |
+
+Policy pages held back (all four, in all three languages): `guidelines`, `terms`, `privacy`, `safety` in `src/content/legal`. A lawyer should review the English first.
+
 ## #17: Employer and Job seeker modes
 
 Key | Language | Text
@@ -426,3 +446,151 @@ validation.deadline | kmr | ڕێکەوتەکێ هەلبژێرە یێ ئەڤرۆ 
 ## #25: Policy text
 
 legal.terms sections "We do not guarantee payments", "Scam rules", "Appeals", "Verified badge" and legal.safety section "What PixelJobs can and can't do" | ar, ckb, kmr | English fallback; translate (and have a lawyer review) before launch
+
+## #33: Light / Dark toggle
+
+Badini (kmr) falls back to English until reviewed.
+
+Key | Language | Text
+--- | --- | ---
+common.themeDark | ar | الوضع الداكن
+common.themeLight | ar | الوضع الفاتح
+common.themeDark | ckb | دۆخی تاریک
+common.themeLight | ckb | دۆخی ڕووناک
+
+## #34: Header and footer
+
+Badini (kmr) falls back to English until reviewed.
+
+Key | Language | Text
+--- | --- | ---
+nav.cities | ar | المدن
+nav.cities | ckb | شارەکان
+footer.links | ar | روابط الموقع
+footer.links | ckb | بەستەرەکانی ماڵپەڕ
+
+## #35: Home page
+
+Badini (kmr) falls back to English for everything below. No Badini draft is shipped.
+
+**Needs a native speaker first** (these decide the page's voice):
+- Sorani sentence order: "دەگەړێم بۆ ___ لە ___" (search.need + search.in). Arabic: "أبحث عن ___ في ___".
+- The Arabic and Sorani headline and sub-line (home.headline, home.sub). Headline for now: "Jobs and freelance work, from Duhok to Basra."
+
+**Note strip.** Each claim was checked against what the app enforces, and reworded where the draft said more than the code does:
+- Jobs: staff approve a Job before it is listed, and an edit by the Employer sends it back to review. Three different Members with open reports hide a Job until staff restore or dismiss (migration 20261212210000_report_jobs).
+- Reviews: only after a request or project is marked complete; hidden until both sides have written one or 14 days pass (20261107215949_trust_and_safety). The draft's "we never invent any" was removed because the code cannot guarantee it.
+- Payment: PixelJobs does not hold money and does not guarantee payment (same as footer.paymentsNote).
+
+Key | Language | Text
+--- | --- | ---
+home.headline | ar | وظائف وعمل حر، من دهوك إلى البصرة.
+home.sub | ar | أصحاب العمل ينشرون الوظائف، والمستقلون يعرضون خدماتهم، والتعامل بينكم مباشر.
+home.colJobs | ar | وظائف لدى أصحاب عمل
+home.colFree | ar | خدمات بسعر ثابت من مستقلين
+home.offerService | ar | اعرض خدمة
+home.allJobs | ar | كل الوظائف
+home.allNJobs | ar | كل الوظائف ({count})
+home.allServices | ar | كل الخدمات
+home.allNServices | ar | كل الخدمات ({count})
+home.emptyJobs | ar | لا توجد وظائف منشورة بعد.
+home.emptyJobsHelp | ar | انشر أول وظيفة، أو عُد لاحقًا.
+home.emptyServices | ar | لا توجد خدمات منشورة بعد.
+home.emptyServicesHelp | ar | اعرض أول خدمة، أو عُد لاحقًا.
+home.failedTitle | ar | تعذّر تحميل هذه القائمة.
+home.failedBody | ar | حاول مرة أخرى بعد قليل.
+home.retry | ar | حاول مرة أخرى
+home.onlyOneJob | ar | وظيفة واحدة حتى الآن.
+home.onlyOneService | ar | خدمة واحدة حتى الآن.
+home.noteTitle | ar | ملاحظة عن طريقة العمل
+home.note1h | ar | فريقنا يراجع كل وظيفة
+home.note1 | ar | يقرأ أحد أفراد الفريق كل وظيفة قبل عرضها، ومرة أخرى إذا عدّلها صاحب العمل. وإذا بلّغ ثلاثة أعضاء مختلفين عن وظيفة، تُخفى حتى يراجعها الفريق.
+home.note2h | ar | التقييمات من عمل منتهٍ
+home.note2 | ar | لا يمكن كتابة تقييم إلا بعد اعتبار العمل مكتملًا. يكتب كل طرف تقييمه دون أن يرى تقييم الآخر، ويظهر التقييمان عند اكتمالهما أو بعد 14 يومًا.
+home.note3h | ar | الدفع بينكما
+home.note3 | ar | تدفع للمستقل، أو يدفع لك صاحب العمل، مباشرةً. لا يحتفظ PixelJobs بالمال ولا يضمن الدفع.
+search.need | ar | أبحث عن
+search.side | ar | ابحث في
+search.sideAll | ar | الكل
+search.sideJobs | ar | الوظائف
+search.sideFree | ar | العمل الحر
+jobs.payNotStated | ar | الراتب غير مذكور
+home.headline | ckb | کار و فریلانس، لە دهۆکەوە تا بەسرە.
+home.sub | ckb | خاوەنکاران کار بڵاودەکەنەوە، فریلانسەران خزمەتگوزاری پێشکەش دەکەن، و مامەڵە ڕاستەوخۆ لە نێوان خۆتاندایە.
+home.colJobs | ckb | کاری کراوە لای خاوەنکاران
+home.colFree | ckb | خزمەتگوزاری بە نرخی جێگیر لە فریلانسەرانەوە
+home.offerService | ckb | خزمەتگوزارییەک پێشکەش بکە
+home.allJobs | ckb | هەموو کارەکان
+home.allNJobs | ckb | هەموو کارەکان ({count})
+home.allServices | ckb | هەموو خزمەتگوزارییەکان
+home.allNServices | ckb | هەموو خزمەتگوزارییەکان ({count})
+home.emptyJobs | ckb | هێشتا هیچ کارێک بڵاو نەکراوەتەوە.
+home.emptyJobsHelp | ckb | یەکەمیان بڵاوبکەرەوە، یان دواتر بگەڕێوە.
+home.emptyServices | ckb | هێشتا هیچ خزمەتگوزارییەک بڵاو نەکراوەتەوە.
+home.emptyServicesHelp | ckb | یەکەمیان پێشکەش بکە، یان دواتر بگەڕێوە.
+home.failedTitle | ckb | ئەم لیستە بار نەکرا.
+home.failedBody | ckb | کەمێک دواتر دووبارە هەوڵ بدەرەوە.
+home.retry | ckb | دووبارە هەوڵ بدەرەوە
+home.onlyOneJob | ckb | تا ئێستا تەنها یەک کار.
+home.onlyOneService | ckb | تا ئێستا تەنها یەک خزمەتگوزاری.
+home.noteTitle | ckb | تێبینییەک دەربارەی چۆنیەتی کارکردن
+home.note1h | ckb | ستاف هەموو کارێک دەپشکنێت
+home.note1 | ckb | ئەندامێکی ستاف هەموو کارێک پێش پیشاندانی دەخوێنێتەوە، و دووبارە ئەگەر خاوەنکار بیگۆڕێت. ئەگەر سێ ئەندامی جیاواز ڕاپۆرتی کارێک بکەن، دەشاردرێتەوە تا ستاف سەیری بکات.
+home.note2h | ckb | هەڵسەنگاندن لە کاری تەواوبووەوە دێت
+home.note2 | ckb | هەڵسەنگاندن تەنها دوای ئەوە دەنووسرێت کە کارەکە وەک تەواوبوو دیاری کرابێت. هەر لایەک هی خۆی دەنووسێت بێ ئەوەی هی ئەوی تر ببینێت. هەردووکیان کاتێک دەردەکەون کە هەردووکیان نووسراون، یان دوای ١٤ ڕۆژ.
+home.note3h | ckb | پارەدان لە نێوان ئێوەدایە
+home.note3 | ckb | تۆ ڕاستەوخۆ پارە دەدەیت بە فریلانسەر، یان خاوەنکار پارەت پێدەدات. PixelJobs پارە هەڵناگرێت و گەرەنتی پارەدان ناکات.
+search.need | ckb | دەگەڕێم بۆ
+search.side | ckb | گەڕان لە
+search.sideAll | ckb | هەموو
+search.sideJobs | ckb | کار
+search.sideFree | ckb | فریلانس
+jobs.payNotStated | ckb | مووچە دیاری نەکراوە
+
+## #37 Jobs list and Job page
+
+New strings in `jobs` (English is final; Arabic and Sorani are drafts for the owner to read; Badini falls back to English):
+
+- **Empty states.** "No Jobs in {city} yet" (a city alone), "No Jobs match these filters yet" (any other filter), the help line "Jobs appear here after staff have checked them." (true: every Job is approved by staff before it is listed), and the link "Show all cities". The Sorani and Arabic city sentence puts the city inside the sentence; check the word order and the plural.
+- **Job page.** Facts-list labels "Pay", "Posted", "Closes" (the end date) and the list's accessible name "About this Job".
+- **Count rule.** The results line ("{count} jobs") now shows only at 10 or more Jobs, as everywhere else. Below that the page shows no number.
+- **Not done here.** A friendlier page for an expired, closed or hidden Job is ticket #41.
+
+| Key | Locale | Draft |
+|---|---|---|
+| jobs.emptyCity | ar | لا توجد وظائف في {city} بعد |
+| jobs.emptyFiltered | ar | لا توجد وظائف تطابق هذه الفلاتر بعد |
+| jobs.emptyHelp | ar | تظهر الوظائف هنا بعد أن يراجعها فريقنا. |
+| jobs.allCities | ar | اعرض كل المدن |
+| jobs.factPay | ar | الراتب |
+| jobs.factPosted | ar | تاريخ النشر |
+| jobs.factEnds | ar | تنتهي |
+| jobs.factsLabel | ar | عن هذه الوظيفة |
+| jobs.emptyCity | ckb | هێشتا هیچ هەلێکی کار لە {city} نییە |
+| jobs.emptyFiltered | ckb | هێشتا هیچ هەلێکی کار لەگەڵ ئەم فلتەرانە ناگونجێت |
+| jobs.emptyHelp | ckb | هەلەکانی کار دوای ئەوەی ستاف پشکنینیان دەکات لێرە دەردەکەون. |
+| jobs.allCities | ckb | هەموو شارەکان پیشان بدە |
+| jobs.factPay | ckb | مووچە |
+| jobs.factPosted | ckb | بڵاوکراوەتەوە |
+| jobs.factEnds | ckb | دادەخرێت |
+| jobs.factsLabel | ckb | دەربارەی ئەم هەلی کارە |
+
+## #38 Services and Freelancer profile
+
+English is final. Arabic and Sorani are drafts for the owner to read; Badini falls back to English.
+
+- **Services list.** The list is text rows (title, Freelancer, city, "from" price, category, delivery days, rating) with no cover pictures, as the redesign has no image slots. The results line "Results: {count}" now shows only at 10 or more.
+- **Empty and failed.** "No Services are published yet." (nothing is published) is told apart from "No services match these filters yet." (filters), and a failed read shows "This list could not be loaded." with Try again.
+- **Service page.** Trust details, the payment note and the guided request are unchanged word for word. Only the order changed: on a phone the request panel follows the packages, then the questions and Reviews.
+- **Pictures.** A cover or portfolio image is shown only when the Freelancer uploaded one.
+
+| Key | Locale | Draft |
+|---|---|---|
+| market.noServicesYet | ar | لم تُنشر أي خدمة بعد. |
+| market.priceNotListed | ar | السعر غير مذكور |
+| market.servicesListLabel | ar | الخدمات |
+| market.requestPanelLabel | ar | اطلب هذه الخدمة |
+| market.noServicesYet | ckb | هێشتا هیچ خزمەتگوزارییەک بڵاو نەکراوەتەوە. |
+| market.priceNotListed | ckb | نرخ دیارنەکراوە |
+| market.servicesListLabel | ckb | خزمەتگوزارییەکان |
+| market.requestPanelLabel | ckb | ئەم خزمەتگوزارییە داوا بکە |

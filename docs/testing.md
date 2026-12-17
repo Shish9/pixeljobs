@@ -13,10 +13,27 @@
 | RLS (marketplace) | paste `supabase/tests/rls_marketplace.sql` into the SQL editor | 34 checks: publishing gates, staff-only statuses, unconfirmed-email block, anon visibility, party-only requests/proposals, snapshot pricing, own-service/own-project blocks, portfolio ownership, duplicate proposals, accept → assigned, illegal transitions, daily limit, media folder isolation |
 | RLS | paste `supabase/tests/rls_foundation.sql` into the SQL editor | 38 checks as anon, client, private user, new user, moderator, admin. Always ends with `RLS_TESTS_PASSED (38 checks)` and rolls everything back. |
 
+Layout specs (`home-layout`, `jobs-layout`, `services-layout`, `shell`, `theme`) need no accounts: they render the real components with fixture rows, or check the public pages, in English, Arabic and Sorani, light and dark, at 390 and 1280 (overflow, axe, tap targets). See `docs/design.md`.
+
 Sandboxes without Playwright's pinned browser: `PW_CHROMIUM_PATH=/path/to/chrome npm run test:e2e`.
 
-The signed-in suite needs a **confirmed, not-yet-onboarded** account. Create one in a dev/staging project (Auth →
-Users → Add user, "Auto confirm"), run the suite, then delete the user. Do not keep test accounts in production.
+## Signed-in tests: the separate test project
+
+**Signed-in tests never run against the live project.** They create accounts, Jobs and Services, and a Job that staff approve is public on the live site. Everything signed-in runs against `pixeljobs-test`, a second free Supabase project in the same organization (project ref `gpvmlucqzdnbezazqswt`). The live project's ref is `qguhqutloktoxbkgjhty`.
+
+**Setup (once per machine).**
+
+1. Create `.env.test.local` in the repository root. It is git-ignored (`.env*`) and must never be committed, printed or added to GitHub. It holds: `NEXT_PUBLIC_SUPABASE_URL` and `E2E_SUPABASE_URL` (both the test project's URL, identical), `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` (the test project's publishable key), `NEXT_PUBLIC_SITE_URL=http://localhost:3100`, `E2E_PASSWORD`, the `E2E_*_EMAIL` addresses (use `@example.test`, which can never receive mail), `E2E_FREELANCER_USERNAME=e2e.freelancer`, and optionally `PW_CHROMIUM_PATH`. Never use the service-role or secret key.
+2. The test project's schema is `supabase/test-baseline/00_legacy_jobs_baseline.sql` (a structure-only stand-in for the legacy `jobs` table that the live project has) followed by every file in `supabase/migrations` in order. The baseline is not in `supabase/migrations`, so it never runs on the live project.
+3. Create the test accounts in the test project (confirmed, `@example.test`): fresh (not onboarded), employer, moderator, admin, member (`e2e.member`), freelancer, client; give the moderator and admin their roles. The names the specs expect are in each spec's header.
+
+**Run.** `scripts/e2e-signed-in.sh [playwright args]` builds the app for the test project and runs the desktop signed-in journeys, for example `scripts/e2e-signed-in.sh tests/e2e/jobs.spec.ts`. Use exact spec paths. It refuses to start if `.env.test.local` is missing, names the live project, or something is already serving on the port.
+
+**The guard.** `tests/e2e/global-setup.ts` runs before every Playwright run. If the run is signed in (any `E2E_PASSWORD` or `E2E_*_EMAIL` is set), it refuses unless `E2E_SUPABASE_URL` is a Supabase URL that is not the live project, and unless the app being tested was really built for that URL (it asks the running app's image endpoint, which only accepts the one Supabase host the app was built with, so a stale server built for the live project is caught). The decision is unit-tested in `tests/unit/e2e-guard.test.ts`. The public suite needs no accounts and is unaffected.
+
+**Cleanup.** The test project is disposable, so a crashed run costs nothing public. Delete its test rows and accounts whenever you like (everything is keyed on `@example.test`). The 24-hour limit on posting Jobs and Services applies there too: for repeated runs, delete the test accounts' Jobs and Services first, or recreate the accounts.
+
+The older notes below that say to use "a dev/staging project" mean this one. Do not keep test accounts in production.
 
 ## Jobs journey (`tests/e2e/jobs.spec.ts`)
 

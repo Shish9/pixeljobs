@@ -29,8 +29,8 @@ export default async function AdminUsersPage({ params, searchParams }: PageProps
     <AdminShell locale={lang} dict={dict} current="/users">
       <form role="search" className="mb-6 flex max-w-xl gap-2">
         <label htmlFor="q" className="sr-only">{tr.searchUsers}</label>
-        <input id="q" name="q" defaultValue={q} placeholder={tr.searchUsers} className="h-11 flex-1 rounded-md border border-[#bdb4a3] bg-surface px-3" />
-        <button type="submit" className="h-11 rounded-md bg-ink px-4 font-semibold text-white">{tr.search}</button>
+        <input id="q" name="q" defaultValue={q} placeholder={tr.searchUsers} className="h-11 flex-1 rounded-md border border-field bg-surface px-3" />
+        <button type="submit" className="h-11 rounded-md bg-ink px-4 font-semibold text-paper">{tr.search}</button>
       </form>
       {users.length === 0 ? (
         <EmptyState title={tr.usersEmpty} />

@@ -8,7 +8,7 @@ proposals, in **English, Arabic, Sorani (ckb) and Badini (kmr)** with full right
 > post Jobs, staff approve each one, Job seekers filter and save them, Members report scams). Staff tools, policy
 > pages (drafts), a daily keep-alive and an encrypted weekly backup are in place. PixelJobs does **not** process
 > payments, hold money, offer escrow or guarantee payment between members. Remaining launch steps are in
-> [the roadmap](docs/roadmap.md); decisions and their reasons live on the
+> [the roadmap](docs/roadmap.md); the look and its rules are in [the design notes](docs/design.md); decisions and their reasons live on the
 > [wayfinder map](https://github.com/Shish9/pixeljobs/issues/1) and the [beta spec](https://github.com/Shish9/pixeljobs/issues/16).
 
 ## Stack

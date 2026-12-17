@@ -1,43 +1,36 @@
 import Link from "next/link";
+import { Suspense } from "react";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries/en";
 import { getViewer } from "@/lib/auth";
 import { avatarUrl } from "@/lib/profile";
 import { ButtonLink } from "@/components/ui/Button";
-import { Logo } from "./Logo";
+import { Wordmark } from "@/components/brand/Wordmark";
 import { LanguageSwitcher } from "./LanguageSwitcher";
+import { MainNav } from "./MainNav";
+import { ThemeToggle } from "./ThemeToggle";
 import { UserMenu } from "./UserMenu";
-import { MobileTabBar } from "./MobileTabBar";
 
 export async function SiteHeader({ locale, dict }: { locale: Locale; dict: Dictionary }) {
   const viewer = await getViewer();
-  const nav = [
-    { href: `/${locale}/services`, label: dict.market.servicesTitle },
-    { href: `/${locale}/projects`, label: dict.market.projectsTitle },
-    { href: `/${locale}/jobs`, label: dict.nav.browseJobs },
-    { href: viewer ? `/${locale}/dashboard/jobs/new` : `/${locale}/sign-up`, label: dict.jobs.newJob },
-  ];
+  const nav = (
+    <MainNav
+      locale={locale}
+      label={dict.nav.primary}
+      citiesLabel={dict.nav.cities}
+      sideLabels={{ jobs: dict.nav.jobs, freelance: dict.nav.freelance }}
+      cityLabels={dict.cities}
+    />
+  );
 
   return (
-    <>
-      <header className="sticky top-0 z-40 bg-paper/95 backdrop-blur supports-[backdrop-filter]:bg-paper/85">
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 border-b border-ink px-4 sm:px-6">
-          <div className="flex items-center gap-8">
-            <Logo href={`/${locale}`} />
-            <nav aria-label={dict.nav.primary} className="hidden md:block">
-              <ul className="flex items-center gap-6 text-[0.95rem] text-ink md:gap-4 lg:gap-6">
-                {nav.map((l) => (
-                  <li key={l.href}>
-                    <Link href={l.href} className="rounded-sm underline-offset-[6px] hover:underline">
-                      {l.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-          </div>
-          <div className="flex min-w-0 items-center gap-2 sm:gap-3">
-            <LanguageSwitcher locale={locale} label={dict.common.language} />
+    <header className="bg-paper">
+      {/* Top bar: settings and account. Slim, and it scrolls away with the page. */}
+      <div className="border-b border-line">
+        <div className="mx-auto flex min-h-14 max-w-6xl items-center gap-2 px-4 sm:gap-3 sm:px-6">
+          <LanguageSwitcher locale={locale} label={dict.common.language} />
+          <ThemeToggle lightLabel={dict.common.themeLight} darkLabel={dict.common.themeDark} />
+          <div className="ms-auto flex min-w-0 shrink items-center gap-1 sm:gap-3">
             {viewer ? (
               <UserMenu
                 locale={locale}
@@ -54,29 +47,26 @@ export async function SiteHeader({ locale, dict }: { locale: Locale; dict: Dicti
               />
             ) : (
               <>
-                <Link href={`/${locale}/sign-in`} className="hidden px-2 text-[0.95rem] underline-offset-[6px] hover:underline md:inline">
+                <Link href={`/${locale}/sign-in`} className="inline-flex min-h-11 items-center px-1 text-[0.95rem] font-bold whitespace-nowrap underline-offset-[6px] hover:underline">
                   {dict.nav.signIn}
                 </Link>
-                <ButtonLink href={`/${locale}/sign-up`} variant="dark" size="sm" className="max-w-44 truncate sm:max-w-none">
+                <ButtonLink href={`/${locale}/sign-up`} variant="dark" size="md" className="min-w-0 max-w-full truncate whitespace-nowrap px-3">
                   {dict.nav.join}
                 </ButtonLink>
               </>
             )}
           </div>
         </div>
-      </header>
-      <MobileTabBar
-        label={dict.nav.primary}
-        tabs={[
-          { href: `/${locale}`, label: dict.nav.home, icon: "home", exact: true },
-          { href: `/${locale}/search`, label: dict.nav.search, icon: "search" },
-          { href: `/${locale}/services`, label: dict.nav.freelance, icon: "services", also: [`/${locale}/projects`] },
-          { href: `/${locale}/jobs`, label: dict.nav.jobs, icon: "jobs" },
-          viewer
-            ? { href: `/${locale}/dashboard`, label: dict.nav.dashboard, icon: "account" }
-            : { href: `/${locale}/sign-in`, label: dict.nav.signIn, icon: "account" },
-        ]}
-      />
-    </>
+      </div>
+      {/* Wordmark, then the navigation. Sticky so the sections stay one tap away. */}
+      <div className="sticky top-0 z-40 border-b-2 border-ink bg-paper/95 backdrop-blur supports-[backdrop-filter]:bg-paper/85">
+        <div className="mx-auto flex max-w-6xl flex-col px-4 pt-2 sm:px-6">
+          <Link href={`/${locale}`} className="inline-flex min-h-11 w-fit items-center rounded-sm" aria-label={`PixelJobs — ${dict.nav.home}`}>
+            <Wordmark className="h-6 w-auto text-ink" />
+          </Link>
+          <Suspense fallback={<div className="min-h-12" aria-hidden="true" />}>{nav}</Suspense>
+        </div>
+      </div>
+    </header>
   );
 }

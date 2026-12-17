@@ -138,11 +138,11 @@ export function JobReviewForm({ locale, jobRef, m }: { locale: string; jobRef: s
       {state.status === "error" && state.message && <Alert tone="danger">{t(m, state.message)}</Alert>}
       <label htmlFor={inputId} className="text-sm font-semibold">{j.reasonField}</label>
       <input id={inputId} name="note" maxLength={1000} defaultValue={state.values?.note ?? ""} aria-invalid={Boolean(error)} aria-describedby={error ? `${inputId}-error` : undefined}
-        className="block h-10 w-full rounded-md border border-[#bdb4a3] bg-surface px-3 text-sm" />
+        className="block h-10 w-full rounded-md border border-field bg-surface px-3 text-sm" />
       {error && <p id={`${inputId}-error`} className="text-sm font-medium text-danger-700">{t(m, error)}</p>}
       <div className="flex flex-wrap gap-2">
-        <button type="submit" name="action" value="approve" className="inline-flex h-10 items-center rounded-md bg-brand-600 px-3 text-sm font-semibold text-white hover:bg-brand-700">{j.approve}</button>
-        <button type="submit" name="action" value="reject" className="inline-flex h-10 items-center rounded-md bg-danger-700 px-3 text-sm font-semibold text-white hover:bg-[#912018]">{j.reject}</button>
+        <button type="submit" name="action" value="approve" className="inline-flex h-10 items-center rounded-md bg-brand-600 px-3 text-sm font-semibold text-accent-ink hover:bg-brand-700">{j.approve}</button>
+        <button type="submit" name="action" value="reject" className="inline-flex h-10 items-center rounded-md bg-danger-700 px-3 text-sm font-semibold text-on-danger hover:bg-danger-800">{j.reject}</button>
       </div>
     </form>
   );

@@ -107,11 +107,11 @@ export default async function DashboardPage({ params, searchParams }: PageProps<
             {steps.map((s) => (
               <li key={s.label} className="flex min-h-14 items-center gap-3 border-b border-line">
                 {s.done ? (
-                  <span className="grid size-6 shrink-0 place-items-center rounded-full bg-brand-600 text-white">
+                  <span className="grid size-6 shrink-0 place-items-center rounded-full bg-brand-600 text-accent-ink">
                     <Check className="size-3.5" strokeWidth={3} aria-hidden="true" />
                   </span>
                 ) : (
-                  <span aria-hidden="true" className="size-6 shrink-0 rounded-full border-2 border-[#bdb4a3]" />
+                  <span aria-hidden="true" className="size-6 shrink-0 rounded-full border-2 border-field" />
                 )}
                 <span className={`flex-1 ${s.done ? "text-ink-subtle line-through" : "font-semibold"}`}>
                   {s.label}

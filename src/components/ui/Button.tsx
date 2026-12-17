@@ -10,11 +10,11 @@ const base =
   "disabled:cursor-not-allowed disabled:opacity-60 aria-disabled:pointer-events-none aria-disabled:opacity-60";
 
 const variants: Record<Variant, string> = {
-  primary: "bg-brand-600 text-white hover:bg-brand-700 active:bg-brand-800",
-  dark: "bg-ink text-white hover:bg-[#2b2a26] active:bg-black",
+  primary: "bg-brand-600 text-accent-ink hover:bg-brand-700 active:bg-brand-800",
+  dark: "bg-ink text-paper hover:bg-ink-hover active:bg-ink",
   secondary: "border border-ink bg-transparent text-ink hover:bg-sunken active:bg-line",
   ghost: "text-ink-muted hover:bg-sunken hover:text-ink",
-  danger: "bg-danger-700 text-white hover:bg-[#912018]",
+  danger: "bg-danger-700 text-on-danger hover:bg-danger-800",
 };
 
 const sizes: Record<Size, string> = {
