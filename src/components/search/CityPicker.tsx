@@ -139,7 +139,7 @@ export function CityPicker({
                 setActive(0);
               }}
               onKeyDown={onKeyDown}
-              className="h-10 min-w-0 flex-1 bg-transparent text-base text-ink outline-none placeholder:text-ink-subtle"
+              className="h-10 min-w-0 flex-1 bg-transparent text-base text-ink placeholder:text-ink-subtle"
             />
           </div>
 

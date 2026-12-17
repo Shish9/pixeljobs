@@ -5,7 +5,7 @@ import { createElement, type ReactNode } from "react";
 import en from "../../src/i18n/dictionaries/en";
 import ar from "../../src/i18n/dictionaries/ar";
 import ckb from "../../src/i18n/dictionaries/ckb";
-import { mergeDictionary } from "../../src/i18n/merge";
+import { buildDictionary } from "../../src/i18n/owner-review";
 import { ServiceList } from "../../src/components/market/ServiceList";
 import { ServiceDetail } from "../../src/components/market/ServiceDetail";
 import { PageHead } from "../../src/components/market/atoms";
@@ -21,7 +21,7 @@ test.beforeEach(({ page }, info) => {
   test.skip(info.project.name !== "desktop", "sizes are set explicitly below");
 });
 
-const DICTS = { en, ar: mergeDictionary(en, ar), ckb: mergeDictionary(en, ckb) } as const;
+const DICTS = { en, ar: buildDictionary(en, ar), ckb: buildDictionary(en, ckb) } as const;
 const DIR = { en: "ltr", ar: "rtl", ckb: "rtl" } as const;
 type L = keyof typeof DICTS;
 
@@ -210,5 +210,15 @@ test("every action target on the Service page and the list is at least 44px tall
   for (const el of await page.locator("form a, form button, form select, form input, [data-services-list] a").all()) {
     const box = await el.boundingBox();
     expect(box && box.height >= 43.5, `${await el.textContent()} is ${box?.height}px`).toBe(true);
+  }
+});
+
+test("every filter control shows a focus indicator (the page ring is not switched off)", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await listPage(page, "en", "light", LIST_CASES[1]!);
+  for (const el of await page.locator("form input, form select, form button, form a").all()) {
+    await el.focus();
+    const s = await el.evaluate((e) => { const c = getComputedStyle(e); return { outline: c.outlineStyle, w: c.outlineWidth, ring: c.boxShadow !== "none", border: c.borderColor }; });
+    expect(s.outline !== "none" || s.ring, `${await el.getAttribute("id") ?? await el.textContent()} has no focus indicator`).toBe(true);
   }
 });

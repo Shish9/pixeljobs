@@ -3,6 +3,26 @@
 Arabic, Sorani (ckb) and Badini (kmr) strings drafted by the agent. Each needs a native-speaker check before launch.
 New rows are appended as tickets add strings; English is the source text. Keys that exist only in English fall back to English at runtime (#18).
 
+## Held back until you mark them reviewed
+
+Some strings state a rule, a payment term, a review or moderation promise, or policy text. **Until you mark one reviewed, Arabic, Sorani and Badini show the English text for it**, not the draft. The list is one array in code, `HELD_BACK_KEYS` in `src/i18n/owner-review.ts` (and `HELD_BACK_LEGAL` for the four policy pages). To mark a string reviewed, delete its line; its draft below (or in the dictionary file) is then shown. To mark everything reviewed, empty both lists. Buttons, navigation, form labels and page headings stay in their drafts.
+
+Held-back strings that were not listed in any section below (written before this document started to list drafts):
+
+| Key | English text |
+|---|---|
+| home.beforeBody | PixelJobs doesn't handle money yet. Agree on the price and how you'll pay in your messages, pay the way you both trust, and leave an honest review when the work is done. We'll tell you clearly when that changes. |
+| market.paymentNote | Payment is arranged directly with the freelancer. PixelJobs does not hold or process money yet. |
+| trust.payNote | PixelJobs doesn't hold payments or offer escrow yet. Agree on price and delivery in writing here before you start. |
+| trust.blindNote | Reviews stay hidden until both sides have written one, or 14 days pass. Neither side can see the other's review first. |
+| trust.legalDraft | Draft. This text hasn't been reviewed by a lawyer yet and may change before launch. |
+| trust.privacyNote | Moderators can't read your conversations. If you report a message, they see a copy of that message only. |
+| trust.reportSent | Thanks. A moderator will look at it. The other person isn't told who reported. |
+| trust.reviewBodyHint | Optional. Be specific and fair. Reviews can't be edited later. |
+| trust.reviewSaved | Thanks. Your review appears when the other person reviews too, or after 14 days. |
+
+Policy pages held back (all four, in all three languages): `guidelines`, `terms`, `privacy`, `safety` in `src/content/legal`. A lawyer should review the English first.
+
 ## #17: Employer and Job seeker modes
 
 Key | Language | Text

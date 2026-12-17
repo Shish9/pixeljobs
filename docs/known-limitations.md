@@ -93,3 +93,5 @@
 - Lists show no pictures by decision, so a Service in a list has no thumbnail; its uploaded cover shows on its own page.
 - Counts below 10 are hidden on purpose, so a small marketplace shows no numbers rather than small ones.
 - The search results page and the dashboard Saved page still use the older Service tile with a category placeholder; they move to the new rows when the dashboard is redesigned.
+
+- **Held-back strings.** Rule, payment, review/moderation and policy strings, and the four legal pages, show English in Arabic, Sorani and Badini until the owner marks them reviewed. The single list is `src/i18n/owner-review.ts`; delete a key's line to release its draft. See `docs/needs-owner-review.md`.
