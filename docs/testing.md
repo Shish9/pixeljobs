@@ -13,6 +13,8 @@
 | RLS (marketplace) | paste `supabase/tests/rls_marketplace.sql` into the SQL editor | 34 checks: publishing gates, staff-only statuses, unconfirmed-email block, anon visibility, party-only requests/proposals, snapshot pricing, own-service/own-project blocks, portfolio ownership, duplicate proposals, accept → assigned, illegal transitions, daily limit, media folder isolation |
 | RLS | paste `supabase/tests/rls_foundation.sql` into the SQL editor | 38 checks as anon, client, private user, new user, moderator, admin. Always ends with `RLS_TESTS_PASSED (38 checks)` and rolls everything back. |
 
+Layout specs (`home-layout`, `jobs-layout`, `services-layout`, `shell`, `theme`) need no accounts: they render the real components with fixture rows, or check the public pages, in English, Arabic and Sorani, light and dark, at 390 and 1280 (overflow, axe, tap targets). See `docs/design.md`.
+
 Sandboxes without Playwright's pinned browser: `PW_CHROMIUM_PATH=/path/to/chrome npm run test:e2e`.
 
 ## Signed-in tests: the separate test project
