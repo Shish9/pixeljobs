@@ -1,6 +1,6 @@
 # Known limitations
 
-- **Domain:** `pixeljobs.site` is bought and attached to the Vercel project, but until the two DNS records at Namecheap are added it still shows the registrar parking page (see `docs/deployment.md`).
+- **Domain:** `pixeljobs.site` is attached to the Vercel project and its DNS records are added (see `docs/deployment.md`). Which branch production deploys from is a setting in Vercel; production should follow the reviewed main line only.
 - **Email delivery:** custom SMTP is not configured in Supabase yet → real users won't receive confirmation or reset
   emails. Blocking for public launch.
 - **Project attachments** are not supported yet (need private storage with signed links and a malware-scanning
@@ -11,12 +11,14 @@
   freelancer's account needs those requests removed first. A proper account-deletion flow is planned.
 - **No payments.** Nothing in the app processes money or implies escrow/guarantees.
 - **Not built, by decision:** phone-number sign-in (needs a paid SMS provider), WhatsApp/SMS notifications, ID verification and a verified badge, in-app Job applications, real photography. The old Telegram/Tally Job ingestion is not in this repo; if revived it must write with the service role (anon writes are blocked).
-- **Badini translation** needs native review; Badini dates/numbers use Sorani ICU data.
+- **Badini translation** needs native review; Badini dates/numbers use Sorani ICU data. New redesign strings fall back to English in Badini until a reviewer supplies text.
+- **Arabic and Sorani redesign copy are drafts** until the owner reviews them (`docs/needs-owner-review.md`). Sorani sentence order in the home search sentence is unconfirmed.
 - **Abuse controls** rely on Supabase Auth rate limits; there is no CAPTCHA yet (planned before opening sign-ups widely).
 - **Change password** uses the current session (no current-password prompt) unless Supabase "Secure password change"
   is enabled.
 - Pages render dynamically (the header reads the session). Caching/static shells are a later optimisation.
-- No Content-Security-Policy header yet; no dark mode.
+- No Content-Security-Policy header yet.
+- **Dark mode** follows the device until a visitor chooses; the choice is remembered in that browser only, not on the account.
 - The old `pixeljobs-site` repo is untouched and still references the old `/api/send/*` email routes, which are open
   relays — do not redeploy it as-is.
 
@@ -84,3 +86,10 @@
 - The terms promise "one appeal by email, answered within 7 days", but no public contact email exists yet (the footer shows WhatsApp and Instagram only, until ownership of the domain is confirmed). Publish an address before launch, or change the sentence.
 - There is no verified badge in the app. The terms say so, and say what the badge would mean if it is added.
 - The new sections are English in Arabic, Sorani and Badini until the owner reviews translations (`getLegal` appends sections marked with a key). All four pages are still marked as drafts and still need a lawyer.
+
+## Redesign (#32)
+
+- The dashboard, messages, post-a-Job and Service forms, settings and admin area are not redesigned yet (see `docs/design.md`).
+- Lists show no pictures by decision, so a Service in a list has no thumbnail; its uploaded cover shows on its own page.
+- Counts below 10 are hidden on purpose, so a small marketplace shows no numbers rather than small ones.
+- The search results page and the dashboard Saved page still use the older Service tile with a category placeholder; they move to the new rows when the dashboard is redesigned.

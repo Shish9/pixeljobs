@@ -15,7 +15,7 @@ src/
       account-actions.ts      Server actions for onboarding/profile/preferences/privacy/avatar
     auth/callback|confirm/    Email link handlers (PKCE code / token-hash)
   components/ui               Design-system primitives (Button, Field, Alert, Card…)
-  components/layout           Header, footer, language menu, user menu, mobile bottom tab bar
+  components/layout           Header, footer, theme toggle, language menu, user menu, city strip (see docs/design.md)
   components/search           "I need … in [city]" search sentence + accessible CityPicker (combobox/listbox)
   components/account          Client forms for onboarding + settings
   i18n/                       Locale registry, dictionaries, translate(), Intl formatting
