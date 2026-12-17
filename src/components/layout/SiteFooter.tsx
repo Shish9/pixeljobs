@@ -34,7 +34,7 @@ export function SiteFooter({ locale, dict }: { locale: Locale; dict: Dictionary 
           </nav>
           <div className="space-y-2">
             <p className="font-bold">{dict.footer.contact}</p>
-            {/* Email intentionally omitted until ownership of pixeljobs.co is confirmed (see docs/known-limitations.md). */}
+            {/* Email intentionally omitted until a mailbox on pixeljobs.site works (see docs/deployment.md). */}
             <p>
               <a className="inline-flex min-h-11 items-center hover:underline" href="https://wa.me/9647504508359" rel="noopener noreferrer" target="_blank">WhatsApp</a>
               {" · "}
