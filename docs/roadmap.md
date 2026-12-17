@@ -12,7 +12,7 @@
 
 ## Before public launch (owner steps, blocking)
 
-1. Confirm the `pixeljobs.co` domain, and publish a contact email (the terms promise an email appeal).
+1. Point `pixeljobs.site` at Vercel (DNS at Namecheap, see `docs/deployment.md`), and publish a contact email (the terms promise an email appeal).
 2. Configure custom SMTP and auth URLs, so sign-up and reset emails reach people.
 3. Add the GitHub secrets the scheduled workflows need: `SITE_URL`, `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY` (keep-alive) and `BACKUP_DATABASE_URL`, `BACKUP_PASSPHRASE` (backup); run the backup once and try a restore.
 4. Review the Arabic, Sorani and Badini text listed in `docs/needs-owner-review.md` (Badini needs a native speaker).

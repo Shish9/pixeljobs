@@ -6,7 +6,7 @@
 | --- | --- | --- |
 | `NEXT_PUBLIC_SUPABASE_URL` | client + server | `https://<ref>.supabase.co` |
 | `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | client + server | `sb_publishable_…` (or legacy anon key in `NEXT_PUBLIC_SUPABASE_ANON_KEY`) |
-| `NEXT_PUBLIC_SITE_URL` | server | Canonical origin used in auth email links, e.g. `https://pixeljobs.co` |
+| `NEXT_PUBLIC_SITE_URL` | server | Canonical origin used in auth email links, e.g. `https://pixeljobs.site` |
 
 There are **no secret keys** in the app. Never add the service-role/secret key to a `NEXT_PUBLIC_*` variable.
 If an admin job ever needs it, use a server-only variable in a separate route with its own authorization.
@@ -43,8 +43,28 @@ Authentication → Emails
 
 ## Domain
 
-`pixeljobs.co` currently shows a registrar "recently registered" parking page. Confirm ownership before pointing it at
-Vercel or configuring email on it. Until then, no `@pixeljobs.co` address is shown in the UI.
+The domain is `pixeljobs.site` (registered at Namecheap). The Vercel project `pixeljobs` is linked to `Shish9/pixeljobs`
+and has both `pixeljobs.site` (the main address) and `www.pixeljobs.site` (a permanent redirect to it) attached.
+Production deploys the repository's default branch; every other branch gets a preview deployment on its own Vercel address.
+
+Variables on the Vercel project: `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` (Production and Preview),
+and `NEXT_PUBLIC_SITE_URL=https://pixeljobs.site` (Production only; previews fall back to their own address, see `getSiteUrl`).
+
+DNS stays at Namecheap (Domain List, Manage, Advanced DNS). Remove the parking records, then add the values Vercel shows for the
+project (Settings, Domains):
+
+| Type | Host | Value |
+| --- | --- | --- |
+| A | `@` | `216.198.79.1` (Vercel's recommended address; `76.76.21.21` is the older one that also works) |
+| CNAME | `www` | `b11029047529a84a.vercel-dns-017.com.` (or `cname.vercel-dns.com.`) |
+
+HTTPS certificates are issued by Vercel once the records resolve. The site sends a strict-HTTPS header (`next.config.ts`), so
+check the address over HTTPS before sharing it.
+
+After the DNS change, in the Supabase dashboard (Authentication, URL Configuration) set the Site URL to `https://pixeljobs.site` and add the
+redirect URLs `https://pixeljobs.site/auth/callback`, `https://pixeljobs.site/auth/confirm` and the `www` versions. Email needs
+custom SMTP with a sender on this domain (SPF, DKIM and DMARC records at Namecheap). No `@pixeljobs.site` address is shown in the UI
+until it works.
 
 ## Daily keep-alive (`.github/workflows/keep-alive.yml`)
 
@@ -57,7 +77,7 @@ Add these under Settings → Secrets and variables → Actions (as **secrets**; 
 
 | Name | Value |
 | --- | --- |
-| `SITE_URL` | The production origin, e.g. `https://pixeljobs.co` once it points at Vercel (until then the Vercel URL) |
+| `SITE_URL` | The production origin, e.g. `https://pixeljobs.site` (`https://pixeljobs.site`) |
 | `SUPABASE_URL` | `https://<ref>.supabase.co` |
 | `SUPABASE_PUBLISHABLE_KEY` | The `sb_publishable_…` key. It is public by design; it can read only what any visitor can read |
 

@@ -1,6 +1,6 @@
 # Known limitations
 
-- **Domain:** `pixeljobs.co` serves a registrar parking page; ownership must be confirmed.
+- **Domain:** `pixeljobs.site` is bought and attached to the Vercel project, but until the two DNS records at Namecheap are added it still shows the registrar parking page (see `docs/deployment.md`).
 - **Email delivery:** custom SMTP is not configured in Supabase yet → real users won't receive confirmation or reset
   emails. Blocking for public launch.
 - **Project attachments** are not supported yet (need private storage with signed links and a malware-scanning
