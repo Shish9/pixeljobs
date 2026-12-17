@@ -8,6 +8,7 @@ import ckb from "../../src/i18n/dictionaries/ckb";
 import { mergeDictionary } from "../../src/i18n/merge";
 import { ServiceList } from "../../src/components/market/ServiceList";
 import { ServiceDetail } from "../../src/components/market/ServiceDetail";
+import { PageHead } from "../../src/components/market/atoms";
 import { FilterBar } from "../../src/components/market/FilterBar";
 import { serviceListRow, type ServiceListRow } from "../../src/lib/service-list";
 
@@ -70,7 +71,7 @@ async function setPage(page: Page, lang: L, theme: "light" | "dark", inner: Reac
 }
 const listPage = (page: Page, lang: L, theme: "light" | "dark", c: ListCase) =>
   setPage(page, lang, theme, createElement("div", { className: "max-w-4xl mx-auto" },
-    createElement("h1", { className: "text-h1 font-extrabold" }, DICTS[lang].market.servicesTitle),
+    createElement(PageHead, { title: DICTS[lang].market.servicesTitle, intro: DICTS[lang].market.servicesIntro }),
     createElement("div", { className: "mt-8" }, createElement(FilterBar, { dict: DICTS[lang], action: `/${lang}/services`, values: {}, withPrice: true, withLanguage: true })),
     createElement("div", { className: "mt-6" }, createElement(ServiceList, { locale: lang, dict: DICTS[lang], rows: rows(lang, c.cards), failed: Boolean(c.failed), filtered: Boolean(c.filtered) }))));
 

@@ -41,3 +41,14 @@ export function Person({ person, fallback, size = "md" }: { person: { display_na
   );
 }
 
+export function PageHead({ title, intro, action }: { title: string; intro?: string; action?: ReactNode }) {
+  return (
+    <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+      <div className="min-w-0">
+        <h1 className="text-h1 font-extrabold tracking-tight break-words rtl:tracking-normal max-sm:text-[2rem]">{title}</h1>
+        {intro && <p className="mt-2 max-w-2xl text-lg text-ink-muted">{intro}</p>}
+      </div>
+      {action}
+    </div>
+  );
+}

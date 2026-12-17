@@ -10,7 +10,7 @@ import { mediaUrl } from "@/lib/taxonomy";
 import { cn } from "@/lib/cn";
 import { money, type AtomFmt } from "@/components/market/atoms";
 
-export { Person, StatusBadge, money, statusTone } from "@/components/market/atoms";
+export { PageHead, Person, StatusBadge, money, statusTone } from "@/components/market/atoms";
 
 type Fmt = AtomFmt;
 
@@ -246,14 +246,3 @@ export function DashboardNav({
   );
 }
 
-export function PageHead({ title, intro, action }: { title: string; intro?: string; action?: ReactNode }) {
-  return (
-    <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-      <div>
-        <h1 className="text-h1 font-extrabold tracking-tight rtl:tracking-normal">{title}</h1>
-        {intro && <p className="mt-2 max-w-2xl text-lg text-ink-muted">{intro}</p>}
-      </div>
-      {action}
-    </div>
-  );
-}
